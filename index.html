@@ -1,19 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
-    (function(m,e,t,r,i,k,a){
-        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();
-        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114760100', 'ym');
-
-    ym(114760100, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/114760100" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
-<!-- /Yandex.Metrika counter -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Номердай</title>
@@ -29,8 +16,6 @@
 <script>
 function iconErr(img, emoji){ img.replaceWith(emoji); }
 </scr~ipt>
-<script>window.yaContextCb=window.yaContextCb||[]</scr~ipt>
-<script src="https://yandex.ru/ads/system/context.js" async></scr~ipt>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 
@@ -348,6 +333,10 @@ span.rvc { display: inline-block; }
 .rv.done .rv-skip { display: none; }
 .shop-tag { display: inline-block; background: linear-gradient(135deg, #ff6f86, #d93353); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 8px; margin-left: 6px; }
 .shop-lim { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+
+/* ===== РЕКЛАМА MAIL.RU: блок 950x300 уменьшается под ширину экрана ===== */
+.ad-wrap{display:block;height:0;max-height:none;border:0}
+.ad-box{width:950px;height:300px;transform-origin:0 0}
 </style>
     <script defer src="https://revionapp.ru/v.js" data-site="numbergive-online-e19711"></scr~ipt>
 </head>
@@ -376,26 +365,22 @@ span.rvc { display: inline-block; }
             <div class="pill crystals">💎 <span id="ui-crystals">0</span></div>
         </div>
     </div>
+
     <div class="ad-wrap" id="ad-main">
-        <div class="ad-inner">
-            <div id="yandex_rtb_R-A-20432576-4"></div>
+        <div class="ad-box" id="ad-box">
+            <script async src="https://ad.mail.ru/static/ads-async.js"></scr~ipt>
+            <ins
+                class="mrg-tag"
+                style="display:inline-block;width:950px;height:300px"
+                data-ad-client="ad-2127674"
+                data-ad-slot="2127674">
+            </ins>
             <script>
-            window.yaContextCb.push(() => {
-                Ya.Context.AdvManager.render({ "blockId": "R-A-20432576-4", "renderTo": "yandex_rtb_R-A-20432576-4" })
-            })
+                (MRGtag = window.MRGtag || []).push({});
             </scr~ipt>
         </div>
     </div>
-<script async src="https://ad.mail.ru/static/ads-async.js"></script>
-<ins 
-    class="mrg-tag"
-    style="display:inline-block;width:950px;height:300px"
-    data-ad-client="ad-2127674"
-    data-ad-slot="2127674">
-</ins>
-<script>
-    (MRGtag = window.MRGtag || []).push({});
-</script>
+
     <div class="content">
         <div class="main-screen" id="main-view">
             <div class="trend">🔥 Тренд дня: KIA +100%</div>
@@ -2646,6 +2631,17 @@ updateUI();
 })();
 setTimeout(tickLoader, 200);
 applyCustomIcons();
+function checkAdVisibility() {
+    const wrap = $('ad-main'), box = $('ad-box');
+    if (!wrap || !box) return;
+    const ins = box.querySelector('.mrg-tag');
+    const filled = !!ins && ins.children.length > 0;
+    const scale = Math.min(1, wrap.clientWidth / 950);
+    box.style.transform = `scale(${scale})`;
+    wrap.style.height = filled ? Math.round(300 * scale) + 'px' : '0px';
+}
+setInterval(checkAdVisibility, 1000);
+window.addEventListener('resize', checkAdVisibility);
 </scr~ipt>
 </body>
 </html>
@@ -2658,8 +2654,6 @@ applyCustomIcons();
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Номердай</title>
 <script>function iconErr(img, emoji){ const s=document.createElement('span'); s.textContent=emoji; s.style.fontSize='24px'; img.replaceWith(s); }</scr~ipt>
-<script>window.yaContextCb=window.yaContextCb||[]</scr~ipt>
-<script src="https://yandex.ru/ads/system/context.js" async></scr~ipt>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#f6c862;--gold-2:#d89a1f;--text:#f5f2ea;--muted:#9d9aae;--card:rgba(255,255,255,0.06);--card-2:rgba(255,255,255,0.10);--line:rgba(255,255,255,0.11);--green:#3ddc97;--blue:#5b8cff;--red:#ff5470;--app-bg:radial-gradient(900px 500px at 50% -10%,#3b2a6e 0%,transparent 60%),linear-gradient(180deg,#100c20 0%,#161029 60%,#0b0814 100%)}
@@ -3084,6 +3078,10 @@ span.rvc{display:inline-block}
 /* спокойный режим */
 .rv-calm .rv-art .car-photo{animation:aCommon .5s ease-out both}
 .rv.rv-calm .rv-art::before,.rv.rv-calm .rv-art::after{display:none}
+
+/* ===== РЕКЛАМА MAIL.RU: блок 950x300 уменьшается под ширину экрана ===== */
+.ad-wrap{display:block;height:0;max-height:none;border:0}
+.ad-box{width:950px;height:300px;transform-origin:0 0}
 </style>
 <script defer src="https://revionapp.ru/v.js" data-site="numbergive-online-e19711"></scr~ipt>
 </head>
@@ -3105,9 +3103,17 @@ span.rvc{display:inline-block}
     </div>
 
     <div class="ad-wrap" id="ad-main">
-        <div class="ad-inner">
-            <div id="yandex_rtb_R-A-20432576-4"></div>
-            <script>window.yaContextCb.push(()=>{Ya.Context.AdvManager.render({"blockId":"R-A-20432576-4","renderTo":"yandex_rtb_R-A-20432576-4"})})</scr~ipt>
+        <div class="ad-box" id="ad-box">
+            <script async src="https://ad.mail.ru/static/ads-async.js"></scr~ipt>
+            <ins
+                class="mrg-tag"
+                style="display:inline-block;width:950px;height:300px"
+                data-ad-client="ad-2127674"
+                data-ad-slot="2127674">
+            </ins>
+            <script>
+                (MRGtag = window.MRGtag || []).push({});
+            </scr~ipt>
         </div>
     </div>
 
@@ -5373,17 +5379,16 @@ function playReveal(item, type, total, done, opts) {
 }
 
 function checkAdVisibility() {
-    const wrap = $('ad-main');
-    if (!wrap) return;
-    const inner = wrap.querySelector('#yandex_rtb_R-A-20432576-4');
-    if (!inner) { wrap.classList.add('hidden'); return; }
-    const hasContent = inner.children.length > 0 || inner.innerHTML.trim().length > 0;
-    if (hasContent) wrap.classList.remove('hidden');
-    else wrap.classList.add('hidden');
+    const wrap = $('ad-main'), box = $('ad-box');
+    if (!wrap || !box) return;
+    const ins = box.querySelector('.mrg-tag');
+    const filled = !!ins && ins.children.length > 0;
+    const scale = Math.min(1, wrap.clientWidth / 950);
+    box.style.transform = `scale(${scale})`;
+    wrap.style.height = filled ? Math.round(300 * scale) + 'px' : '0px';
 }
-setTimeout(checkAdVisibility, 3000);
-setTimeout(checkAdVisibility, 6000);
-setInterval(checkAdVisibility, 8000);
+setInterval(checkAdVisibility, 1000);
+window.addEventListener('resize', checkAdVisibility);
 
 try {
     ensureRegistrySeed();
