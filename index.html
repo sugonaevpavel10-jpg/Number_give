@@ -2634,12 +2634,11 @@ applyCustomIcons();
 function checkAdVisibility() {
     const wrap = $('ad-main'), box = $('ad-box');
     if (!wrap || !box) return;
-    const ins = box.querySelector('.mrg-tag');
-    const filled = !!ins && ins.children.length > 0;
     const scale = Math.min(1, wrap.clientWidth / 950);
     box.style.transform = `scale(${scale})`;
-    wrap.style.height = filled ? Math.round(300 * scale) + 'px' : '0px';
+    wrap.style.height = Math.round(300 * scale) + 'px'; // окно под рекламу открыто всегда
 }
+checkAdVisibility();
 setInterval(checkAdVisibility, 1000);
 window.addEventListener('resize', checkAdVisibility);
 </scr~ipt>
@@ -5381,12 +5380,11 @@ function playReveal(item, type, total, done, opts) {
 function checkAdVisibility() {
     const wrap = $('ad-main'), box = $('ad-box');
     if (!wrap || !box) return;
-    const ins = box.querySelector('.mrg-tag');
-    const filled = !!ins && ins.children.length > 0;
     const scale = Math.min(1, wrap.clientWidth / 950);
     box.style.transform = `scale(${scale})`;
-    wrap.style.height = filled ? Math.round(300 * scale) + 'px' : '0px';
+    wrap.style.height = Math.round(300 * scale) + 'px'; // окно под рекламу открыто всегда
 }
+checkAdVisibility();
 setInterval(checkAdVisibility, 1000);
 window.addEventListener('resize', checkAdVisibility);
 
