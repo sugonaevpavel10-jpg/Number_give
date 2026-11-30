@@ -334,9 +334,9 @@ span.rvc { display: inline-block; }
 .shop-tag { display: inline-block; background: linear-gradient(135deg, #ff6f86, #d93353); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 8px; margin-left: 6px; }
 .shop-lim { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
-/* ===== РЕКЛАМА MAIL.RU: блок 950x300 уменьшается под ширину экрана ===== */
-.ad-wrap{display:block;height:0;max-height:none;border:0}
-.ad-box{width:950px;height:300px;transform-origin:0 0}
+/* ===== РЕКЛАМА MAIL.RU 320x100 ===== */
+.ad-wrap{display:flex;justify-content:center;align-items:center;height:100px;max-height:none;border:0}
+.ad-box{width:320px;height:100px}
 </style>
     <script defer src="https://revionapp.ru/v.js" data-site="numbergive-online-e19711"></scr~ipt>
 </head>
@@ -371,9 +371,9 @@ span.rvc { display: inline-block; }
             <script async src="https://ad.mail.ru/static/ads-async.js"></scr~ipt>
             <ins
                 class="mrg-tag"
-                style="display:inline-block;width:950px;height:300px"
-                data-ad-client="ad-2127674"
-                data-ad-slot="2127674">
+                style="display:inline-block;width:320px;height:100px"
+                data-ad-client="ad-2127676"
+                data-ad-slot="2127676">
             </ins>
             <script>
                 (MRGtag = window.MRGtag || []).push({});
@@ -2631,16 +2631,6 @@ updateUI();
 })();
 setTimeout(tickLoader, 200);
 applyCustomIcons();
-function checkAdVisibility() {
-    const wrap = $('ad-main'), box = $('ad-box');
-    if (!wrap || !box) return;
-    const scale = Math.min(1, wrap.clientWidth / 950);
-    box.style.transform = `scale(${scale})`;
-    wrap.style.height = Math.round(300 * scale) + 'px'; // окно под рекламу открыто всегда
-}
-checkAdVisibility();
-setInterval(checkAdVisibility, 1000);
-window.addEventListener('resize', checkAdVisibility);
 </scr~ipt>
 </body>
 </html>
@@ -3078,9 +3068,9 @@ span.rvc{display:inline-block}
 .rv-calm .rv-art .car-photo{animation:aCommon .5s ease-out both}
 .rv.rv-calm .rv-art::before,.rv.rv-calm .rv-art::after{display:none}
 
-/* ===== РЕКЛАМА MAIL.RU: блок 950x300 уменьшается под ширину экрана ===== */
-.ad-wrap{display:block;height:0;max-height:none;border:0}
-.ad-box{width:950px;height:300px;transform-origin:0 0}
+/* ===== РЕКЛАМА MAIL.RU 320x100 ===== */
+.ad-wrap{display:flex;justify-content:center;align-items:center;height:100px;max-height:none;border:0}
+.ad-box{width:320px;height:100px}
 </style>
 <script defer src="https://revionapp.ru/v.js" data-site="numbergive-online-e19711"></scr~ipt>
 </head>
@@ -3106,9 +3096,9 @@ span.rvc{display:inline-block}
             <script async src="https://ad.mail.ru/static/ads-async.js"></scr~ipt>
             <ins
                 class="mrg-tag"
-                style="display:inline-block;width:950px;height:300px"
-                data-ad-client="ad-2127674"
-                data-ad-slot="2127674">
+                style="display:inline-block;width:320px;height:100px"
+                data-ad-client="ad-2127676"
+                data-ad-slot="2127676">
             </ins>
             <script>
                 (MRGtag = window.MRGtag || []).push({});
@@ -5377,16 +5367,6 @@ function playReveal(item, type, total, done, opts) {
     requestAnimationFrame(frame);
 }
 
-function checkAdVisibility() {
-    const wrap = $('ad-main'), box = $('ad-box');
-    if (!wrap || !box) return;
-    const scale = Math.min(1, wrap.clientWidth / 950);
-    box.style.transform = `scale(${scale})`;
-    wrap.style.height = Math.round(300 * scale) + 'px'; // окно под рекламу открыто всегда
-}
-checkAdVisibility();
-setInterval(checkAdVisibility, 1000);
-window.addEventListener('resize', checkAdVisibility);
 
 try {
     ensureRegistrySeed();
