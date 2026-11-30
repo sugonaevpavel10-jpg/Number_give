@@ -2399,6 +2399,7 @@ function placeBid() {
     auction.timer = Math.max(auction.timer, 10); updateUI(); renderAuction();
 }
 const CONTRACT_PERIOD = 2 * 60 * 1000;
+const CONTRACT_MAX = 60; // 60 выплат по 2 минуты = 2 часа
 function contractLeft(c) {
     const s = Math.max(0, Math.ceil(((c.nextAt || 0) - Date.now()) / 1000));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -2417,7 +2418,12 @@ setInterval(() => {
     const now = Date.now(); let paid = 0;
     state.contracts.forEach(c => {
         if (!c.nextAt) c.nextAt = now + CONTRACT_PERIOD;
-        if (now >= c.nextAt) { paid += c.income; c.nextAt = now + CONTRACT_PERIOD; }
+        // копится и пока игры нет, но не больше чем за 2 часа
+        if (now >= c.nextAt) {
+            const n = Math.floor((now - c.nextAt) / CONTRACT_PERIOD) + 1;
+            paid += c.income * Math.min(n, CONTRACT_MAX);
+            c.nextAt += n * CONTRACT_PERIOD;
+        }
         const el = document.querySelector(`[data-contract="${c.car.uid}"]`); if (el) el.textContent = contractLeft(c);
     });
     if (paid) { earnMoney(paid); updateUI(); toast(`📝 Аренда: +${fmt(paid)} ₽`); }
@@ -5300,6 +5306,7 @@ function placeBid() {
     auction.timer = Math.max(auction.timer, 10); updateUI(); renderAuction();
 }
 const CONTRACT_PERIOD = 2 * 60 * 1000;
+const CONTRACT_MAX = 60; // 60 выплат по 2 минуты = 2 часа
 function contractLeft(c) {
     const s = Math.max(0, Math.ceil(((c.nextAt || 0) - Date.now()) / 1000));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -5319,7 +5326,12 @@ setInterval(() => {
     const now = Date.now(); let paid = 0;
     state.contracts.forEach(c => {
         if (!c.nextAt) c.nextAt = now + CONTRACT_PERIOD;
-        if (now >= c.nextAt) { paid += c.income; c.nextAt = now + CONTRACT_PERIOD; }
+        // копится и пока игры нет, но не больше чем за 2 часа
+        if (now >= c.nextAt) {
+            const n = Math.floor((now - c.nextAt) / CONTRACT_PERIOD) + 1;
+            paid += c.income * Math.min(n, CONTRACT_MAX);
+            c.nextAt += n * CONTRACT_PERIOD;
+        }
         const el = document.querySelector(`[data-contract="${c.car.uid}"]`); if (el) el.textContent = contractLeft(c);
     });
     if (paid) { earnMoney(paid); updateUI(); toast(`📝 Аренда: +${fmt(paid)} ₽`); }
