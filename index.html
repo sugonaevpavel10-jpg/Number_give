@@ -317,6 +317,10 @@ span.rvc { display: inline-block; }
 .rv.done .rv-desc { opacity: 1; transform: none; }
 .rv-name { font-size: 22px; font-weight: 900; color: #fff; text-shadow: 0 0 18px color-mix(in srgb, var(--sc) 60%, transparent); }
 .rv-sub { font-size: 13.5px; color: #cfcbe0; margin-top: 5px; line-height: 1.35; }
+.res-card.pickable { position: relative; cursor: pointer; }
+.res-card.picked,.g-card.picked{outline:3px solid var(--green);outline-offset:-3px;background:rgba(61,220,151,.14)}
+.action-row .btn-pick{flex-basis:100%}
+.res-card.picked::after,.g-card.picked::after{content:'✓';position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#02210f;font-weight:900;display:flex;align-items:center;justify-content:center}
 .rv-multi { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
 .rv-btn { margin-top: 20px; padding: 15px 52px; border-radius: 16px; font-size: 15px; font-weight: 900; letter-spacing: .5px; background: linear-gradient(135deg, #ffe49a, var(--gold), var(--gold-2)); color: #1a1204; box-shadow: 0 8px 26px rgba(246,200,98,.35); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .4s .5s, transform .4s .5s; }
 .rv.done .rv-btn { opacity: 1; transform: none; pointer-events: auto; }
@@ -337,6 +341,35 @@ span.rvc { display: inline-block; }
 /* ===== РЕКЛАМА MAIL.RU 320x100 ===== */
 .ad-wrap{display:flex;justify-content:center;align-items:center;height:100px;max-height:none;border:0}
 .ad-box{width:320px;height:100px}
+
+/* ===== КОМПЬЮТЕР И ТВ (на телефоне не действует) ===== */
+@media (min-width: 900px) and (min-height: 500px) {
+  #app { max-width: none; box-shadow: none; --side: max(24px, calc((100% - 1180px) / 2)); }
+  .top-bar { padding-left: var(--side); padding-right: var(--side); }
+  .screen-header { padding-left: var(--side); padding-right: var(--side); }
+  .pad { width: 100%; max-width: 1228px; margin: 0 auto; padding: 20px 24px 40px; }
+  .res-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .garage-list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .pick-grid { grid-template-columns: repeat(3, 1fr); }
+  .crystal-grid { grid-template-columns: repeat(4, 1fr); }
+  .modal-box { max-width: 560px; }
+  #toast { max-width: 520px; }
+  .spin-display { min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
+  #screen-autosalon .pad, #screen-gosznaki .pad, #screen-upgrade .pad, #screen-upgrade-num .pad, #screen-battle .pad, #screen-profile .pad, #screen-settings .pad, #screen-rules .pad { max-width: 860px; }
+  .menu-item, .res-card.pickable, .list-item, .g-card { cursor: pointer; }
+  .menu-item:hover { border-color: rgba(246,200,98,.6); transform: translateY(-3px); }
+  ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 6px; }
+  .main-screen { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 760px); justify-content: center; align-content: safe center; align-items: center; column-gap: 40px; padding: 24px; }
+  .main-screen > * { grid-column: 1; justify-self: center; text-align: center; }
+  .main-screen > .progress-bar, .main-screen > .streak-banner, .main-screen > #home-plate, .main-screen > .trend { justify-self: stretch; }
+  .main-screen > .grid-menu { grid-column: 2; grid-row: 1 / span 20; grid-template-columns: repeat(4, 1fr); align-self: center; }
+  .grid-menu .menu-item:last-child:nth-child(odd) { grid-column: auto; }
+  .title-big { font-size: 38px; }
+}
+/* большие экраны и ТВ: всё крупнее */
+@media (min-width: 1800px) and (min-height: 900px) { #app { zoom: 1.35; height: calc(100dvh / 1.35); } }
+@media (min-width: 2400px) and (min-height: 1300px) { #app { zoom: 1.8; height: calc(100dvh / 1.8); } }
+@media (min-width: 3400px) and (min-height: 1900px) { #app { zoom: 2.6; height: calc(100dvh / 2.6); } }
 </style>
     <script defer src="https://revionapp.ru/v.js" data-site="numbergive-online-e19711"></scr~ipt>
 </head>
@@ -424,6 +457,7 @@ span.rvc { display: inline-block; }
             <div class="pad">
                 <div class="spin-display" id="car-display"></div>
                 <div class="action-row" id="car-actions">
+                    <button class="btn btn-gold btn-pick" id="car-pick" onclick="keepSelected('car')" style="display:none;"></button>
                     <button class="btn btn-green" id="car-keep" onclick="keepPending('car')">В гараж</button>
                     <button class="btn btn-danger" id="car-sell" onclick="sellPending('car')">Продать</button>
                 </div>
@@ -440,6 +474,7 @@ span.rvc { display: inline-block; }
             <div class="pad">
                 <div class="spin-display" id="number-display"></div>
                 <div class="action-row" id="number-actions">
+                    <button class="btn btn-gold btn-pick" id="number-pick" onclick="keepSelected('number')" style="display:none;"></button>
                     <button class="btn btn-green" id="number-keep" onclick="keepPending('number')">В гараж</button>
                     <button class="btn btn-danger" id="number-sell" onclick="sellPending('number')">Продать</button>
                 </div>
@@ -692,6 +727,11 @@ span.rvc { display: inline-block; }
                     <div class="bg-grid" id="bg-grid"></div>
                 </div>
                 <button class="btn btn-purple" onclick="rebirth()">🔄 ПЕРЕРОЖДЕНИЕ (<span id="ui-rebirth-cost">100 000 000 ₽</span>)</button>
+                <div class="btn-row">
+                    <button class="btn btn-glass" onclick="rebirth(5)">×5</button>
+                    <button class="btn btn-glass" onclick="rebirth(10)">×10</button>
+                    <button class="btn btn-glass" onclick="rebirth('max')">Максимум</button>
+                </div>
                 <button class="btn btn-danger" onclick="resetAll()">🗑️ НАЧАТЬ ИГРУ ЗАНОВО</button>
             </div>
         </div>
@@ -1673,6 +1713,7 @@ function finishSpin(type, mode) {
         items.sort((a, b) => b.price - a.price);
     }
     state.pending[type] = items;
+    pendingSel[type] = new Set();
     state.spins += count; addDailyProgress('spins', count);
     if (type === 'car' && items.some(i => ['epic','legendary','hyper','ultra'].includes(i.rarity))) addDailyProgress('epicPlus', 1);
     if (items.some(i => i.type === 'car' && ['legendary','hyper','ultra'].includes(i.rarity))) state.gotLegendary = true;
@@ -1692,14 +1733,41 @@ function renderPending(type) {
         display.innerHTML = `<div class="r-${it.rarity}" style="width:100%; display:flex; flex-direction:column; align-items:center;">${artOf(it)}<div class="car-name" ${type === 'number' ? 'style="font-size:15px; color: var(--muted);"' : ''}>${it.name}</div><div class="rar-label">${it.rarity}</div><div class="car-price ${priceCls(it)}">${fmt(it.price)} ${unit}</div></div>`;
         $(type + '-keep').textContent = 'В гараж'; $(type + '-sell').textContent = 'Продать';
     } else {
-        display.innerHTML = `<div class="res-head">Выпало: <b>${items.length}</b> • Стоимость: <b>${fmt(total)} ${unit}</b></div><div class="res-grid">${items.map(it => `<div class="res-card r-${it.rarity}">${artOf(it, true)}<div class="rc-name">${it.name}</div><div class="rar-label" style="font-size:9px;">${it.rarity}</div><div class="rc-price ${priceCls(it)}">${fmt(it.price)} ${unit}</div></div>`).join('')}</div>`;
+        display.innerHTML = `<div class="res-head">Выпало: <b>${items.length}</b> • Стоимость: <b>${fmt(total)} ${unit}</b></div><div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Нажми на то, что хочешь оставить</div><div class="res-grid">${items.map(it => `<div class="res-card pickable r-${it.rarity}" data-uid="${it.uid}" onclick="togglePick('${type}', this)">${artOf(it, true)}<div class="rc-name">${it.name}</div><div class="rar-label" style="font-size:9px;">${it.rarity}</div><div class="rc-price ${priceCls(it)}">${fmt(it.price)} ${unit}</div></div>`).join('')}</div>`;
         $(type + '-keep').textContent = 'Все в гараж'; $(type + '-sell').textContent = 'Продать всё';
     }
+    updatePickBtn(type);
     if (items.some(i => i.rarity === 'ultra')) display.classList.add('glow-ultra');
     else if (items.some(i => i.rarity === 'hyper')) display.classList.add('glow-hyper');
     actions.style.display = 'flex'; controls.style.display = 'none';
 }
 function keepPending(type) { const items = state.pending[type]; if (!items.length) return; state.garage.push(...items); state.pending[type] = []; renderPending(type); updateUI(); toast(`В гараж добавлено: ${items.length}`); }
+const pendingSel = { car: new Set(), number: new Set() };
+function togglePick(type, el) {
+    const sel = pendingSel[type], u = el.dataset.uid;
+    if (sel.has(u)) sel.delete(u); else sel.add(u);
+    el.classList.toggle('picked', sel.has(u));
+    updatePickBtn(type);
+}
+function updatePickBtn(type) {
+    const btn = $(type + '-pick'); if (!btn) return;
+    const items = state.pending[type], sel = pendingSel[type];
+    // при повторном открытии экрана восстанавливаем отметки
+    document.querySelectorAll(`#${type}-display .res-card`).forEach(c => c.classList.toggle('picked', sel.has(c.dataset.uid)));
+    btn.style.display = items.length > 1 && sel.size ? 'flex' : 'none';
+    const rest = items.filter(i => !sel.has(i.uid)).reduce((s, i) => s + sellValue(i), 0);
+    btn.textContent = `Оставить отмеченные (${sel.size}), остальные продать за ${fmt(rest)} ${type === 'car' ? '₽' : '💎'}`;
+}
+function keepSelected(type) {
+    const items = state.pending[type], sel = pendingSel[type];
+    if (!items.length || !sel.size) return;
+    const keep = items.filter(i => sel.has(i.uid));
+    const sum = items.filter(i => !sel.has(i.uid)).reduce((s, i) => s + sellValue(i), 0);
+    state.garage.push(...keep);
+    if (type === 'car') earnMoney(sum); else state.crystals += sum;
+    state.pending[type] = []; pendingSel[type] = new Set();
+    renderPending(type); updateUI(); toast(`В гараж: ${keep.length}, продано на ${fmt(sum)} ${type === 'car' ? '₽' : '💎'}`);
+}
 const sellValue = it => Math.round(it.price * (1 + state.tuningLevel * (it.type === 'car' ? 0.005 : 0.0025)));
 function sellPending(type) {
     const items = state.pending[type]; if (!items.length) return;
@@ -1765,13 +1833,19 @@ function goToStage2() {
     setTimeout(() => location.reload(), 6000);
 }
 const rebirthCost = () => 100000000 + state.rebirths * 350000000;
-function rebirth() {
-    const cost = rebirthCost();
+// цена n перерождений подряд: каждое следующее дороже на 350 млн
+const rebirthSum = n => n * rebirthCost() + 350000000 * n * (n - 1) / 2;
+function rebirth(count = 1) {
+    const limit = STAGE_REBIRTHS - state.rebirths;
+    let n = 0;
+    if (count === 'max') { while (n < Math.min(limit, 10000) && rebirthSum(n + 1) <= state.money) n++; n = Math.max(n, 1); }
+    else n = Math.min(count, limit);
+    const cost = rebirthSum(n);
     if (state.money < cost) { toast(`Для перерождения нужно ${fmt(cost)} ₽`); return; }
-    const last = state.rebirths + 1 >= STAGE_REBIRTHS;
-    confirmBox(last ? '150-е перерождение! Откроется новый интерфейс. Машины, номера и кристаллы останутся. Деньги, бонусы за перерождения, тюнинг и бизнесы сбросятся.' : 'Вы потеряете ВСЁ, но получите +0.25% к удаче. Старт: 20 000 000 ₽.', () => {
-        if (state.rebirths + 1 >= STAGE_REBIRTHS) { state.money -= cost; goToStage2(); return; }
-        state.rebirths++; state.money = START_MONEY; state.crystals = START_CRYSTALS;
+    const last = state.rebirths + n >= STAGE_REBIRTHS;
+    confirmBox(last ? '150-е перерождение! Откроется новый интерфейс. Машины, номера и кристаллы останутся. Деньги, бонусы за перерождения, тюнинг и бизнесы сбросятся.' : `Купить перерождений: <b>${n}</b> за <b>${fmt(cost)} ₽</b>. Вы потеряете ВСЁ, но получите +${n * 0.25}% к удаче.`, () => {
+        if (state.rebirths + n >= STAGE_REBIRTHS) { state.money -= cost; goToStage2(); return; }
+        state.rebirths += n; state.money = START_MONEY; state.crystals = START_CRYSTALS;
         state.garage = []; state.contracts = []; state.battleCar = null; state.pending = { car: [], number: [] };
         state.usd = 0; state.eur = 0; state.cny = 0; state.loanCollateralUid = null;
         updateUI(); infoBox('🔄 Перерождение!', `Перерождений: ${state.rebirths} (+${(state.rebirths * 0.25).toFixed(2)}% к удаче).<br>Старт: ${fmt(START_MONEY)} ₽`);
@@ -2034,14 +2108,26 @@ const BOT_AV = ['😈','🥷','🦊','🐺','🦁','💀','🤖','👽'];
 const BATTLE_BUDGET = 40000000, BATTLE_SPIN_COST = 5000000, BATTLE_TIME = 30;
 let lobbies = [], battling = false, battleState = null;
 function genLobby() {
-    const pool = CARS_DB.filter(c => c.rarity !== 'hyper' && c.rarity !== 'ultra');
+    // машина соперника всегда по цене твоей ставки: от 80% до 120%
+    const my = getBattleCar(), base = my ? my.price : 2000000;
+    let pool = CARS_DB.filter(c => c.price >= base * 0.8 && c.price <= base * 1.2);
+    if (!pool.length) pool = CARS_DB.filter(c => c.price <= base * 1.2).sort((a, b) => b.price - a.price).slice(0, 3);
+    if (!pool.length) pool = [[...CARS_DB].sort((a, b) => a.price - b.price)[0]];
     const car = pool[Math.floor(Math.random() * pool.length)];
     return { name: BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)], av: BOT_AV[Math.floor(Math.random() * BOT_AV.length)], stars: 3 + Math.floor(Math.random() * 7), car: { ...car, type: 'car' } };
+}
+const fairBet = (my, car) => car.price <= Math.max(my.price * 1.2, Math.min(...CARS_DB.map(c => c.price)));
+// батловые крутки не должны накручивать гарант Legendary
+function battleRandomCar() {
+    const pity = state.pityCounter;
+    const car = getRandomItem('car', false);
+    state.pityCounter = pity;
+    return car;
 }
 function ensureLobbies() { while (lobbies.length < 4) lobbies.push(genLobby()); }
 function refreshLobbies() { if (battling) return; lobbies = []; ensureLobbies(); updateBattleUI(); }
 const getBattleCar = () => state.garage.find(i => i.uid === state.battleCar && i.type === 'car') || null;
-function selectBattleCar() { if (battling) return; pickSingleCar(u => { state.battleCar = u; updateBattleUI(); saveGame(); }); }
+function selectBattleCar() { if (battling) return; pickSingleCar(u => { state.battleCar = u; lobbies = []; ensureLobbies(); updateBattleUI(); saveGame(); }); }
 function updateBattleUI() {
     const my = getBattleCar(); if (!my) state.battleCar = null;
     $('battle-mmr').textContent = state.mmr; $('battle-rank').textContent = rankName(state.mmr); $('battle-need').textContent = state.mmr;
@@ -2053,13 +2139,14 @@ function updateBattleUI() {
 }
 function botSpins(budget) {
     const items = []; let money = budget;
-    while (money >= BATTLE_SPIN_COST && items.length < 100) { money -= BATTLE_SPIN_COST; items.push({ ...getRandomItem('car', false), type: 'car' }); }
+    while (money >= BATTLE_SPIN_COST && items.length < 100) { money -= BATTLE_SPIN_COST; items.push({ ...battleRandomCar(), type: 'car' }); }
     return items;
 }
 function startBattle(i) {
     if (battling) return;
     const my = getBattleCar(); if (!my) { toast('Выберите машину для ставки'); return; }
     const lb = lobbies[i]; if (!lb) return;
+    if (!fairBet(my, lb.car)) { lobbies = []; ensureLobbies(); updateBattleUI(); toast('Соперники обновлены под твою ставку'); return; }
     battling = true;
     const botItems = botSpins(BATTLE_BUDGET), botSum = botItems.reduce((s, it) => s + it.price, 0);
     battleState = { my, lb, botItems, botSum, myItems: [], myMoney: BATTLE_BUDGET, over: false, timeLeft: BATTLE_TIME, timerIv: null };
@@ -2081,7 +2168,7 @@ function battleSpin() {
     const b = battleState; if (!b || b.over) return;
     if (b.myMoney < BATTLE_SPIN_COST) { toast('Бюджет закончился!'); return; }
     b.myMoney -= BATTLE_SPIN_COST;
-    const it = { ...getRandomItem('car', false), type: 'car' };
+    const it = { ...battleRandomCar(), type: 'car' };
     b.myItems.push(it);
     const sum = b.myItems.reduce((s, x) => s + x.price, 0);
     const disp = $('battle-display');
@@ -3071,6 +3158,33 @@ span.rvc{display:inline-block}
 /* ===== РЕКЛАМА MAIL.RU 320x100 ===== */
 .ad-wrap{display:flex;justify-content:center;align-items:center;height:100px;max-height:none;border:0}
 .ad-box{width:320px;height:100px}
+
+/* ===== КОМПЬЮТЕР И ТВ (на телефоне не действует) ===== */
+@media (min-width: 900px) and (min-height: 500px) {
+  #app { max-width: none; box-shadow: none; --side: max(24px, calc((100% - 1180px) / 2)); }
+  .top-bar { padding-left: var(--side); padding-right: var(--side); }
+  .screen-header { padding-left: var(--side); padding-right: var(--side); }
+  .pad { width: 100%; max-width: 1228px; margin: 0 auto; padding: 20px 24px 40px; }
+  .res-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .garage-list { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .pick-grid { grid-template-columns: repeat(3, 1fr); }
+  .crystal-grid { grid-template-columns: repeat(4, 1fr); }
+  .modal-box { max-width: 560px; }
+  #toast { max-width: 520px; }
+  .spin-display { min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
+  #screen-autosalon .pad, #screen-gosznaki .pad, #screen-upgrade .pad, #screen-upgrade-num .pad, #screen-battle .pad, #screen-profile .pad, #screen-settings .pad, #screen-rules .pad { max-width: 860px; }
+  .menu-item, .res-card.pickable, .list-item, .g-card { cursor: pointer; }
+  .menu-item:hover { border-color: rgba(246,200,98,.6); transform: translateY(-3px); }
+  ::-webkit-scrollbar { width: 10px; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 6px; }
+  .main-screen { padding-left: max(24px, calc((100% - 820px) / 2)); padding-right: max(24px, calc((100% - 820px) / 2)); }
+  .bottom-nav { max-width: 820px; margin-left: auto; margin-right: auto; }
+  .scene-car .car-svg { max-width: 440px; }
+  .scene-car .car-photo { max-width: 560px; max-height: 38vh; }
+}
+/* большие экраны и ТВ: всё крупнее */
+@media (min-width: 1800px) and (min-height: 900px) { #app { zoom: 1.35; height: calc(100dvh / 1.35); } }
+@media (min-width: 2400px) and (min-height: 1300px) { #app { zoom: 1.8; height: calc(100dvh / 1.8); } }
+@media (min-width: 3400px) and (min-height: 1900px) { #app { zoom: 2.6; height: calc(100dvh / 2.6); } }
 </style>
 <script defer src="https://revionapp.ru/v.js" data-site="numbergive-online-e19711"></scr~ipt>
 </head>
@@ -3461,6 +3575,11 @@ span.rvc{display:inline-block}
                     <div class="bg-grid" id="bg-grid"></div>
                 </div>
                 <button class="btn btn-purple" onclick="rebirth()">🔄 ПЕРЕРОЖДЕНИЕ (<span id="ui-rebirth-cost">100 000 000 ₽</span>)</button>
+                <div class="btn-row">
+                    <button class="btn btn-glass" onclick="rebirth(5)">×5</button>
+                    <button class="btn btn-glass" onclick="rebirth(10)">×10</button>
+                    <button class="btn btn-glass" onclick="rebirth('max')">Максимум</button>
+                </div>
                 <button class="btn btn-danger" onclick="resetAll()">🗑️ НАЧАТЬ ИГРУ ЗАНОВО</button>
             </div>
         </div>
@@ -4634,11 +4753,17 @@ function renderBgPicker() {
     });
 }
 const rebirthCost = () => 100000000 + luckRebirths() * 350000000;
-function rebirth() {
-    const cost = rebirthCost();
+// цена n перерождений подряд: каждое следующее дороже на 350 млн
+const rebirthSum = n => n * rebirthCost() + 350000000 * n * (n - 1) / 2;
+function rebirth(count = 1) {
+    const limit = Infinity;
+    let n = 0;
+    if (count === 'max') { while (n < Math.min(limit, 10000) && rebirthSum(n + 1) <= state.money) n++; n = Math.max(n, 1); }
+    else n = Math.min(count, limit);
+    const cost = rebirthSum(n);
     if (state.money < cost) { toast(`Нужно ${fmt(cost)} ₽`); return; }
-    confirmBox('Вы потеряете ВСЁ, но получите +0.25% к удаче.', () => {
-        state.rebirths++; state.money = START_MONEY; state.crystals = START_CRYSTALS;
+    confirmBox(`Купить перерождений: <b>${n}</b> за <b>${fmt(cost)} ₽</b>. Вы потеряете ВСЁ, но получите +${n * 0.25}% к удаче.`, () => {
+        state.rebirths += n; state.money = START_MONEY; state.crystals = START_CRYSTALS;
         state.garage = []; state.contracts = []; state.battleCar = null; state.pending = { car: [], number: [] };
         state.usd = 0; state.eur = 0; state.cny = 0; state.loanCollateralUid = null;
         updateUI(); infoBox('🔄 Перерождение!', `Перерождений: ${state.rebirths} (+${(luckRebirths() * 0.25).toFixed(2)}% к удаче)`);
@@ -4873,14 +4998,26 @@ const BOT_AV = ['😈','🥷','🦊','🐺','🦁','💀','🤖','👽'];
 const BATTLE_BUDGET = 40000000, BATTLE_SPIN_COST = 5000000, BATTLE_TIME = 30;
 let lobbies = [], battling = false, battleState = null;
 function genLobby() {
-    const pool = CARS_DB.filter(c => c.rarity !== 'hyper' && c.rarity !== 'ultra');
+    // машина соперника всегда по цене твоей ставки: от 80% до 120%
+    const my = getBattleCar(), base = my ? my.price : 2000000;
+    let pool = CARS_DB.filter(c => c.price >= base * 0.8 && c.price <= base * 1.2);
+    if (!pool.length) pool = CARS_DB.filter(c => c.price <= base * 1.2).sort((a, b) => b.price - a.price).slice(0, 3);
+    if (!pool.length) pool = [[...CARS_DB].sort((a, b) => a.price - b.price)[0]];
     const car = pool[Math.floor(Math.random() * pool.length)];
     return { name: BOT_NAMES[Math.floor(Math.random() * BOT_NAMES.length)], av: BOT_AV[Math.floor(Math.random() * BOT_AV.length)], stars: 3 + Math.floor(Math.random() * 7), car: { ...car, type: 'car' } };
+}
+const fairBet = (my, car) => car.price <= Math.max(my.price * 1.2, Math.min(...CARS_DB.map(c => c.price)));
+// батловые крутки не должны накручивать гарант Legendary
+function battleRandomCar() {
+    const pity = state.pityCounter;
+    const car = getRandomItem('car', false);
+    state.pityCounter = pity;
+    return car;
 }
 function ensureLobbies() { while (lobbies.length < 4) lobbies.push(genLobby()); }
 function refreshLobbies() { if (battling) return; lobbies = []; ensureLobbies(); updateBattleUI(); }
 const getBattleCar = () => state.garage.find(i => i.uid === state.battleCar && i.type === 'car') || null;
-function selectBattleCar() { if (battling) return; pickSingleCar(u => { state.battleCar = u; updateBattleUI(); saveGame(); }); }
+function selectBattleCar() { if (battling) return; pickSingleCar(u => { state.battleCar = u; lobbies = []; ensureLobbies(); updateBattleUI(); saveGame(); }); }
 function updateBattleUI() {
     const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
     const my = getBattleCar(); if (!my) state.battleCar = null;
@@ -4894,13 +5031,14 @@ function updateBattleUI() {
 }
 function botSpins(budget) {
     const items = []; let money = budget;
-    while (money >= BATTLE_SPIN_COST && items.length < 100) { money -= BATTLE_SPIN_COST; items.push({ ...getRandomItem('car', false), type: 'car' }); }
+    while (money >= BATTLE_SPIN_COST && items.length < 100) { money -= BATTLE_SPIN_COST; items.push({ ...battleRandomCar(), type: 'car' }); }
     return items;
 }
 function startBattle(i) {
     if (battling) return;
     const my = getBattleCar(); if (!my) { toast('Выберите машину'); return; }
     const lb = lobbies[i]; if (!lb) return;
+    if (!fairBet(my, lb.car)) { lobbies = []; ensureLobbies(); updateBattleUI(); toast('Соперники обновлены под твою ставку'); return; }
     battling = true;
     const botItems = botSpins(BATTLE_BUDGET), botSum = botItems.reduce((s, it) => s + it.price, 0);
     battleState = { my, lb, botItems, botSum, myItems: [], myMoney: BATTLE_BUDGET, over: false, timeLeft: BATTLE_TIME, timerIv: null };
@@ -4922,7 +5060,7 @@ function battleSpin() {
     const b = battleState; if (!b || b.over) return;
     if (b.myMoney < BATTLE_SPIN_COST) { toast('Бюджет кончился!'); return; }
     b.myMoney -= BATTLE_SPIN_COST;
-    const it = { ...getRandomItem('car', false), type: 'car' };
+    const it = { ...battleRandomCar(), type: 'car' };
     b.myItems.push(it);
     const sum = b.myItems.reduce((s, x) => s + x.price, 0);
     const disp = $('battle-display');
