@@ -508,7 +508,7 @@ span.rvc { display: inline-block; }
             <div class="pad">
                 <div class="upg-row-multi">
                     <div class="upg-col">
-                        <div class="upg-cap" style="text-align:center;">ТВОИ (до 6)</div>
+                        <div class="upg-cap" style="text-align:center;">ТВОИ (до 20)</div>
                         <div class="upg-grid" id="upg-grid-cur" onclick="chooseUpgradeCar()"></div>
                     </div>
                     <div class="upg-arrow">➜</div>
@@ -543,7 +543,7 @@ span.rvc { display: inline-block; }
             <div class="pad">
                 <div class="upg-row-multi">
                     <div class="upg-col">
-                        <div class="upg-cap" style="text-align:center;">ТВОИ (до 6)</div>
+                        <div class="upg-cap" style="text-align:center;">ТВОИ (до 20)</div>
                         <div class="upg-grid" id="upgn-grid-cur" onclick="chooseUpgradeNumber()"></div>
                     </div>
                     <div class="upg-arrow">➜</div>
@@ -636,7 +636,7 @@ span.rvc { display: inline-block; }
                 </div>
 
                 <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-                    <div class="loan-badge"><span>💳 Кредит (до 500 млн ₽)</span><span id="loan-badge-val" style="color:var(--red); font-size:12px;"></span></div>
+                    <div class="loan-badge"><span>💳 Кредит (до 5 млрд ₽)</span><span id="loan-badge-val" style="color:var(--red); font-size:12px;"></span></div>
                     <div id="loan-active-box" style="display:none; flex-direction:column; gap:8px;">
                         <div style="background: var(--card-2); border-radius:14px; padding:12px; text-align:center;">
                             <div style="font-size:11px; color: var(--muted);">Долг</div>
@@ -647,8 +647,8 @@ span.rvc { display: inline-block; }
                         <button class="btn btn-green" onclick="repayLoan()">Выплатить <span id="loan-repay-sum"></span></button>
                     </div>
                     <div id="loan-form-box" style="display:flex; flex-direction:column; gap:8px;">
-                        <div style="font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5;">• до 10 млн — без залога<br>• 10–100 млн — залог: машина ≥ 5 млн ₽<br>• 100–500 млн — залог: машина ≥ 30 млн ₽</div>
-                        <input type="number" id="loan-amount" class="input-field" placeholder="Сумма кредита (до 500 000 000 ₽)">
+                        <div style="font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5;">• свыше 500 млн: 10%, залог от 300 млн<br>• до 10 млн — без залога<br>• 10–100 млн — залог: машина ≥ 5 млн ₽<br>• 100–500 млн — залог: машина ≥ 30 млн ₽</div>
+                        <input type="number" id="loan-amount" class="input-field" placeholder="Сумма кредита (до 5 000 000 000 ₽)">
                         <select id="loan-term" class="input-field">
                             <option value="0.5">Срок: 30 минут</option><option value="1">Срок: 1 час</option><option value="1.5">Срок: 1.5 часа</option><option value="2">Срок: 2 часа</option>
                         </select>
@@ -815,11 +815,11 @@ span.rvc { display: inline-block; }
                 <p><b>1. Крутка:</b> в автосалоне тратите рубли, в госзнаках — кристаллы. X10 даёт 10 предметов сразу.</p>
                 <p><b>2. Гараж:</b> выбитое можно оставить или продать.</p>
                 <p><b>3. Батлы:</b> 40 млн ₽ на 30 секунд, побеждает тот, у кого сумма машин больше.</p>
-                <p><b>4. Апгрейдер:</b> рискните машиной или номером ради более дорогого. Можно ставить до 6 штук за раз и выбирать любой шанс от 1% до 95%. Пока крутится колесо, выйти из апгрейдера нельзя. При проигрыше предмет сгорает, но вы получаете <b>кэшбек 10%</b>.</p>
+                <p><b>4. Апгрейдер:</b> рискните машиной или номером ради более дорогого. Можно ставить до 20 штук за раз и выбирать любой шанс от 1% до 95%. Пока крутится колесо, выйти из апгрейдера нельзя. При проигрыше предмет сгорает, но вы получаете <b>кэшбек 10%</b>.</p>
                 <p><b>5. Задания:</b> ежедневно 3 задания и награды.</p>
                 <p><b>6. Перерождение:</b> сброс прогресса ради +0.25% к удаче за каждое.</p>
                 <p><b>7. Помощь:</b> баланс &lt; 4 999 999 ₽ → +2.5 млн ₽ раз в 30 минут.</p>
-                <p><b>8. Кредит:</b> до 500 млн ₽. До 10 млн — без залога. 10–100 млн — залог машины ≥ 5 млн. 100–500 млн — залог машины ≥ 30 млн. При просрочке банк забирает залоговую (или случайную) машину.</p>
+                <p><b>8. Кредит:</b> до 5 млрд ₽. Свыше 500 млн: под 10%, залог от 300 млн. До 10 млн — без залога. 10–100 млн — залог машины ≥ 5 млн. 100–500 млн — залог машины ≥ 30 млн. При просрочке банк забирает залоговую (или случайную) машину.</p>
                 <p><b>9. Крипта:</b> BTC, ETH, SOL — цена меняется каждые 5 секунд, у рынка бывают растущие и падающие тренды: ловите рост и продавайте в плюс. Комиссия 1%.</p>
                 <p><b>10. Кристаллы:</b> рулетка, дуэль 50/50, ежедневный бонус, магазин и обмен 50 000 💎 → 300 млн ₽.</p>
                 <p><b>11. Бизнесы:</b> 6 бизнесов дают пассивный доход. Налог 13% с собранного. Можно собрать все бизнесы подряд, но выйти из вкладки можно только после оплаты налога.</p>
@@ -911,7 +911,7 @@ const START_MONEY = 20000000;
 const START_CRYSTALS = 10060;
 const SAVE_KEY = 'numberday_save_v15';
 const UPGRADE_CASHBACK = 0.10;
-const MAX_UPG = 6;
+const MAX_UPG = 20;
 const CRY_EXCHANGE_RATE = 300000000; // 50 000 💎 -> 300 000 000 ₽
 
 const REGISTRY_KEY = 'numberday_players_registry_v1';
@@ -1298,7 +1298,7 @@ function renderTasks() {
     }).join('');
 }
 const AID_THRESHOLD = 4999999, AID_AMOUNT = 2500000, AID_INTERVAL = 30 * 60 * 1000;
-const LOAN_MAX = 500000000, LOAN_TIER1 = 10000000, LOAN_TIER2 = 100000000;
+const LOAN_MAX = 5000000000, LOAN_TIER1 = 10000000, LOAN_TIER2 = 100000000;
 const COLLATERAL_MIN_1 = 5000000, COLLATERAL_MIN_2 = 30000000;
 function checkLoanExpired() {
     if (state.loan > 0 && state.loanDueAt && Date.now() >= state.loanDueAt) {
@@ -1908,7 +1908,7 @@ function updateUpgradeUI() {
     const gridCur = $('upg-grid-cur');
     if (gridCur) {
         let h = '';
-        for (let i = 0; i < MAX_UPG; i++) {
+        for (let i = 0; i < Math.min(MAX_UPG, Math.max(6, upgUids.length + 1 + (upgUids.length + 1) % 2)); i++) {
             const u = upgUids[i], car = u ? state.garage.find(x => x.uid === u) : null;
             if (car) h += `<div class="upg-slot filled r-${car.rarity}" title="${car.name}"><span class="upg-remove" onclick="event.stopPropagation();removeUpgCar('${car.uid}')">✕</span>${carSVG(car)}<div class="li-green" style="font-size:10px;">${fmt(car.price)} ₽</div></div>`;
             else h += `<div class="upg-slot"><div class="upg-plus">＋</div></div>`;
@@ -2022,7 +2022,7 @@ function updateUpgradeNumUI() {
     const gridCur = $('upgn-grid-cur');
     if (gridCur) {
         let h = '';
-        for (let i = 0; i < MAX_UPG; i++) {
+        for (let i = 0; i < Math.min(MAX_UPG, Math.max(6, upgnUids.length + 1 + (upgnUids.length + 1) % 2)); i++) {
             const u = upgnUids[i], num = u ? state.garage.find(x => x.uid === u) : null;
             if (num) h += `<div class="upg-slot filled r-${num.rarity}"><span class="upg-remove" onclick="event.stopPropagation();removeUpgNum('${num.uid}')">✕</span>${plateHTML(num, true)}<div class="li-green" style="font-size:10px; color:#6fd3ff;">${fmt(num.price)} 💎</div></div>`;
             else h += `<div class="upg-slot"><div class="upg-plus">＋</div></div>`;
@@ -2725,6 +2725,258 @@ updateUI();
 setTimeout(tickLoader, 200);
 applyCustomIcons();
 </scr~ipt>
+<script>
+/* ===== КОМПАНИИ, АПГРЕЙД ДО 20, БОЛЬШИЕ КРЕДИТЫ ===== */
+(() => {
+/* ----- выбор до 20 штук в апгрейдер галочками ----- */
+function picker(title, type, getUids, setUids, refresh) {
+    const items = state.garage.filter(i => i.type === type).sort((a, b) => b.price - a.price);
+    if (!items.length) return toast('В гараже пусто');
+    const sel = new Set(getUids());
+    const draw = () => { document.querySelectorAll('#multi-pick .pick-card').forEach(e => e.classList.toggle('picked', sel.has(e.dataset.u))); document.getElementById('multi-count').textContent = `${sel.size}/${MAX_UPG}`; };
+    openModal(`<div class="modal-title">${title} <span id="multi-count"></span></div>
+        <div class="co-row"><button class="chip" id="multi-cheap">Взять дешёвые</button><button class="chip" id="multi-clear">Сбросить</button></div>
+        <div class="pick-grid" id="multi-pick">${items.map(c => `<div class="pick-card r-${c.rarity}" data-u="${c.uid}">${artOf(c, true)}<div class="pc-name">${type === 'car' ? c.name : ''}</div><div class="pc-price">${fmt(c.price)} ${type === 'car' ? '₽' : '💎'}</div></div>`).join('')}</div>
+        <button class="btn btn-gold" id="multi-ok">Готово</button>`);
+    document.getElementById('multi-pick').onclick = e => { const card = e.target.closest('.pick-card'); if (!card) return; const u = card.dataset.u; if (sel.has(u)) sel.delete(u); else if (sel.size < MAX_UPG) sel.add(u); else return toast(`Максимум ${MAX_UPG}`); draw(); };
+    document.getElementById('multi-cheap').onclick = () => { [...items].reverse().forEach(i => { if (sel.size < MAX_UPG) sel.add(i.uid); }); draw(); };
+    document.getElementById('multi-clear').onclick = () => { sel.clear(); draw(); };
+    document.getElementById('multi-ok').onclick = () => { setUids([...sel]); closeModal(); refresh(); };
+    draw();
+}
+chooseUpgradeCar = () => { if (!upgBusy) picker('Машины', 'car', () => upgUids, v => upgUids = v, updateUpgradeUI); };
+chooseUpgradeNumber = () => { if (!upgnBusy) picker('Номера', 'number', () => upgnUids, v => upgnUids = v, updateUpgradeNumUI); };
+
+/* ----- кредит до 5 млрд ----- */
+const BIG = 5e8, BIG_COLLATERAL = 3e8;
+const oldTake = takeLoan;
+takeLoan = function () {
+    const amount = Math.floor(Number(document.getElementById('loan-amount').value)), hours = Number(document.getElementById('loan-term').value);
+    if (state.loan > 0 || !(amount > BIG)) return oldTake();
+    if (amount > LOAN_MAX) return toast(`Максимум ${fmt(LOAN_MAX)} ₽`);
+    if (!hours || hours <= 0 || hours > 2) return toast('Срок до 2 часов');
+    if (!state.garage.some(i => i.type === 'car' && i.price >= BIG_COLLATERAL)) return toast(`Нужна машина-залог от ${fmt(BIG_COLLATERAL)} ₽`);
+    confirmBox(`Кредит <b>${fmt(amount)} ₽</b> под 10%.<br>Вернуть: <b>${fmt(Math.round(amount * 1.1))} ₽</b>.<br>Не вернёшь вовремя: банк заберёт деньги и машины на всю сумму долга.`, () => pickSingleCar(u => {
+        const car = state.garage.find(i => i.uid === u); if (!car || car.price < BIG_COLLATERAL) return toast(`Залог должен быть от ${fmt(BIG_COLLATERAL)} ₽`);
+        finalizeLoan(amount, hours, u); state.loan = Math.round(amount * 1.1); state.loanBig = true; saveGame(); updateUI(); renderBank();
+    }), 'Дальше');
+};
+const oldExpired = checkLoanExpired;
+checkLoanExpired = function () {
+    if (!(state.loan > 0 && state.loanBig)) { if (!(state.loan > 0)) state.loanBig = false; return oldExpired(); }
+    if (!state.loanDueAt || Date.now() < state.loanDueAt) return;
+    let debt = state.loan; const money = Math.min(state.money, debt); state.money -= money; debt -= money;
+    const cars = state.garage.filter(i => i.type === 'car').sort((a, b) => (b.uid === state.loanCollateralUid) - (a.uid === state.loanCollateralUid) || b.price - a.price);
+    let taken = 0;
+    for (const car of cars) { if (debt <= 0) break; state.garage.splice(state.garage.indexOf(car), 1); debt -= car.price; taken++; if (state.battleCar === car.uid) state.battleCar = null; }
+    state.loanCollateralUid = null;
+    if (debt > 0) { state.loan = debt; state.loanDueAt = Date.now() + 3600e3; } else { state.loan = 0; state.loanDueAt = 0; state.loanBig = false; }
+    saveGame(); updateUI();
+    infoBox('🚫 Кредит просрочен!', `Списано денег: ${fmt(money)} ₽, забрано машин: ${taken}.${debt > 0 ? `<br>Остаток долга: ${fmt(debt)} ₽, вернуть за час.` : ''}`);
+};
+const css = document.createElement('style');
+css.textContent = `.co-list{display:flex;flex-direction:column;gap:12px}.co-card{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.co-head{display:flex;gap:12px;align-items:center}.co-head svg{flex-shrink:0}.co-name{font-weight:900}.co-sub{font-size:12px;color:var(--muted);font-weight:600}.co-income{font-weight:900;color:var(--green)}
+.co-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+#multi-pick .pick-card{position:relative;cursor:pointer}#multi-pick .pick-card.picked{outline:3px solid var(--green);outline-offset:-3px}#multi-pick .pick-card.picked::after{content:'✓';position:absolute;top:4px;right:8px;color:var(--green);font-weight:900;font-size:18px}
+.upg-grid{max-height:340px;overflow-y:auto}`;
+document.head.appendChild(css);
+})();
+/* ===== КОМПАНИИ: СИМУЛЯТОР УПРАВЛЕНИЯ ===== */
+(() => {
+const $id = id => document.getElementById(id);
+const logo = (bg, body) => `<svg viewBox="0 0 48 48" width="46" height="46"><rect width="48" height="48" rx="12" fill="${bg}"/>${body}</svg>`;
+const C = {
+ tg: { name: 'Телеграмыч', about: 'мессенджер', price: 2e9, svg: logo('#2f8fe8', '<path d="M9 12h30v19H23l-9 8v-8H9z" fill="#fff"/><path d="M15 19h18M15 25h12" stroke="#2f8fe8" stroke-width="3"/>'),
+   types: ['Чат', 'Видеозвонки', 'Каналы', 'Боты'], feats: ['Шифрование', 'Стикеры', 'Скорость', 'Облако', 'Темы', 'Платежи'] },
+ ms: { name: 'Окнософт', about: 'программы и системы', price: 8e9, svg: logo('#1d7f6e', '<circle cx="24" cy="24" r="14" fill="#fff"/><path d="M24 10v28M10 24h28" stroke="#1d7f6e" stroke-width="4"/>'),
+   types: ['Операционка', 'Офисный пакет', 'Облачный сервис', 'Игровая приставка'], feats: ['Без вылетов', 'Красивый вид', 'Защита', 'Нейросеть', 'Совместимость', 'Скорость'] },
+ ap: { name: 'Грушафон', about: 'телефоны и гаджеты', price: 25e9, svg: logo('#5b4a8a', '<rect x="15" y="8" width="18" height="32" rx="4" fill="#fff"/><circle cx="24" cy="35" r="2" fill="#5b4a8a"/>'),
+   types: ['Смартфон', 'Планшет', 'Часы', 'Наушники'], feats: ['Камера', 'Батарея', 'Дизайн', 'Мощный чип', 'Защита от воды', 'Быстрая зарядка'] },
+ sx: { name: 'Теслакосмос', about: 'ракеты и электрокары', price: 100e9, svg: logo('#14213d', '<path d="M24 7c7 6 8 16 4 25h-8c-4-9-3-19 4-25z" fill="#fff"/><path d="M20 28l-7 11 8-4zM28 28l7 11-8-4z" fill="#ff8a3d"/>'),
+   types: ['Электрокар', 'Спутник', 'Ракета', 'Робот'], feats: ['Автопилот', 'Дальность', 'Надёжность', 'Дизайн', 'Дешёвое производство', 'Мощность'] }
+};
+const ROLES = { dev: ['👨‍💻', 'Разработчик', 'ускоряет и улучшает продукт'], des: ['🎨', 'Дизайнер', 'поднимает оценку'], qa: ['🔍', 'Тестировщик', 'убирает баги'], mkt: ['📣', 'Маркетолог', 'приносит продажи'] };
+const NAMES = ['Артём', 'Лиза', 'Тимур', 'Соня', 'Макс', 'Алина', 'Денис', 'Вика', 'Руслан', 'Катя', 'Ильдар', 'Маша', 'Олег', 'Диана'];
+const OFFICES = [['Гараж', 4, 0], ['Офис', 8, 0.25], ['Бизнес-центр', 14, 0.8], ['Небоскрёб', 22, 2]];
+const ADS = [['Посты у блогеров', 0.02, 0.25], ['Реклама по ТВ', 0.06, 0.6], ['Большая презентация', 0.15, 1.2]];
+const MONTH = 60e3, OFFLINE = 120, TAX = 0.13, NEED = 20, SLOTS = 3;
+const EVENTS = [
+ { t: '🕵️ Хакеры взломали серверы', a: ['Нанять охрану (дорого)', c => { c.cash -= C[c.id].price * 0.03; return 'Атаку отбили.'; }], b: ['Починим сами', c => { c.rep = Math.max(0.5, c.rep - 0.2); return 'Репутация упала.'; }] },
+ { t: '💰 Команда просит повысить зарплату', a: ['Поднять на 10%', c => { c.staff.forEach(s => s.pay = Math.round(s.pay * 1.1)); c.rep = Math.min(2, c.rep + 0.1); return 'Все довольны.'; }], b: ['Отказать', c => { const s = c.staff.splice(Math.floor(Math.random() * c.staff.length), 1)[0]; return s ? `${s.name} уволился.` : 'Некому возмущаться.'; }] },
+ { t: '🤝 Инвестор предлагает деньги за долю', a: ['Взять деньги', c => { c.cash += C[c.id].price * 0.15; c.share = Math.max(0.5, c.share - 0.05); return 'Деньги в кассе, но 5% прибыли теперь у инвестора.'; }], b: ['Отказаться', () => 'Компания остаётся твоей.'] },
+ { t: '📰 Блогер ругает ваш продукт', a: ['Исправить и извиниться', c => { c.cash -= C[c.id].price * 0.015; c.rep = Math.min(2, c.rep + 0.15); return 'Люди оценили.'; }], b: ['Подать в суд', c => { const win = Math.random() < 0.4; c.rep = Math.max(0.5, Math.min(2, c.rep + (win ? 0.2 : -0.3))); return win ? 'Выиграли суд!' : 'Проиграли, все смеются.'; }] }
+];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const money = v => fmt(Math.round(v)) + ' ₽';
+const all = () => state.firms || (state.firms = {});
+let cur = null, tab = 'prod', draft = { type: 0, feats: [] }, last = '';
+
+function candidate(id) {
+    const role = rnd(Object.keys(ROLES)), skill = 1 + Math.floor(Math.random() * Math.random() * 10);
+    return { name: rnd(NAMES), role, skill, pay: Math.round(C[id].price * 0.00012 * (1 + skill) * (0.8 + Math.random() * 0.4)) };
+}
+function newFirm(id) {
+    const f = C[id].feats, hot = {};
+    C[id].types.forEach((t, i) => { const pool = [...f.keys()].sort(() => Math.random() - 0.5); hot[i] = pool.slice(0, 3); });
+    const first = { ...candidate(id), role: 'dev', skill: 3 }; first.pay = Math.round(C[id].price * 0.0005);
+    return { id, cash: C[id].price * 0.2, office: 0, servers: 1, staff: [first], pool: [0, 1, 2].map(() => candidate(id)), poolAt: 0, products: [], dev: null, hype: 0, rep: 1, share: 1, hot, month: 0, last: Date.now(), event: null, log: ['Компания открыта. Начни с вкладки «Продукты».'], profit: 0 };
+}
+const power = (c, role) => c.staff.filter(s => s.role === role).reduce((a, s) => a + s.skill, 0);
+const note = (c, t) => { c.log.unshift(t); c.log.length = Math.min(c.log.length, 12); };
+const demandOf = c => c.products.reduce((a, p) => a + Math.pow(p.q / 6, 2.2) * Math.max(0.15, 1 - p.age * 0.015), 0) * (1 + c.hype) * c.rep * (1 + power(c, 'mkt') * 0.03);
+const roomOf = c => c.servers * 1.2;
+const incomeOf = c => C[c.id].price * 0.007 * Math.min(demandOf(c), roomOf(c)) * c.share;
+const costOf = c => c.staff.reduce((a, s) => a + s.pay, 0) + C[c.id].price * 0.0004 * (c.servers - 1);
+
+function release(c) {
+    const d = c.dev, hits = d.feats.filter(f => c.hot[d.type].includes(f)).length;
+    const dev = power(c, 'dev'), des = power(c, 'des'), qa = power(c, 'qa');
+    const bugs = Math.max(0, d.feats.length - qa / 5) * 0.4;
+    const q = Math.max(1, Math.min(10, Math.round((2.5 + hits * 1.5 + Math.min(2, dev / 8) + Math.min(1.5, des / 7) - bugs + Math.random()) * 10) / 10));
+    const name = `${C[c.id].types[d.type]} ${d.ver}`;
+    if (d.update !== null && c.products[d.update]) Object.assign(c.products[d.update], { name, q, age: 0, ver: d.ver });
+    else c.products.push({ name, type: d.type, q, age: 0, ver: d.ver });
+    const miss = d.feats.filter(f => !c.hot[d.type].includes(f)).map(f => C[c.id].feats[f]);
+    note(c, `🚀 «${name}» вышел: ${q}/10. Угадано фишек: ${hits} из ${d.feats.length}.${miss.length ? ` Людям не важно: ${miss.join(', ')}.` : ''}${bugs > 0.5 ? ' Жалуются на баги.' : ''}`);
+    if (cur === c.id) toast(`🚀 ${name}: оценка ${q}/10`);
+    c.dev = null;
+}
+function monthTick(c, live) {
+    c.month++;
+    const pay = costOf(c), inc = incomeOf(c);
+    c.profit = inc - pay; c.cash += c.profit;
+    c.products.forEach(p => p.age++);
+    c.hype *= 0.9;
+    if (c.dev) { c.dev.left -= 1 + power(c, 'dev') / 12; if (c.dev.left <= 0) release(c); }
+    if (c.cash < 0) { c.cash = 0; const s = c.staff.pop(); if (s) note(c, `💸 Нечем платить: ${s.name} ушёл.`); }
+    if (c.month % 5 === 0) c.pool = [0, 1, 2].map(() => candidate(c.id));
+    if (live && !c.event && c.month % 12 === 0) c.event = Math.floor(Math.random() * EVENTS.length);
+}
+function advance() {
+    Object.values(all()).forEach(c => {
+        let n = Math.floor((Date.now() - c.last) / MONTH);
+        if (n <= 0) return;
+        const live = n < 3;
+        c.last += n * MONTH; n = Math.min(n, OFFLINE);
+        while (n--) monthTick(c, live);
+    });
+}
+
+const btn = (act, text, cls = 'btn-gold', off = false) => `<button class="btn ${cls} btn-sm" data-act="${act}" ${off ? 'disabled style="opacity:.4"' : ''}>${text}</button>`;
+const card = h => `<div class="co-card">${h}</div>`;
+const row = (a, b) => `<div class="co-row"><div>${a}</div>${b}</div>`;
+const sub = t => `<div class="co-sub">${t}</div>`;
+function views(c) {
+    const D = C[c.id], P = D.price;
+    if (tab === 'prod') {
+        let h = '';
+        if (c.dev) h += card(`<b>🛠️ В разработке: ${D.types[c.dev.type]} ${c.dev.ver}</b><div class="co-bar"><i style="width:${Math.max(3, 100 - c.dev.left / c.dev.total * 100)}%"></i></div>${sub('Осталось примерно ' + Math.ceil(c.dev.left / (1 + power(c, 'dev') / 12)) + ' мес. (1 месяц = 1 минута)')}`);
+        else {
+            const full = c.products.length >= SLOTS, cost = P * (0.05 + 0.025 * draft.feats.length);
+            h += card(`<b>➕ Новый продукт</b>${full ? sub('Линейка заполнена (3). Сними старый продукт или обнови его.') : ''}
+                <div class="co-chips">${D.types.map((t, i) => `<button class="chip ${draft.type === i ? 'active' : ''}" data-act="type:${i}">${t}</button>`).join('')}</div>
+                ${sub('Выбери до 3 фишек. Угадаешь, что хотят люди, будет высокая оценка.')}
+                <div class="co-chips">${D.feats.map((f, i) => `<button class="chip ${draft.feats.includes(i) ? 'active' : ''}" data-act="feat:${i}">${f}</button>`).join('')}</div>
+                ${btn('make', `Начать разработку за ${money(cost)}`, 'btn-gold', full || !draft.feats.length)}`);
+        }
+        h += c.products.map((p, i) => card(row(`<b>${p.name}</b>${sub(`оценка ${p.q}/10 • на рынке ${p.age} мес.${p.age > 25 ? ' • устаревает' : ''}`)}`, `<b class="co-score">${p.q}</b>`) +
+            `<div class="co-chips">${btn('upd:' + i, `Новая версия (${money(P * 0.04 + P * 0.025 * draft.feats.length)})`, 'btn-glass', !!c.dev || !draft.feats.length)}${btn('drop:' + i, 'Снять', 'btn-danger')}</div>`)).join('');
+        return h + (c.products.length ? sub('Для новой версии сначала отметь фишки выше.') : '');
+    }
+    if (tab === 'team') {
+        const max = OFFICES[c.office][1];
+        const person = (s, b) => card(row(`<b>${ROLES[s.role][0]} ${s.name}</b>, ${ROLES[s.role][1].toLowerCase()}${sub(`навык ${s.skill}/10 • ${money(s.pay)} в месяц • ${ROLES[s.role][2]}`)}`, b));
+        return sub(`Команда: ${c.staff.length} из ${max}`) + c.staff.map((s, i) => person(s, btn('fire:' + i, 'Уволить', 'btn-danger'))).join('') +
+            '<div class="sec-title">Кандидаты (меняются раз в 5 мин)</div>' + c.pool.map((s, i) => person(s, btn('hire:' + i, 'Нанять', 'btn-green', c.staff.length >= max))).join('');
+    }
+    if (tab === 'grow') {
+        const next = OFFICES[c.office + 1];
+        return card(`<b>🏢 ${OFFICES[c.office][0]}</b>${sub('Мест для команды: ' + OFFICES[c.office][1])}${next ? btn('office', `Переехать: ${next[0]}, ${next[1]} мест, за ${money(P * next[2])}`) : ''}`) +
+            card(`<b>🖥️ Мощности: ур. ${c.servers}</b>${sub(`Спрос ${demandOf(c).toFixed(1)} из ${roomOf(c).toFixed(1)}.${demandOf(c) > roomOf(c) ? ' ⚠️ Не справляешься, теряешь деньги!' : ''}`)}${btn('server', `Расширить за ${money(P * 0.06 * c.servers)}`, 'btn-gold', c.servers >= 15)}`) +
+            card(`<b>📣 Реклама</b>${sub('Ажиотаж сейчас: +' + Math.round(c.hype * 100) + '%. Со временем спадает.')}${ADS.map((a, i) => btn('ad:' + i, `${a[0]}: +${a[2] * 100}% за ${money(P * a[1])}`, 'btn-glass', !c.products.length)).join('')}`);
+    }
+    return card(`<b>🏦 Касса компании</b>${sub('Всё платится отсюда: зарплаты, разработка, реклама.')}
+        <input type="number" id="co-sum" class="input-field" placeholder="Сумма, ₽" min="1">
+        <div class="co-chips">${btn('put', 'Вложить свои', 'btn-glass')}${btn('take', 'Вывести себе (налог 13%)', 'btn-green')}</div>
+        ${sub('Пустое поле у «Вывести» заберёт всю кассу.')}${btn('sell', `Продать компанию за ${money(P * 0.5)}`, 'btn-danger')}`) +
+        card('<b>📋 Журнал</b>' + c.log.map(sub).join(''));
+}
+function render() {
+    const box = $id('co-screen'); if (!box || !cur) return;
+    const c = all()[cur]; if (!c) return close();
+    const D = C[cur];
+    const ev = c.event === null ? '' : card(`<b>${EVENTS[c.event].t}</b><div class="co-chips">${btn('ev:a', EVENTS[c.event].a[0])}${btn('ev:b', EVENTS[c.event].b[0], 'btn-glass')}</div>`);
+    const h = `<div class="screen-header"><button class="back-btn" data-act="close">‹</button><div class="screen-title">${D.name}</div></div><div class="pad co-pad">
+        <div class="co-stats"><div><small>Касса</small><b>${money(c.cash)}</b></div><div><small>Прибыль в месяц</small><b style="color:var(${incomeOf(c) - costOf(c) < 0 ? '--red' : '--green'})">${money(incomeOf(c) - costOf(c))}</b></div><div><small>Зарплаты и расходы</small><b>${money(costOf(c))}</b></div><div><small>Репутация</small><b>${'⭐'.repeat(Math.max(1, Math.round(c.rep * 2.5)))}</b></div></div>
+        ${ev}${c.log[0] ? card(sub(c.log[0])) : ''}
+        <div class="co-chips">${[['prod', 'Продукты'], ['team', 'Команда'], ['grow', 'Развитие'], ['money', 'Финансы']].map(t => `<button class="chip ${tab === t[0] ? 'active' : ''}" data-act="tab:${t[0]}">${t[1]}</button>`).join('')}</div>
+        ${views(c)}</div>`;
+    if (h !== last) { const top = box.scrollTop, val = $id('co-sum') && $id('co-sum').value; box.innerHTML = h; last = h; box.scrollTop = top; if (val && $id('co-sum')) $id('co-sum').value = val; }
+}
+function open(id) {
+    let box = $id('co-screen');
+    if (!box) { box = document.createElement('div'); box.id = 'co-screen'; $id('app').appendChild(box); box.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b.dataset.act); }); }
+    cur = id; tab = 'prod'; draft = { type: 0, feats: [] }; last = ''; box.style.display = 'block'; advance(); render(); box.scrollTop = 0;
+}
+function close() { cur = null; const b = $id('co-screen'); if (b) b.style.display = 'none'; list(); }
+const save = () => { saveGame(); updateUI(); render(); };
+function spend(c, v) { if (c.cash < v) { toast('Не хватает денег в кассе (вкладка «Финансы»)'); return false; } c.cash -= v; return true; }
+function act(a) {
+    if (a === 'close') return close();
+    const [k, v] = a.split(':'), n = +v, c = all()[cur], P = C[cur].price;
+    if (k === 'tab') tab = v;
+    if (k === 'type') draft.type = n;
+    if (k === 'feat') { if (draft.feats.includes(n)) draft.feats = draft.feats.filter(x => x !== n); else if (draft.feats.length < 3) draft.feats.push(n); else toast('Не больше 3 фишек'); }
+    if ((k === 'make' || k === 'upd') && !c.dev && draft.feats.length) {
+        const old = k === 'upd' ? c.products[n] : null, type = old ? old.type : draft.type;
+        if (!old && c.products.length >= SLOTS) return;
+        if (!spend(c, old ? P * 0.04 + P * 0.025 * draft.feats.length : P * (0.05 + 0.025 * draft.feats.length))) return;
+        const total = 3 + draft.feats.length * 1.5;
+        c.dev = { type, feats: [...draft.feats], left: total, total, ver: old ? old.ver + 1 : 1 + c.products.filter(p => p.type === type).length, update: old ? n : null };
+        draft.feats = [];
+    }
+    if (k === 'drop') return confirmBox(`Снять «${c.products[n].name}» с продажи?`, () => { c.products.splice(n, 1); if (c.dev && c.dev.update !== null) c.dev.update = c.dev.update === n ? null : c.dev.update - (c.dev.update > n); save(); }, 'Снять');
+    if (k === 'hire' && c.staff.length < OFFICES[c.office][1]) c.staff.push(c.pool.splice(n, 1)[0]);
+    if (k === 'fire') c.staff.splice(n, 1);
+    if (k === 'office' && OFFICES[c.office + 1] && spend(c, P * OFFICES[c.office + 1][2])) c.office++;
+    if (k === 'server' && c.servers < 15 && spend(c, P * 0.06 * c.servers)) c.servers++;
+    if (k === 'ad' && spend(c, P * ADS[n][1])) { c.hype = Math.min(2, c.hype + ADS[n][2]); note(c, '📣 Реклама запущена: ' + ADS[n][0]); }
+    if (k === 'ev' && c.event !== null) { const msg = EVENTS[c.event][v][1](c); c.cash = Math.max(0, c.cash); c.event = null; note(c, msg); toast(msg); }
+    if (k === 'put') { const s = Math.floor(+$id('co-sum').value); if (!(s > 0) || s > state.money) return toast('Введи сумму не больше баланса'); state.money -= s; c.cash += s; $id('co-sum').value = ''; }
+    if (k === 'take') { const s = Math.floor(Math.min(+$id('co-sum').value || c.cash, c.cash)); if (s < 1) return toast('Касса пустая'); c.cash -= s; earnMoney(Math.floor(s * (1 - TAX))); $id('co-sum').value = ''; toast(`💵 +${money(s * (1 - TAX))}`); }
+    if (k === 'sell') return confirmBox(`Продать «${C[cur].name}» за <b>${money(P * 0.5)}</b>? Касса и продукты пропадут.`, () => { earnMoney(P * 0.5); delete all()[cur]; saveGame(); updateUI(); close(); }, 'Продать');
+    save();
+}
+
+/* список во вкладке «Бизнесы» */
+let listHtml = '';
+function list() {
+    const screen = $id('screen-business'); if (!screen) return;
+    let box = $id('companies');
+    if (!box) { box = document.createElement('div'); box.id = 'companies'; box.className = 'co-list'; (screen.querySelector('.pad') || screen).appendChild(box); listHtml = ''; }
+    // возврат денег за компании из прошлой версии
+    if (state.companies) { const old = { msg: 2e9, auto: 8e9, shop: 25e9, space: 100e9 }; Object.keys(state.companies).forEach(k => { state.money += old[k] || 0; }); delete state.companies; saveGame(); updateUI(); }
+    const h = '<div class="sec-title">Компании: управляй сам</div>' + (state.rebirths < NEED ? card(sub(`🔒 Откроются после ${NEED} перерождений. Сейчас: ${state.rebirths}`)) :
+        Object.entries(C).map(([id, d]) => { const c = all()[id];
+            return card(`<div class="co-head">${d.svg}<div><div class="co-name">${d.name}</div>${sub(c ? `касса ${money(c.cash)}${c.event !== null ? ' • ❗ нужно решение' : ''}` : d.about)}</div></div><button class="btn ${c ? 'btn-green' : 'btn-gold'}" onclick="${c ? 'firmOpen' : 'firmBuy'}('${id}')">${c ? 'Управлять' : 'Купить за ' + money(d.price)}</button>`); }).join(''));
+    if (h !== listHtml || !box.innerHTML) { box.innerHTML = h; listHtml = h; }
+}
+window.firmOpen = open;
+window.firmBuy = id => { if (state.rebirths < NEED || all()[id]) return; if (state.money < C[id].price) return toast('Не хватает денег');
+    confirmBox(`Купить «${C[id].name}» за <b>${money(C[id].price)}</b>?<br>В кассе сразу будет ${money(C[id].price * 0.2)}.`, () => { if (state.money < C[id].price || all()[id]) return; state.money -= C[id].price; all()[id] = newFirm(id); saveGame(); updateUI(); open(id); }, 'Купить'); };
+const oldRender = renderBusinesses;
+renderBusinesses = function () { oldRender.apply(this, arguments); list(); };
+setInterval(() => { advance(); if (cur) render(); const s = $id('screen-business'); if (!cur && s && s.classList.contains('active')) list(); }, 1000);
+const css = document.createElement('style');
+css.textContent = `#co-screen{display:none;position:absolute;inset:0;z-index:400;overflow-y:auto;background:var(--app-bg)}
+.co-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.co-stats>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}.co-stats small{display:block;font-size:11px;color:var(--muted)}.co-stats b{font-size:13px}
+.co-chips{display:flex;flex-wrap:wrap;gap:8px}.co-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.co-bar i{display:block;height:100%;background:var(--green)}
+.co-score{font-size:22px;color:var(--green)}.co-card .btn-sm{width:auto}
+@media (min-width:900px) and (min-height:500px){.co-pad{max-width:860px!important}}`;
+document.head.appendChild(css);
+})();
+</scr~ipt>
 </body>
 </html>
 </script>
@@ -3364,7 +3616,7 @@ span.rvc{display:inline-block}
                 <div class="inner-panel active" id="upg-car">
                     <div class="upg-row-multi">
                         <div class="upg-col">
-                            <div class="upg-cap" style="text-align:center;">ТВОИ (до 6)</div>
+                            <div class="upg-cap" style="text-align:center;">ТВОИ (до 20)</div>
                             <div class="upg-grid" id="upg-grid-cur" onclick="chooseUpgradeCar()"></div>
                         </div>
                         <div class="upg-arrow">➜</div>
@@ -3396,7 +3648,7 @@ span.rvc{display:inline-block}
                 <div class="inner-panel" id="upg-num">
                     <div class="upg-row-multi">
                         <div class="upg-col">
-                            <div class="upg-cap" style="text-align:center;">ТВОИ (до 6)</div>
+                            <div class="upg-cap" style="text-align:center;">ТВОИ (до 20)</div>
                             <div class="upg-grid" id="upgn-grid-cur" onclick="chooseUpgradeNumber()"></div>
                         </div>
                         <div class="upg-arrow">➜</div>
@@ -3484,7 +3736,7 @@ span.rvc{display:inline-block}
                 </div>
 
                 <div class="card" style="display:flex; flex-direction:column; gap:10px;">
-                    <div class="loan-badge"><span>💳 Кредит (до 500 млн ₽)</span><span id="loan-badge-val" style="color:var(--red); font-size:12px;"></span></div>
+                    <div class="loan-badge"><span>💳 Кредит (до 5 млрд ₽)</span><span id="loan-badge-val" style="color:var(--red); font-size:12px;"></span></div>
                     <div id="loan-active-box" style="display:none; flex-direction:column; gap:8px;">
                         <div style="background: var(--card-2); border-radius:14px; padding:12px; text-align:center;">
                             <div style="font-size:11px; color: var(--muted);">Долг</div>
@@ -3495,7 +3747,7 @@ span.rvc{display:inline-block}
                         <button class="btn btn-green" onclick="repayLoan()">Выплатить <span id="loan-repay-sum"></span></button>
                     </div>
                     <div id="loan-form-box" style="display:flex; flex-direction:column; gap:8px;">
-                        <input type="number" id="loan-amount" class="input-field" placeholder="Сумма кредита (до 500 000 000 ₽)">
+                        <input type="number" id="loan-amount" class="input-field" placeholder="Сумма кредита (до 5 000 000 000 ₽)">
                         <select id="loan-term" class="input-field">
                             <option value="0.5">Срок: 30 минут</option><option value="1">Срок: 1 час</option><option value="1.5">Срок: 1.5 часа</option><option value="2">Срок: 2 часа</option>
                         </select>
@@ -3653,11 +3905,11 @@ span.rvc{display:inline-block}
                 <p><b>1. Крутка:</b> в автосалоне тратите рубли, в госзнаках — кристаллы. X10 даёт 10 предметов сразу. X100 в автосалоне — самый дорогой.</p>
                 <p><b>2. Гараж:</b> выбитое можно оставить или продать.</p>
                 <p><b>3. Батлы:</b> 40 млн ₽ на 30 секунд.</p>
-                <p><b>4. Апгрейды:</b> рискните машиной или номером. До 6 штук, шанс 1–95%. Кэшбек 10% при проигрыше.</p>
+                <p><b>4. Апгрейды:</b> рискните машиной или номером. До 20 штук, шанс 1–95%. Кэшбек 10% при проигрыше.</p>
                 <p><b>5. Задания:</b> ежедневно 3 задания.</p>
                 <p><b>6. Перерождение:</b> сброс ради +0.25% к удаче.</p>
                 <p><b>7. Помощь:</b> баланс &lt; 4 999 999 ₽ → +2.5 млн ₽ раз в 30 минут.</p>
-                <p><b>8. Кредит:</b> до 500 млн ₽. При просрочке банк забирает машину.</p>
+                <p><b>8. Кредит:</b> до 5 млрд ₽. Свыше 500 млн: под 10%, залог от 300 млн. При просрочке банк забирает машину.</p>
                 <p><b>9. Крипта:</b> BTC, ETH, SOL — ловите тренды. Комиссия 1%.</p>
                 <p><b>10. Казино:</b> Фортуна и Кристаллы.</p>
                 <p><b>11. Бизнесы:</b> доход раз в 20 минут, забрать можно в любой момент, налог 13% списывается сразу.</p>
@@ -3728,7 +3980,7 @@ const START_MONEY = 20000000;
 const START_CRYSTALS = 10060;
 const SAVE_KEY = 'numberday_save_v20';
 const UPGRADE_CASHBACK = 0.10;
-const MAX_UPG = 6;
+const MAX_UPG = 20;
 const CRY_EXCHANGE_RATE = 300000000;
 const CAR_SPIN_COST = { std: 5000000, boost: 10000000, x10: 450000000, x100: 7000000000 };
 const NUMBER_SPIN_COST = { std: 300, boost: 1000, x10: 5000 };
@@ -4152,7 +4404,7 @@ function renderTasks() {
     }).join('');
 }
 const AID_THRESHOLD = 4999999, AID_AMOUNT = 2500000, AID_INTERVAL = 30 * 60 * 1000;
-const LOAN_MAX = 500000000, LOAN_TIER1 = 10000000, LOAN_TIER2 = 100000000;
+const LOAN_MAX = 5000000000, LOAN_TIER1 = 10000000, LOAN_TIER2 = 100000000;
 const COLLATERAL_MIN_1 = 5000000, COLLATERAL_MIN_2 = 30000000;
 function checkLoanExpired() {
     if (state.loan > 0 && state.loanDueAt && Date.now() >= state.loanDueAt) {
@@ -4827,7 +5079,7 @@ function updateUpgradeUI() {
     const gridCur = $('upg-grid-cur');
     if (gridCur) {
         let h = '';
-        for (let i = 0; i < MAX_UPG; i++) {
+        for (let i = 0; i < Math.min(MAX_UPG, Math.max(6, upgUids.length + 1 + (upgUids.length + 1) % 2)); i++) {
             const u = upgUids[i], car = u ? state.garage.find(x => x.uid === u) : null;
             if (car) h += `<div class="upg-slot filled r-${car.rarity}"><span class="upg-remove" onclick="event.stopPropagation();removeUpgCar('${car.uid}')">✕</span>${carArt(car)}<div class="li-green" style="font-size:10px;">${fmt(car.price)} ₽</div></div>`;
             else h += `<div class="upg-slot"><div class="upg-plus">＋</div></div>`;
@@ -4928,7 +5180,7 @@ function updateUpgradeNumUI() {
     const gridCur = $('upgn-grid-cur');
     if (gridCur) {
         let h = '';
-        for (let i = 0; i < MAX_UPG; i++) {
+        for (let i = 0; i < Math.min(MAX_UPG, Math.max(6, upgnUids.length + 1 + (upgnUids.length + 1) % 2)); i++) {
             const u = upgnUids[i], num = u ? state.garage.find(x => x.uid === u) : null;
             if (num) h += `<div class="upg-slot filled r-${num.rarity}"><span class="upg-remove" onclick="event.stopPropagation();removeUpgNum('${num.uid}')">✕</span>${plateHTML(num, true)}<div class="li-green" style="font-size:10px; color:#6fd3ff;">${fmt(num.price)} 💎</div></div>`;
             else h += `<div class="upg-slot"><div class="upg-plus">＋</div></div>`;
@@ -5533,6 +5785,258 @@ const _bindId = $('transfer-id');
 if (_bindId) _bindId.addEventListener('input', () => { _bindId.value = _bindId.value.toUpperCase().replace(/[^A-Z0-9-]/g, ''); renderTransfers(); });
 const _bindAmt = $('transfer-amount');
 if (_bindAmt) _bindAmt.addEventListener('input', renderTransfers);
+</scr~ipt>
+<script>
+/* ===== КОМПАНИИ, АПГРЕЙД ДО 20, БОЛЬШИЕ КРЕДИТЫ ===== */
+(() => {
+/* ----- выбор до 20 штук в апгрейдер галочками ----- */
+function picker(title, type, getUids, setUids, refresh) {
+    const items = state.garage.filter(i => i.type === type).sort((a, b) => b.price - a.price);
+    if (!items.length) return toast('В гараже пусто');
+    const sel = new Set(getUids());
+    const draw = () => { document.querySelectorAll('#multi-pick .pick-card').forEach(e => e.classList.toggle('picked', sel.has(e.dataset.u))); document.getElementById('multi-count').textContent = `${sel.size}/${MAX_UPG}`; };
+    openModal(`<div class="modal-title">${title} <span id="multi-count"></span></div>
+        <div class="co-row"><button class="chip" id="multi-cheap">Взять дешёвые</button><button class="chip" id="multi-clear">Сбросить</button></div>
+        <div class="pick-grid" id="multi-pick">${items.map(c => `<div class="pick-card r-${c.rarity}" data-u="${c.uid}">${artOf(c, true)}<div class="pc-name">${type === 'car' ? c.name : ''}</div><div class="pc-price">${fmt(c.price)} ${type === 'car' ? '₽' : '💎'}</div></div>`).join('')}</div>
+        <button class="btn btn-gold" id="multi-ok">Готово</button>`);
+    document.getElementById('multi-pick').onclick = e => { const card = e.target.closest('.pick-card'); if (!card) return; const u = card.dataset.u; if (sel.has(u)) sel.delete(u); else if (sel.size < MAX_UPG) sel.add(u); else return toast(`Максимум ${MAX_UPG}`); draw(); };
+    document.getElementById('multi-cheap').onclick = () => { [...items].reverse().forEach(i => { if (sel.size < MAX_UPG) sel.add(i.uid); }); draw(); };
+    document.getElementById('multi-clear').onclick = () => { sel.clear(); draw(); };
+    document.getElementById('multi-ok').onclick = () => { setUids([...sel]); closeModal(); refresh(); };
+    draw();
+}
+chooseUpgradeCar = () => { if (!upgBusy) picker('Машины', 'car', () => upgUids, v => upgUids = v, updateUpgradeUI); };
+chooseUpgradeNumber = () => { if (!upgnBusy) picker('Номера', 'number', () => upgnUids, v => upgnUids = v, updateUpgradeNumUI); };
+
+/* ----- кредит до 5 млрд ----- */
+const BIG = 5e8, BIG_COLLATERAL = 3e8;
+const oldTake = takeLoan;
+takeLoan = function () {
+    const amount = Math.floor(Number(document.getElementById('loan-amount').value)), hours = Number(document.getElementById('loan-term').value);
+    if (state.loan > 0 || !(amount > BIG)) return oldTake();
+    if (amount > LOAN_MAX) return toast(`Максимум ${fmt(LOAN_MAX)} ₽`);
+    if (!hours || hours <= 0 || hours > 2) return toast('Срок до 2 часов');
+    if (!state.garage.some(i => i.type === 'car' && i.price >= BIG_COLLATERAL)) return toast(`Нужна машина-залог от ${fmt(BIG_COLLATERAL)} ₽`);
+    confirmBox(`Кредит <b>${fmt(amount)} ₽</b> под 10%.<br>Вернуть: <b>${fmt(Math.round(amount * 1.1))} ₽</b>.<br>Не вернёшь вовремя: банк заберёт деньги и машины на всю сумму долга.`, () => pickSingleCar(u => {
+        const car = state.garage.find(i => i.uid === u); if (!car || car.price < BIG_COLLATERAL) return toast(`Залог должен быть от ${fmt(BIG_COLLATERAL)} ₽`);
+        finalizeLoan(amount, hours, u); state.loan = Math.round(amount * 1.1); state.loanBig = true; saveGame(); updateUI(); renderBank();
+    }), 'Дальше');
+};
+const oldExpired = checkLoanExpired;
+checkLoanExpired = function () {
+    if (!(state.loan > 0 && state.loanBig)) { if (!(state.loan > 0)) state.loanBig = false; return oldExpired(); }
+    if (!state.loanDueAt || Date.now() < state.loanDueAt) return;
+    let debt = state.loan; const money = Math.min(state.money, debt); state.money -= money; debt -= money;
+    const cars = state.garage.filter(i => i.type === 'car').sort((a, b) => (b.uid === state.loanCollateralUid) - (a.uid === state.loanCollateralUid) || b.price - a.price);
+    let taken = 0;
+    for (const car of cars) { if (debt <= 0) break; state.garage.splice(state.garage.indexOf(car), 1); debt -= car.price; taken++; if (state.battleCar === car.uid) state.battleCar = null; }
+    state.loanCollateralUid = null;
+    if (debt > 0) { state.loan = debt; state.loanDueAt = Date.now() + 3600e3; } else { state.loan = 0; state.loanDueAt = 0; state.loanBig = false; }
+    saveGame(); updateUI();
+    infoBox('🚫 Кредит просрочен!', `Списано денег: ${fmt(money)} ₽, забрано машин: ${taken}.${debt > 0 ? `<br>Остаток долга: ${fmt(debt)} ₽, вернуть за час.` : ''}`);
+};
+const css = document.createElement('style');
+css.textContent = `.co-list{display:flex;flex-direction:column;gap:12px}.co-card{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.co-head{display:flex;gap:12px;align-items:center}.co-head svg{flex-shrink:0}.co-name{font-weight:900}.co-sub{font-size:12px;color:var(--muted);font-weight:600}.co-income{font-weight:900;color:var(--green)}
+.co-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+#multi-pick .pick-card{position:relative;cursor:pointer}#multi-pick .pick-card.picked{outline:3px solid var(--green);outline-offset:-3px}#multi-pick .pick-card.picked::after{content:'✓';position:absolute;top:4px;right:8px;color:var(--green);font-weight:900;font-size:18px}
+.upg-grid{max-height:340px;overflow-y:auto}`;
+document.head.appendChild(css);
+})();
+/* ===== КОМПАНИИ: СИМУЛЯТОР УПРАВЛЕНИЯ ===== */
+(() => {
+const $id = id => document.getElementById(id);
+const logo = (bg, body) => `<svg viewBox="0 0 48 48" width="46" height="46"><rect width="48" height="48" rx="12" fill="${bg}"/>${body}</svg>`;
+const C = {
+ tg: { name: 'Телеграмыч', about: 'мессенджер', price: 2e9, svg: logo('#2f8fe8', '<path d="M9 12h30v19H23l-9 8v-8H9z" fill="#fff"/><path d="M15 19h18M15 25h12" stroke="#2f8fe8" stroke-width="3"/>'),
+   types: ['Чат', 'Видеозвонки', 'Каналы', 'Боты'], feats: ['Шифрование', 'Стикеры', 'Скорость', 'Облако', 'Темы', 'Платежи'] },
+ ms: { name: 'Окнософт', about: 'программы и системы', price: 8e9, svg: logo('#1d7f6e', '<circle cx="24" cy="24" r="14" fill="#fff"/><path d="M24 10v28M10 24h28" stroke="#1d7f6e" stroke-width="4"/>'),
+   types: ['Операционка', 'Офисный пакет', 'Облачный сервис', 'Игровая приставка'], feats: ['Без вылетов', 'Красивый вид', 'Защита', 'Нейросеть', 'Совместимость', 'Скорость'] },
+ ap: { name: 'Грушафон', about: 'телефоны и гаджеты', price: 25e9, svg: logo('#5b4a8a', '<rect x="15" y="8" width="18" height="32" rx="4" fill="#fff"/><circle cx="24" cy="35" r="2" fill="#5b4a8a"/>'),
+   types: ['Смартфон', 'Планшет', 'Часы', 'Наушники'], feats: ['Камера', 'Батарея', 'Дизайн', 'Мощный чип', 'Защита от воды', 'Быстрая зарядка'] },
+ sx: { name: 'Теслакосмос', about: 'ракеты и электрокары', price: 100e9, svg: logo('#14213d', '<path d="M24 7c7 6 8 16 4 25h-8c-4-9-3-19 4-25z" fill="#fff"/><path d="M20 28l-7 11 8-4zM28 28l7 11-8-4z" fill="#ff8a3d"/>'),
+   types: ['Электрокар', 'Спутник', 'Ракета', 'Робот'], feats: ['Автопилот', 'Дальность', 'Надёжность', 'Дизайн', 'Дешёвое производство', 'Мощность'] }
+};
+const ROLES = { dev: ['👨‍💻', 'Разработчик', 'ускоряет и улучшает продукт'], des: ['🎨', 'Дизайнер', 'поднимает оценку'], qa: ['🔍', 'Тестировщик', 'убирает баги'], mkt: ['📣', 'Маркетолог', 'приносит продажи'] };
+const NAMES = ['Артём', 'Лиза', 'Тимур', 'Соня', 'Макс', 'Алина', 'Денис', 'Вика', 'Руслан', 'Катя', 'Ильдар', 'Маша', 'Олег', 'Диана'];
+const OFFICES = [['Гараж', 4, 0], ['Офис', 8, 0.25], ['Бизнес-центр', 14, 0.8], ['Небоскрёб', 22, 2]];
+const ADS = [['Посты у блогеров', 0.02, 0.25], ['Реклама по ТВ', 0.06, 0.6], ['Большая презентация', 0.15, 1.2]];
+const MONTH = 60e3, OFFLINE = 120, TAX = 0.13, NEED = 20, SLOTS = 3;
+const EVENTS = [
+ { t: '🕵️ Хакеры взломали серверы', a: ['Нанять охрану (дорого)', c => { c.cash -= C[c.id].price * 0.03; return 'Атаку отбили.'; }], b: ['Починим сами', c => { c.rep = Math.max(0.5, c.rep - 0.2); return 'Репутация упала.'; }] },
+ { t: '💰 Команда просит повысить зарплату', a: ['Поднять на 10%', c => { c.staff.forEach(s => s.pay = Math.round(s.pay * 1.1)); c.rep = Math.min(2, c.rep + 0.1); return 'Все довольны.'; }], b: ['Отказать', c => { const s = c.staff.splice(Math.floor(Math.random() * c.staff.length), 1)[0]; return s ? `${s.name} уволился.` : 'Некому возмущаться.'; }] },
+ { t: '🤝 Инвестор предлагает деньги за долю', a: ['Взять деньги', c => { c.cash += C[c.id].price * 0.15; c.share = Math.max(0.5, c.share - 0.05); return 'Деньги в кассе, но 5% прибыли теперь у инвестора.'; }], b: ['Отказаться', () => 'Компания остаётся твоей.'] },
+ { t: '📰 Блогер ругает ваш продукт', a: ['Исправить и извиниться', c => { c.cash -= C[c.id].price * 0.015; c.rep = Math.min(2, c.rep + 0.15); return 'Люди оценили.'; }], b: ['Подать в суд', c => { const win = Math.random() < 0.4; c.rep = Math.max(0.5, Math.min(2, c.rep + (win ? 0.2 : -0.3))); return win ? 'Выиграли суд!' : 'Проиграли, все смеются.'; }] }
+];
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const money = v => fmt(Math.round(v)) + ' ₽';
+const all = () => state.firms || (state.firms = {});
+let cur = null, tab = 'prod', draft = { type: 0, feats: [] }, last = '';
+
+function candidate(id) {
+    const role = rnd(Object.keys(ROLES)), skill = 1 + Math.floor(Math.random() * Math.random() * 10);
+    return { name: rnd(NAMES), role, skill, pay: Math.round(C[id].price * 0.00012 * (1 + skill) * (0.8 + Math.random() * 0.4)) };
+}
+function newFirm(id) {
+    const f = C[id].feats, hot = {};
+    C[id].types.forEach((t, i) => { const pool = [...f.keys()].sort(() => Math.random() - 0.5); hot[i] = pool.slice(0, 3); });
+    const first = { ...candidate(id), role: 'dev', skill: 3 }; first.pay = Math.round(C[id].price * 0.0005);
+    return { id, cash: C[id].price * 0.2, office: 0, servers: 1, staff: [first], pool: [0, 1, 2].map(() => candidate(id)), poolAt: 0, products: [], dev: null, hype: 0, rep: 1, share: 1, hot, month: 0, last: Date.now(), event: null, log: ['Компания открыта. Начни с вкладки «Продукты».'], profit: 0 };
+}
+const power = (c, role) => c.staff.filter(s => s.role === role).reduce((a, s) => a + s.skill, 0);
+const note = (c, t) => { c.log.unshift(t); c.log.length = Math.min(c.log.length, 12); };
+const demandOf = c => c.products.reduce((a, p) => a + Math.pow(p.q / 6, 2.2) * Math.max(0.15, 1 - p.age * 0.015), 0) * (1 + c.hype) * c.rep * (1 + power(c, 'mkt') * 0.03);
+const roomOf = c => c.servers * 1.2;
+const incomeOf = c => C[c.id].price * 0.007 * Math.min(demandOf(c), roomOf(c)) * c.share;
+const costOf = c => c.staff.reduce((a, s) => a + s.pay, 0) + C[c.id].price * 0.0004 * (c.servers - 1);
+
+function release(c) {
+    const d = c.dev, hits = d.feats.filter(f => c.hot[d.type].includes(f)).length;
+    const dev = power(c, 'dev'), des = power(c, 'des'), qa = power(c, 'qa');
+    const bugs = Math.max(0, d.feats.length - qa / 5) * 0.4;
+    const q = Math.max(1, Math.min(10, Math.round((2.5 + hits * 1.5 + Math.min(2, dev / 8) + Math.min(1.5, des / 7) - bugs + Math.random()) * 10) / 10));
+    const name = `${C[c.id].types[d.type]} ${d.ver}`;
+    if (d.update !== null && c.products[d.update]) Object.assign(c.products[d.update], { name, q, age: 0, ver: d.ver });
+    else c.products.push({ name, type: d.type, q, age: 0, ver: d.ver });
+    const miss = d.feats.filter(f => !c.hot[d.type].includes(f)).map(f => C[c.id].feats[f]);
+    note(c, `🚀 «${name}» вышел: ${q}/10. Угадано фишек: ${hits} из ${d.feats.length}.${miss.length ? ` Людям не важно: ${miss.join(', ')}.` : ''}${bugs > 0.5 ? ' Жалуются на баги.' : ''}`);
+    if (cur === c.id) toast(`🚀 ${name}: оценка ${q}/10`);
+    c.dev = null;
+}
+function monthTick(c, live) {
+    c.month++;
+    const pay = costOf(c), inc = incomeOf(c);
+    c.profit = inc - pay; c.cash += c.profit;
+    c.products.forEach(p => p.age++);
+    c.hype *= 0.9;
+    if (c.dev) { c.dev.left -= 1 + power(c, 'dev') / 12; if (c.dev.left <= 0) release(c); }
+    if (c.cash < 0) { c.cash = 0; const s = c.staff.pop(); if (s) note(c, `💸 Нечем платить: ${s.name} ушёл.`); }
+    if (c.month % 5 === 0) c.pool = [0, 1, 2].map(() => candidate(c.id));
+    if (live && !c.event && c.month % 12 === 0) c.event = Math.floor(Math.random() * EVENTS.length);
+}
+function advance() {
+    Object.values(all()).forEach(c => {
+        let n = Math.floor((Date.now() - c.last) / MONTH);
+        if (n <= 0) return;
+        const live = n < 3;
+        c.last += n * MONTH; n = Math.min(n, OFFLINE);
+        while (n--) monthTick(c, live);
+    });
+}
+
+const btn = (act, text, cls = 'btn-gold', off = false) => `<button class="btn ${cls} btn-sm" data-act="${act}" ${off ? 'disabled style="opacity:.4"' : ''}>${text}</button>`;
+const card = h => `<div class="co-card">${h}</div>`;
+const row = (a, b) => `<div class="co-row"><div>${a}</div>${b}</div>`;
+const sub = t => `<div class="co-sub">${t}</div>`;
+function views(c) {
+    const D = C[c.id], P = D.price;
+    if (tab === 'prod') {
+        let h = '';
+        if (c.dev) h += card(`<b>🛠️ В разработке: ${D.types[c.dev.type]} ${c.dev.ver}</b><div class="co-bar"><i style="width:${Math.max(3, 100 - c.dev.left / c.dev.total * 100)}%"></i></div>${sub('Осталось примерно ' + Math.ceil(c.dev.left / (1 + power(c, 'dev') / 12)) + ' мес. (1 месяц = 1 минута)')}`);
+        else {
+            const full = c.products.length >= SLOTS, cost = P * (0.05 + 0.025 * draft.feats.length);
+            h += card(`<b>➕ Новый продукт</b>${full ? sub('Линейка заполнена (3). Сними старый продукт или обнови его.') : ''}
+                <div class="co-chips">${D.types.map((t, i) => `<button class="chip ${draft.type === i ? 'active' : ''}" data-act="type:${i}">${t}</button>`).join('')}</div>
+                ${sub('Выбери до 3 фишек. Угадаешь, что хотят люди, будет высокая оценка.')}
+                <div class="co-chips">${D.feats.map((f, i) => `<button class="chip ${draft.feats.includes(i) ? 'active' : ''}" data-act="feat:${i}">${f}</button>`).join('')}</div>
+                ${btn('make', `Начать разработку за ${money(cost)}`, 'btn-gold', full || !draft.feats.length)}`);
+        }
+        h += c.products.map((p, i) => card(row(`<b>${p.name}</b>${sub(`оценка ${p.q}/10 • на рынке ${p.age} мес.${p.age > 25 ? ' • устаревает' : ''}`)}`, `<b class="co-score">${p.q}</b>`) +
+            `<div class="co-chips">${btn('upd:' + i, `Новая версия (${money(P * 0.04 + P * 0.025 * draft.feats.length)})`, 'btn-glass', !!c.dev || !draft.feats.length)}${btn('drop:' + i, 'Снять', 'btn-danger')}</div>`)).join('');
+        return h + (c.products.length ? sub('Для новой версии сначала отметь фишки выше.') : '');
+    }
+    if (tab === 'team') {
+        const max = OFFICES[c.office][1];
+        const person = (s, b) => card(row(`<b>${ROLES[s.role][0]} ${s.name}</b>, ${ROLES[s.role][1].toLowerCase()}${sub(`навык ${s.skill}/10 • ${money(s.pay)} в месяц • ${ROLES[s.role][2]}`)}`, b));
+        return sub(`Команда: ${c.staff.length} из ${max}`) + c.staff.map((s, i) => person(s, btn('fire:' + i, 'Уволить', 'btn-danger'))).join('') +
+            '<div class="sec-title">Кандидаты (меняются раз в 5 мин)</div>' + c.pool.map((s, i) => person(s, btn('hire:' + i, 'Нанять', 'btn-green', c.staff.length >= max))).join('');
+    }
+    if (tab === 'grow') {
+        const next = OFFICES[c.office + 1];
+        return card(`<b>🏢 ${OFFICES[c.office][0]}</b>${sub('Мест для команды: ' + OFFICES[c.office][1])}${next ? btn('office', `Переехать: ${next[0]}, ${next[1]} мест, за ${money(P * next[2])}`) : ''}`) +
+            card(`<b>🖥️ Мощности: ур. ${c.servers}</b>${sub(`Спрос ${demandOf(c).toFixed(1)} из ${roomOf(c).toFixed(1)}.${demandOf(c) > roomOf(c) ? ' ⚠️ Не справляешься, теряешь деньги!' : ''}`)}${btn('server', `Расширить за ${money(P * 0.06 * c.servers)}`, 'btn-gold', c.servers >= 15)}`) +
+            card(`<b>📣 Реклама</b>${sub('Ажиотаж сейчас: +' + Math.round(c.hype * 100) + '%. Со временем спадает.')}${ADS.map((a, i) => btn('ad:' + i, `${a[0]}: +${a[2] * 100}% за ${money(P * a[1])}`, 'btn-glass', !c.products.length)).join('')}`);
+    }
+    return card(`<b>🏦 Касса компании</b>${sub('Всё платится отсюда: зарплаты, разработка, реклама.')}
+        <input type="number" id="co-sum" class="input-field" placeholder="Сумма, ₽" min="1">
+        <div class="co-chips">${btn('put', 'Вложить свои', 'btn-glass')}${btn('take', 'Вывести себе (налог 13%)', 'btn-green')}</div>
+        ${sub('Пустое поле у «Вывести» заберёт всю кассу.')}${btn('sell', `Продать компанию за ${money(P * 0.5)}`, 'btn-danger')}`) +
+        card('<b>📋 Журнал</b>' + c.log.map(sub).join(''));
+}
+function render() {
+    const box = $id('co-screen'); if (!box || !cur) return;
+    const c = all()[cur]; if (!c) return close();
+    const D = C[cur];
+    const ev = c.event === null ? '' : card(`<b>${EVENTS[c.event].t}</b><div class="co-chips">${btn('ev:a', EVENTS[c.event].a[0])}${btn('ev:b', EVENTS[c.event].b[0], 'btn-glass')}</div>`);
+    const h = `<div class="screen-header"><button class="back-btn" data-act="close">‹</button><div class="screen-title">${D.name}</div></div><div class="pad co-pad">
+        <div class="co-stats"><div><small>Касса</small><b>${money(c.cash)}</b></div><div><small>Прибыль в месяц</small><b style="color:var(${incomeOf(c) - costOf(c) < 0 ? '--red' : '--green'})">${money(incomeOf(c) - costOf(c))}</b></div><div><small>Зарплаты и расходы</small><b>${money(costOf(c))}</b></div><div><small>Репутация</small><b>${'⭐'.repeat(Math.max(1, Math.round(c.rep * 2.5)))}</b></div></div>
+        ${ev}${c.log[0] ? card(sub(c.log[0])) : ''}
+        <div class="co-chips">${[['prod', 'Продукты'], ['team', 'Команда'], ['grow', 'Развитие'], ['money', 'Финансы']].map(t => `<button class="chip ${tab === t[0] ? 'active' : ''}" data-act="tab:${t[0]}">${t[1]}</button>`).join('')}</div>
+        ${views(c)}</div>`;
+    if (h !== last) { const top = box.scrollTop, val = $id('co-sum') && $id('co-sum').value; box.innerHTML = h; last = h; box.scrollTop = top; if (val && $id('co-sum')) $id('co-sum').value = val; }
+}
+function open(id) {
+    let box = $id('co-screen');
+    if (!box) { box = document.createElement('div'); box.id = 'co-screen'; $id('app').appendChild(box); box.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled) act(b.dataset.act); }); }
+    cur = id; tab = 'prod'; draft = { type: 0, feats: [] }; last = ''; box.style.display = 'block'; advance(); render(); box.scrollTop = 0;
+}
+function close() { cur = null; const b = $id('co-screen'); if (b) b.style.display = 'none'; list(); }
+const save = () => { saveGame(); updateUI(); render(); };
+function spend(c, v) { if (c.cash < v) { toast('Не хватает денег в кассе (вкладка «Финансы»)'); return false; } c.cash -= v; return true; }
+function act(a) {
+    if (a === 'close') return close();
+    const [k, v] = a.split(':'), n = +v, c = all()[cur], P = C[cur].price;
+    if (k === 'tab') tab = v;
+    if (k === 'type') draft.type = n;
+    if (k === 'feat') { if (draft.feats.includes(n)) draft.feats = draft.feats.filter(x => x !== n); else if (draft.feats.length < 3) draft.feats.push(n); else toast('Не больше 3 фишек'); }
+    if ((k === 'make' || k === 'upd') && !c.dev && draft.feats.length) {
+        const old = k === 'upd' ? c.products[n] : null, type = old ? old.type : draft.type;
+        if (!old && c.products.length >= SLOTS) return;
+        if (!spend(c, old ? P * 0.04 + P * 0.025 * draft.feats.length : P * (0.05 + 0.025 * draft.feats.length))) return;
+        const total = 3 + draft.feats.length * 1.5;
+        c.dev = { type, feats: [...draft.feats], left: total, total, ver: old ? old.ver + 1 : 1 + c.products.filter(p => p.type === type).length, update: old ? n : null };
+        draft.feats = [];
+    }
+    if (k === 'drop') return confirmBox(`Снять «${c.products[n].name}» с продажи?`, () => { c.products.splice(n, 1); if (c.dev && c.dev.update !== null) c.dev.update = c.dev.update === n ? null : c.dev.update - (c.dev.update > n); save(); }, 'Снять');
+    if (k === 'hire' && c.staff.length < OFFICES[c.office][1]) c.staff.push(c.pool.splice(n, 1)[0]);
+    if (k === 'fire') c.staff.splice(n, 1);
+    if (k === 'office' && OFFICES[c.office + 1] && spend(c, P * OFFICES[c.office + 1][2])) c.office++;
+    if (k === 'server' && c.servers < 15 && spend(c, P * 0.06 * c.servers)) c.servers++;
+    if (k === 'ad' && spend(c, P * ADS[n][1])) { c.hype = Math.min(2, c.hype + ADS[n][2]); note(c, '📣 Реклама запущена: ' + ADS[n][0]); }
+    if (k === 'ev' && c.event !== null) { const msg = EVENTS[c.event][v][1](c); c.cash = Math.max(0, c.cash); c.event = null; note(c, msg); toast(msg); }
+    if (k === 'put') { const s = Math.floor(+$id('co-sum').value); if (!(s > 0) || s > state.money) return toast('Введи сумму не больше баланса'); state.money -= s; c.cash += s; $id('co-sum').value = ''; }
+    if (k === 'take') { const s = Math.floor(Math.min(+$id('co-sum').value || c.cash, c.cash)); if (s < 1) return toast('Касса пустая'); c.cash -= s; earnMoney(Math.floor(s * (1 - TAX))); $id('co-sum').value = ''; toast(`💵 +${money(s * (1 - TAX))}`); }
+    if (k === 'sell') return confirmBox(`Продать «${C[cur].name}» за <b>${money(P * 0.5)}</b>? Касса и продукты пропадут.`, () => { earnMoney(P * 0.5); delete all()[cur]; saveGame(); updateUI(); close(); }, 'Продать');
+    save();
+}
+
+/* список во вкладке «Бизнесы» */
+let listHtml = '';
+function list() {
+    const screen = $id('screen-business'); if (!screen) return;
+    let box = $id('companies');
+    if (!box) { box = document.createElement('div'); box.id = 'companies'; box.className = 'co-list'; (screen.querySelector('.pad') || screen).appendChild(box); listHtml = ''; }
+    // возврат денег за компании из прошлой версии
+    if (state.companies) { const old = { msg: 2e9, auto: 8e9, shop: 25e9, space: 100e9 }; Object.keys(state.companies).forEach(k => { state.money += old[k] || 0; }); delete state.companies; saveGame(); updateUI(); }
+    const h = '<div class="sec-title">Компании: управляй сам</div>' + (state.rebirths < NEED ? card(sub(`🔒 Откроются после ${NEED} перерождений. Сейчас: ${state.rebirths}`)) :
+        Object.entries(C).map(([id, d]) => { const c = all()[id];
+            return card(`<div class="co-head">${d.svg}<div><div class="co-name">${d.name}</div>${sub(c ? `касса ${money(c.cash)}${c.event !== null ? ' • ❗ нужно решение' : ''}` : d.about)}</div></div><button class="btn ${c ? 'btn-green' : 'btn-gold'}" onclick="${c ? 'firmOpen' : 'firmBuy'}('${id}')">${c ? 'Управлять' : 'Купить за ' + money(d.price)}</button>`); }).join(''));
+    if (h !== listHtml || !box.innerHTML) { box.innerHTML = h; listHtml = h; }
+}
+window.firmOpen = open;
+window.firmBuy = id => { if (state.rebirths < NEED || all()[id]) return; if (state.money < C[id].price) return toast('Не хватает денег');
+    confirmBox(`Купить «${C[id].name}» за <b>${money(C[id].price)}</b>?<br>В кассе сразу будет ${money(C[id].price * 0.2)}.`, () => { if (state.money < C[id].price || all()[id]) return; state.money -= C[id].price; all()[id] = newFirm(id); saveGame(); updateUI(); open(id); }, 'Купить'); };
+const oldRender = renderBusinesses;
+renderBusinesses = function () { oldRender.apply(this, arguments); list(); };
+setInterval(() => { advance(); if (cur) render(); const s = $id('screen-business'); if (!cur && s && s.classList.contains('active')) list(); }, 1000);
+const css = document.createElement('style');
+css.textContent = `#co-screen{display:none;position:absolute;inset:0;z-index:400;overflow-y:auto;background:var(--app-bg)}
+.co-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.co-stats>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}.co-stats small{display:block;font-size:11px;color:var(--muted)}.co-stats b{font-size:13px}
+.co-chips{display:flex;flex-wrap:wrap;gap:8px}.co-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.co-bar i{display:block;height:100%;background:var(--green)}
+.co-score{font-size:22px;color:var(--green)}.co-card .btn-sm{width:auto}
+@media (min-width:900px) and (min-height:500px){.co-pad{max-width:860px!important}}`;
+document.head.appendChild(css);
+})();
 </scr~ipt>
 </body>
   </html></script>
