@@ -6,7 +6,7 @@
 <title>Номердай</title>
 </head>
 <body style="background:#040309">
-<!-- ЧАСТЬ 1: до 100 перерождений -->
+<!-- ЧАСТЬ 1: до 150 перерождений -->
 <script type="text/plain" id="part1"><!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -788,7 +788,7 @@ span.rvc { display: inline-block; }
         <div class="screen" id="screen-contracts">
             <div class="screen-header"><button class="back-btn" onclick="closeScreen('screen-contracts')">‹</button><div class="screen-title">Контракты</div></div>
             <div class="pad">
-                <p style="font-size:13px; color: var(--muted); text-align:center;">Сдавайте машины в аренду и получайте пассивный доход каждые 30 минут.</p>
+                <p style="font-size:13px; color: var(--muted); text-align:center;">Сдавайте машины в аренду и получайте пассивный доход каждые 2 минуты.</p>
                 <div id="contracts-list" style="display:flex; flex-direction:column; gap:10px;"></div>
             </div>
         </div>
@@ -1776,6 +1776,7 @@ function sellPending(type) {
     state.pending[type] = []; renderPending(type); updateUI(); toast(`Продано на ${fmt(sum)} ${type === 'car' ? '₽' : '💎'}`);
 }
 let garageFilter = 'all';
+var garageLimit = 40;
 function renderGarage() {
     $('garage-chips').innerHTML = [['all', 'Всё'], ['car', 'Машины'], ['number', 'Номера']].map(([k, l]) => `<div class="chip ${garageFilter === k ? 'active' : ''}" onclick="garageFilter='${k}'; renderGarage();">${l}</div>`).join('');
     const mode = $('sort-garage').value;
@@ -1783,7 +1784,7 @@ function renderGarage() {
     if (mode === 'price-desc') list.sort((a, b) => b.price - a.price);
     if (mode === 'price-asc') list.sort((a, b) => a.price - b.price);
     if (mode === 'rarity') { const o = { ultra:-1, hyper:0, legendary:1, epic:2, rare:3, common:4 }; list.sort((a, b) => o[a.rarity] - o[b.rarity]); }
-    $('garage-grid').innerHTML = list.length ? list.map(it => `<div class="g-card r-${it.rarity}"><div class="g-art">${artOf(it, true)}</div><div class="g-name">${it.name}</div><div class="rar-label" style="font-size:9px;">${it.rarity}</div><div class="g-price ${priceCls(it)}">${priceStr(it)}</div><button class="btn btn-danger btn-sm" style="width:100%;" onclick="sellFromGarage('${it.uid}')">Продать</button></div>`).join('') : '<div class="empty">Здесь пока пусто</div>';
+    $('garage-grid').innerHTML = list.length ? list.slice(0, garageLimit).map(it => `<div class="g-card r-${it.rarity}"><div class="g-art">${artOf(it, true)}</div><div class="g-name">${it.name}</div><div class="rar-label" style="font-size:9px;">${it.rarity}</div><div class="g-price ${priceCls(it)}">${priceStr(it)}</div><button class="btn btn-danger btn-sm" style="width:100%;" onclick="sellFromGarage('${it.uid}')">Продать</button></div>`).join('') + (list.length > garageLimit ? `<button class="btn btn-glass g-more" onclick="garageLimit+=60;renderGarage()">Показать ещё (${list.length - garageLimit})</button>` : '') : '<div class="empty">Здесь пока пусто</div>';
 }
 function sellFromGarage(u) {
     const idx = state.garage.findIndex(i => i.uid === u); if (idx < 0) return;
@@ -1816,7 +1817,7 @@ function renderBgPicker() {
         grid.appendChild(d);
     });
 }
-const STAGE_REBIRTHS = 100;
+const STAGE_REBIRTHS = 150;
 function goToStage2() {
     // переносим: ник, ID, машины, номера, кристаллы; деньги сбрасываются
     const next = { ...state, rebirths: STAGE_REBIRTHS, money: START_MONEY, usd: 0, eur: 0, cny: 0,
@@ -1828,7 +1829,7 @@ function goToStage2() {
         localStorage.setItem('numberday_stage_v1', '2');
     } catch (e) { toast('Не удалось сохранить переход'); return; }
     saveGame = () => {};
-    infoBox('🏁 100 перерождений!', 'Открыт новый интерфейс. Машины, номера и кристаллы переехали с тобой. Бонусы за перерождения, тюнинг и бизнесы начинаются заново.', 'Поехали');
+    infoBox('🏁 150 перерождений!', 'Открыт новый интерфейс. Машины, номера и кристаллы переехали с тобой. Бонусы за перерождения, тюнинг и бизнесы начинаются заново.', 'Поехали');
     $('modal-box').querySelector('button').onclick = () => location.reload();
     setTimeout(() => location.reload(), 6000);
 }
@@ -1843,7 +1844,7 @@ function rebirth(count = 1) {
     const cost = rebirthSum(n);
     if (state.money < cost) { toast(`Для перерождения нужно ${fmt(cost)} ₽`); return; }
     const last = state.rebirths + n >= STAGE_REBIRTHS;
-    confirmBox(last ? '100-е перерождение! Откроется новый интерфейс. Машины, номера и кристаллы останутся. Деньги, бонусы за перерождения, тюнинг и бизнесы сбросятся.' : `Купить перерождений: <b>${n}</b> за <b>${fmt(cost)} ₽</b>. Вы потеряете ВСЁ, но получите +${n * 0.25}% к удаче.`, () => {
+    confirmBox(last ? '150-е перерождение! Откроется новый интерфейс. Машины, номера и кристаллы останутся. Деньги, бонусы за перерождения, тюнинг и бизнесы сбросятся.' : `Купить перерождений: <b>${n}</b> за <b>${fmt(cost)} ₽</b>. Вы потеряете ВСЁ, но получите +${n * 0.25}% к удаче.`, () => {
         if (state.rebirths + n >= STAGE_REBIRTHS) { state.money -= cost; goToStage2(); return; }
         state.rebirths += n; state.money = START_MONEY; state.crystals = START_CRYSTALS;
         state.garage = []; state.contracts = []; state.battleCar = null; state.pending = { car: [], number: [] };
@@ -2398,8 +2399,8 @@ function placeBid() {
     state.money -= newBid; auction.hold = newBid; auction.bid = newBid; auction.leader = 'player';
     auction.timer = Math.max(auction.timer, 10); updateUI(); renderAuction();
 }
-const CONTRACT_PERIOD = 30 * 60 * 1000;
-const CONTRACT_MAX = 8; // 8 выплат по 30 минут = 4 часа
+const CONTRACT_PERIOD = 2 * 60 * 1000;
+const CONTRACT_MAX = 60; // 60 выплат по 2 минуты = 2 часа
 function contractLeft(c) {
     const s = Math.max(0, Math.ceil(((c.nextAt || 0) - Date.now()) / 1000));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -2407,9 +2408,9 @@ function contractLeft(c) {
 function renderContracts() {
     const list = $('contracts-list'), cars = state.garage.filter(i => i.type === 'car');
     let html = '';
-    if (state.contracts.length) html += '<div class="sec-title">В аренде</div>' + state.contracts.map(c => `<div class="list-item"><div class="li-art r-${c.car.rarity}">${carSVG(c.car)}</div><div class="li-main"><div class="li-title">${c.car.name}</div><div class="li-green" style="font-size:12px;">+${fmt(c.income)} ₽ / 30 мин</div><div class="li-sub">Выплата через <span data-contract="${c.car.uid}">${contractLeft(c)}</span></div></div><button class="btn-join" onclick="returnCar('${c.car.uid}')">Забрать</button></div>`).join('');
+    if (state.contracts.length) html += '<div class="sec-title">В аренде</div>' + state.contracts.map(c => `<div class="list-item"><div class="li-art r-${c.car.rarity}">${carSVG(c.car)}</div><div class="li-main"><div class="li-title">${c.car.name}</div><div class="li-green" style="font-size:12px;">+${fmt(c.income)} ₽ / 2 мин</div><div class="li-sub">Выплата через <span data-contract="${c.car.uid}">${contractLeft(c)}</span></div></div><button class="btn-join" onclick="returnCar('${c.car.uid}')">Забрать</button></div>`).join('');
     html += '<div class="sec-title">Свободные машины</div>';
-    html += cars.length ? cars.map(car => `<div class="list-item"><div class="li-art r-${car.rarity}">${carSVG(car)}</div><div class="li-main"><div class="li-title">${car.name}</div><div class="li-green" style="font-size:12px;">Доход: ${fmt(car.price * 0.05)} ₽ / 30 мин</div></div><button class="btn-join" onclick="rentCar('${car.uid}')">Сдать</button></div>`).join('') : '<div class="empty">В гараже нет машин для аренды.</div>';
+    html += cars.length ? cars.map(car => `<div class="list-item"><div class="li-art r-${car.rarity}">${carSVG(car)}</div><div class="li-main"><div class="li-title">${car.name}</div><div class="li-green" style="font-size:12px;">Доход: ${fmt(car.price * 0.05)} ₽ / 2 мин</div></div><button class="btn-join" onclick="rentCar('${car.uid}')">Сдать</button></div>`).join('') : '<div class="empty">В гараже нет машин для аренды.</div>';
     list.innerHTML = html;
 }
 function rentCar(u) { const idx = state.garage.findIndex(i => i.uid === u); if (idx < 0) return; const car = state.garage[idx]; state.contracts.push({ car, income: Math.floor(car.price * 0.05), nextAt: Date.now() + CONTRACT_PERIOD }); state.garage.splice(idx, 1); if (state.battleCar === u) state.battleCar = null; renderContracts(); updateUI(); toast('Машина в аренде!'); }
@@ -2826,7 +2827,7 @@ const power = (c, role) => c.staff.filter(s => s.role === role).reduce((a, s) =>
 const note = (c, t) => { c.log.unshift(t); c.log.length = Math.min(c.log.length, 12); };
 const demandOf = c => c.products.reduce((a, p) => a + Math.pow(p.q / 6, 2.2) * Math.max(0.15, 1 - p.age * 0.015), 0) * (1 + c.hype) * c.rep * (1 + power(c, 'mkt') * 0.03);
 const roomOf = c => c.servers * 1.2;
-const incomeOf = c => C[c.id].price * 0.05 * Math.min(demandOf(c), roomOf(c)) * c.share;
+const incomeOf = c => C[c.id].price * 0.007 * Math.min(demandOf(c), roomOf(c)) * c.share;
 const costOf = c => c.staff.reduce((a, s) => a + s.pay, 0) + C[c.id].price * 0.0004 * (c.servers - 1);
 
 function release(c) {
@@ -2898,7 +2899,7 @@ function views(c) {
     }
     return card(`<b>🏦 Касса компании</b>${sub('Всё платится отсюда: зарплаты, разработка, реклама.')}
         <input type="number" id="co-sum" class="input-field" placeholder="Сумма, ₽" min="1">
-        <div class="co-chips">${btn('put', 'Вложить свои', 'btn-glass')}${btn('take', '💵 Вывести всю кассу себе (налог 13%)', 'btn-green')}</div>
+        <div class="co-chips">${btn('put', 'Вложить свои', 'btn-glass')}${btn('take', 'Вывести себе (налог 13%)', 'btn-green')}</div>
         ${sub('Пустое поле у «Вывести» заберёт всю кассу.')}${btn('sell', `Продать компанию за ${money(P * 0.5)}`, 'btn-danger')}`) +
         card('<b>📋 Журнал</b>' + c.log.map(sub).join(''));
 }
@@ -2908,7 +2909,7 @@ function render() {
     const D = C[cur];
     const ev = c.event === null ? '' : card(`<b>${EVENTS[c.event].t}</b><div class="co-chips">${btn('ev:a', EVENTS[c.event].a[0])}${btn('ev:b', EVENTS[c.event].b[0], 'btn-glass')}</div>`);
     const h = `<div class="screen-header"><button class="back-btn" data-act="close">‹</button><div class="screen-title">${D.name}</div></div><div class="pad co-pad">
-        <div class="co-stats"><div><small>Касса</small><b>${money(c.cash)}</b></div><div><small>Прибыль в месяц (1 мин)</small><b style="color:var(${incomeOf(c) - costOf(c) < 0 ? '--red' : '--green'})">${money(incomeOf(c) - costOf(c))}</b></div><div><small>Зарплаты и расходы</small><b>${money(costOf(c))}</b></div><div><small>Репутация</small><b>${'⭐'.repeat(Math.max(1, Math.round(c.rep * 2.5)))}</b></div></div>
+        <div class="co-stats"><div><small>Касса</small><b>${money(c.cash)}</b></div><div><small>Прибыль в месяц</small><b style="color:var(${incomeOf(c) - costOf(c) < 0 ? '--red' : '--green'})">${money(incomeOf(c) - costOf(c))}</b></div><div><small>Зарплаты и расходы</small><b>${money(costOf(c))}</b></div><div><small>Репутация</small><b>${'⭐'.repeat(Math.max(1, Math.round(c.rep * 2.5)))}</b></div></div>
         ${ev}${c.log[0] ? card(sub(c.log[0])) : ''}
         <div class="co-chips">${[['prod', 'Продукты'], ['team', 'Команда'], ['grow', 'Развитие'], ['money', 'Финансы']].map(t => `<button class="chip ${tab === t[0] ? 'active' : ''}" data-act="tab:${t[0]}">${t[1]}</button>`).join('')}</div>
         ${views(c)}</div>`;
@@ -2957,13 +2958,11 @@ function list() {
     if (!box) { box = document.createElement('div'); box.id = 'companies'; box.className = 'co-list'; (screen.querySelector('.pad') || screen).appendChild(box); listHtml = ''; }
     // возврат денег за компании из прошлой версии
     if (state.companies) { const old = { msg: 2e9, auto: 8e9, shop: 25e9, space: 100e9 }; Object.keys(state.companies).forEach(k => { state.money += old[k] || 0; }); delete state.companies; saveGame(); updateUI(); }
-    const howto = state.rebirths < NEED ? '' : card('<b>Как это работает</b>' + sub('1️⃣ Нажми «Купить» у компании.<br>2️⃣ Затем «Управлять»: найми сотрудников, расширь офис, запусти рекламу.<br>3️⃣ Прибыль копится в кассе компании — каждую минуту = 1 месяц.<br>4️⃣ Кнопка «Вывести всю кассу» переводит деньги тебе (налог 13%).') + '<button class="btn btn-green" style="margin-top:8px;width:100%" onclick="firmTakeAll()">💵 Забрать деньги из всех компаний</button>');
-    const h = '<div class="sec-title">Компании: управляй сам</div>' + howto + (state.rebirths < NEED ? card(sub(`🔒 Откроются после ${NEED} перерождений. Сейчас: ${state.rebirths}`)) :
+    const h = '<div class="sec-title">Компании: управляй сам</div>' + (state.rebirths < NEED ? card(sub(`🔒 Откроются после ${NEED} перерождений. Сейчас: ${state.rebirths}`)) :
         Object.entries(C).map(([id, d]) => { const c = all()[id];
             return card(`<div class="co-head">${d.svg}<div><div class="co-name">${d.name}</div>${sub(c ? `касса ${money(c.cash)}${c.event !== null ? ' • ❗ нужно решение' : ''}` : d.about)}</div></div><button class="btn ${c ? 'btn-green' : 'btn-gold'}" onclick="${c ? 'firmOpen' : 'firmBuy'}('${id}')">${c ? 'Управлять' : 'Купить за ' + money(d.price)}</button>`); }).join(''));
     if (h !== listHtml || !box.innerHTML) { box.innerHTML = h; listHtml = h; }
 }
-window.firmTakeAll = () => { let t = 0; Object.values(all()).forEach(c => { t += Math.floor(c.cash); c.cash -= Math.floor(c.cash); }); if (t < 1) return toast('Касса пустая'); earnMoney(Math.floor(t * (1 - TAX))); toast('💵 +' + money(t * (1 - TAX))); saveGame(); updateUI(); listHtml = ''; list(); };
 window.firmOpen = open;
 window.firmBuy = id => { if (state.rebirths < NEED || all()[id]) return; if (state.money < C[id].price) return toast('Не хватает денег');
     confirmBox(`Купить «${C[id].name}» за <b>${money(C[id].price)}</b>?<br>В кассе сразу будет ${money(C[id].price * 0.2)}.`, () => { if (state.money < C[id].price || all()[id]) return; state.money -= C[id].price; all()[id] = newFirm(id); saveGame(); updateUI(); open(id); }, 'Купить'); };
@@ -3576,51 +3575,59 @@ paint('upg-wheel-bg', 'upg-wheel-text'); paint('upgn-wheel-bg', 'upgn-wheel-text
 })();
 </scr~ipt>
 <script>
+/* ===== ОПТИМИЗАЦИЯ + СЛИТЬ ВСЁ ===== */
 (function(){
-  /* слияние */
-  window.mergeAll = function(type){
-    var items = state.garage.filter(function(i){ return i.type===type && i.uid!==state.loanCollateralUid; });
-    if (items.length < 2) return toast('Нужно хотя бы 2 штуки');
-    var db = type==='car' ? CARS_DB : NUMBERS_DB, u = type==='car' ? '₽' : '💎';
-    var sum = items.reduce(function(a,i){ return a+i.price; },0);
-    var base = db.reduce(function(a,b){ return Math.abs(b.price-sum)<Math.abs(a.price-sum)?b:a; });
-    confirmBox('Слить все (<b>'+items.length+'</b> шт.) в одну? Цена итога: <b>'+fmt(sum)+' '+u+'</b>', function(){
-      var ids = {}; items.forEach(function(i){ ids[i.uid]=1; });
-      var keep = state.garage.filter(function(i){ return !ids[i.uid]; });
-      var nu = Object.assign({}, base, {price:sum, type:type, uid:newUid()});
-      keep.push(nu); state.garage = keep;
-      if (state.battleCar && ids[state.battleCar.uid||state.battleCar]) state.battleCar = null;
-      if (state.homeCarUid && ids[state.homeCarUid]) state.homeCarUid = nu.uid;
-      try { if (typeof garageSel!=='undefined') garageSel.clear(); } catch(e){}
-      saveGame(); updateUI(); renderGarage(); toast('✅ Слито в одну: '+nu.name);
-    }, 'Слить всё');
-  };
-  function bar(){
-    var g = document.getElementById('garage-grid'); if (!g) return;
-    var b = document.getElementById('merge-bar');
-    if (!b){ b = document.createElement('div'); b.id='merge-bar'; b.style.cssText='display:flex;gap:8px;margin:8px 0';
-      b.innerHTML='<button class="btn btn-gold btn-sm" style="flex:1" onclick="mergeAll(\'car\')">🔗 Слить все машины в одну</button><button class="btn btn-glass btn-sm" style="flex:1" onclick="mergeAll(\'number\')">🔗 Слить все номера</button>';
-      g.parentNode.insertBefore(b,g); }
-  }
-  var rg = renderGarage; renderGarage = function(){ rg.apply(this,arguments); bar(); };
-  /* оптимизация: отложенное сохранение */
-  var orig = saveGame, t = null;
-  function wrapped(){ if (t) return; t = setTimeout(function(){ t=null; if (window.saveGame===wrapped) orig(); }, 1500); }
-  saveGame = wrapped;
-  function flush(){ if (t){ clearTimeout(t); t=null; } if (window.saveGame===wrapped) orig(); }
-  addEventListener('beforeunload', flush); document.addEventListener('visibilitychange', function(){ if (document.hidden) flush(); });
-  /* updateUI не чаще кадра */
-  var uu = updateUI, q = false;
-  updateUI = function(){ if (q) return; q = true; requestAnimationFrame(function(){ q=false; uu(); }); };
-  var st = document.createElement('style');
-  st.textContent = '*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.g-card,.list-item{content-visibility:auto;contain-intrinsic-size:auto 180px}.sr-cone{filter:none!important}';
-  document.head.appendChild(st);
+/* 1. отложенное сохранение */
+try{
+  const real = saveGame; let t=null, dirty=false;
+  const wrap = function(){ dirty=true; if(t) return; t=setTimeout(flush,700); };
+  function flush(){ clearTimeout(t); t=null; if(!dirty) return; if(saveGame!==wrap) return; dirty=false; try{ real(); }catch(e){} }
+  saveGame = wrap;
+  addEventListener('pagehide',flush); addEventListener('beforeunload',flush);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) flush(); });
+}catch(e){}
+/* 2. лёгкий CSS: без размытия фона и тяжёлых фильтров */
+const st=document.createElement('style');
+st.textContent=`*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#ad-main{display:none!important}
+.scene-glow,.sr-cone{filter:none!important}
+.g-card,.pick-card{contain:layout paint}
+#garage-grid{content-visibility:auto}
+.g-more{grid-column:1/-1;margin:6px 0}
+`;
+document.head.appendChild(st);
+/* 3. гараж частями */
+if(typeof garageLimit==='undefined'){ window.garageLimit=40; }
+const os=window.openScreen;
+if(typeof os==='function'){ window.openScreen=function(id){ if(id==='screen-garage') window.garageLimit=40; return os.apply(this,arguments); }; try{openScreen=window.openScreen;}catch(e){} }
+/* 4. слить ВСЁ в одну */
+window.mergeAll=function(type){
+  const items=state.garage.filter(i=>i.type===type&&i.uid!==state.loanCollateralUid);
+  if(items.length<2) return toast('Нужно хотя бы 2 штуки');
+  const db=type==='car'?CARS_DB:NUMBERS_DB, u=type==='car'?'₽':'💎';
+  const sum=items.reduce((a,i)=>a+i.price,0);
+  confirmBox(`Слить <b>все ${items.length}</b> ${type==='car'?'машин':'номеров'} в одну${type==='car'&&state.loanCollateralUid?' (кроме залога)':''}?<br>Цена новой: <b>${fmt(sum)} ${u}</b>`,()=>{
+    const ids=new Set(items.map(i=>i.uid));
+    const cur=items.slice().sort((a,b)=>b.price-a.price)[0];
+    const base=db.reduce((a,b)=>Math.abs(b.price-sum)<Math.abs(a.price-sum)?b:a);
+    const got={...base,price:sum,type,uid:newUid()}, n=items.length;
+    state.garage=state.garage.filter(i=>!ids.has(i.uid)); state.garage.push(got);
+    if(ids.has(state.battleCar)) state.battleCar=null;
+    saveGame(); updateUI();
+    try{updateUpgradeUI();updateUpgradeNumUI();}catch(e){}
+    const g=document.getElementById('screen-garage'); if(g&&g.classList.contains('active')) renderGarage();
+    playReveal(got,type,1,()=>{},{always:true,title:'⚡ ВСЁ В ОДНОМ',sub:`${n} шт ➜ 1<br><span style="color:var(--green);font-weight:800;">${fmt(got.price)} ${u}</span>`,btn:'Отлично'});
+  },'Слить всё');
+};
+const grid=document.getElementById('garage-grid');
+if(grid&&!document.getElementById('mall-row')) grid.insertAdjacentHTML('beforebegin','<div id="mall-row" class="bulk"><button class="btn btn-glass" onclick="mergeAll(\'car\')">🔄 Все машины → 1</button><button class="btn btn-glass" onclick="mergeAll(\'number\')">🔄 Все номера → 1</button></div>');
 })();
+
 </scr~ipt>
 </body>
 </html>
 </script>
-<!-- ЧАСТЬ 2: после 100 перерождений -->
+<!-- ЧАСТЬ 2: после 150 перерождений -->
 <script type="text/plain" id="part2"><!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -4518,7 +4525,7 @@ span.rvc{display:inline-block}
         <div class="screen" id="screen-contracts">
             <div class="screen-header"><button class="back-btn" onclick="closeScreen('screen-contracts')">‹</button><div class="screen-title">Контракты</div></div>
             <div class="pad">
-                <p style="font-size:13px; color: var(--muted); text-align:center;">Сдавайте машины в аренду и получайте пассивный доход каждые 30 минут.</p>
+                <p style="font-size:13px; color: var(--muted); text-align:center;">Сдавайте машины в аренду и получайте пассивный доход каждые 2 минуты.</p>
                 <div id="contracts-list" style="display:flex; flex-direction:column; gap:10px;"></div>
             </div>
         </div>
@@ -5442,7 +5449,7 @@ function rarityWeights(type, mode, luck) {
         cR: Math.max(0, 18 + bonus)
     };
 }
-// после перехода бонус удачи считается только за перерождения сверх 100
+// после перехода бонус удачи считается только за перерождения сверх 150
 const luckRebirths = () => Math.max(0, state.rebirths - (state.luckBase || 0));
 function getRandomItem(type, mode) {
     const pool = type === 'car' ? CARS_DB : NUMBERS_DB;
@@ -5600,6 +5607,7 @@ function renderGarageSelBar() {
     bar.innerHTML = `<button class="btn btn-danger" onclick="sellMarked(false)">Продать отмеченные (${marked.length}) за ${sellValueText(marked)}</button>
         <button class="btn btn-green" onclick="sellMarked(true)">Оставить отмеченные, остальные (${rest.length}) продать</button>`;
 }
+var garageLimit = 40;
 function renderGarage() {
     const chips = $('garage-chips');
     if (chips) chips.innerHTML = [['all', 'Всё'], ['car', 'Машины'], ['number', 'Номера']].map(([k, l]) => `<div class="chip ${garageFilter === k ? 'active' : ''}" onclick="garageFilter='${k}'; garageSel.clear(); renderGarage();">${l}</div>`).join('');
@@ -5610,7 +5618,7 @@ function renderGarage() {
     if (mode === 'price-asc') list.sort((a, b) => a.price - b.price);
     if (mode === 'rarity') { const o = { ultra:-1, hyper:0, legendary:1, epic:2, rare:3, common:4 }; list.sort((a, b) => o[a.rarity] - o[b.rarity]); }
     const grid = $('garage-grid');
-    if (grid) grid.innerHTML = list.length ? list.map(it => `<div class="g-card r-${it.rarity}${garageSelecting ? ' pickable' : ''}${garageSel.has(it.uid) ? ' picked' : ''}" ${garageSelecting ? `onclick="toggleGarageItem('${it.uid}')"` : ''}><div class="g-art">${artOf(it, true)}</div><div class="g-name">${it.name}</div><div class="rar-label" style="font-size:9px;">${it.rarity}</div><div class="g-price ${priceCls(it)}">${priceStr(it)}</div>${garageSelecting ? '' : `<button class="btn btn-danger btn-sm" style="width:100%;" onclick="sellFromGarage('${it.uid}')">Продать</button>`}</div>`).join('') : '<div class="empty">Здесь пока пусто</div>';
+    if (grid) grid.innerHTML = list.length ? list.slice(0, garageLimit).map(it => `<div class="g-card r-${it.rarity}${garageSelecting ? ' pickable' : ''}${garageSel.has(it.uid) ? ' picked' : ''}" ${garageSelecting ? `onclick="toggleGarageItem('${it.uid}')"` : ''}><div class="g-art">${artOf(it, true)}</div><div class="g-name">${it.name}</div><div class="rar-label" style="font-size:9px;">${it.rarity}</div><div class="g-price ${priceCls(it)}">${priceStr(it)}</div>${garageSelecting ? '' : `<button class="btn btn-danger btn-sm" style="width:100%;" onclick="sellFromGarage('${it.uid}')">Продать</button>`}</div>`).join('') + (list.length > garageLimit ? `<button class="btn btn-glass g-more" onclick="garageLimit+=60;renderGarage()">Показать ещё (${list.length - garageLimit})</button>` : '') : '<div class="empty">Здесь пока пусто</div>';
     renderGarageSelBar();
 }
 function sellFromGarage(u) {
@@ -6197,8 +6205,8 @@ function placeBid() {
     state.money -= newBid; auction.hold = newBid; auction.bid = newBid; auction.leader = 'player';
     auction.timer = Math.max(auction.timer, 10); updateUI(); renderAuction();
 }
-const CONTRACT_PERIOD = 30 * 60 * 1000;
-const CONTRACT_MAX = 8; // 8 выплат по 30 минут = 4 часа
+const CONTRACT_PERIOD = 2 * 60 * 1000;
+const CONTRACT_MAX = 60; // 60 выплат по 2 минуты = 2 часа
 function contractLeft(c) {
     const s = Math.max(0, Math.ceil(((c.nextAt || 0) - Date.now()) / 1000));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -6207,9 +6215,9 @@ function renderContracts() {
     const list = $('contracts-list'); if (!list) return;
     const cars = state.garage.filter(i => i.type === 'car');
     let html = '';
-    if (state.contracts.length) html += '<div class="sec-title">В аренде</div>' + state.contracts.map(c => `<div class="list-item"><div class="li-art r-${c.car.rarity}">${carArt(c.car)}</div><div class="li-main"><div class="li-title">${c.car.name}</div><div class="li-green" style="font-size:12px;">+${fmt(c.income)} ₽ / 30 мин</div><div class="li-sub">Выплата через <span data-contract="${c.car.uid}">${contractLeft(c)}</span></div></div><button class="btn-join" onclick="returnCar('${c.car.uid}')">Забрать</button></div>`).join('');
+    if (state.contracts.length) html += '<div class="sec-title">В аренде</div>' + state.contracts.map(c => `<div class="list-item"><div class="li-art r-${c.car.rarity}">${carArt(c.car)}</div><div class="li-main"><div class="li-title">${c.car.name}</div><div class="li-green" style="font-size:12px;">+${fmt(c.income)} ₽ / 2 мин</div><div class="li-sub">Выплата через <span data-contract="${c.car.uid}">${contractLeft(c)}</span></div></div><button class="btn-join" onclick="returnCar('${c.car.uid}')">Забрать</button></div>`).join('');
     html += '<div class="sec-title">Свободные</div>';
-    html += cars.length ? cars.map(car => `<div class="list-item"><div class="li-art r-${car.rarity}">${carArt(car)}</div><div class="li-main"><div class="li-title">${car.name}</div><div class="li-green" style="font-size:12px;">${fmt(car.price * 0.05)} ₽ / 30 мин</div></div><button class="btn-join" onclick="rentCar('${car.uid}')">Сдать</button></div>`).join('') : '<div class="empty">Нет машин</div>';
+    html += cars.length ? cars.map(car => `<div class="list-item"><div class="li-art r-${car.rarity}">${carArt(car)}</div><div class="li-main"><div class="li-title">${car.name}</div><div class="li-green" style="font-size:12px;">${fmt(car.price * 0.05)} ₽ / 2 мин</div></div><button class="btn-join" onclick="rentCar('${car.uid}')">Сдать</button></div>`).join('') : '<div class="empty">Нет машин</div>';
     list.innerHTML = html;
 }
 function rentCar(u) { const idx = state.garage.findIndex(i => i.uid === u); if (idx < 0) return; const car = state.garage[idx]; state.contracts.push({ car, income: Math.floor(car.price * 0.05), nextAt: Date.now() + CONTRACT_PERIOD }); state.garage.splice(idx, 1); if (state.battleCar === u) state.battleCar = null; renderContracts(); updateUI(); toast('В аренде!'); }
@@ -6527,7 +6535,7 @@ const power = (c, role) => c.staff.filter(s => s.role === role).reduce((a, s) =>
 const note = (c, t) => { c.log.unshift(t); c.log.length = Math.min(c.log.length, 12); };
 const demandOf = c => c.products.reduce((a, p) => a + Math.pow(p.q / 6, 2.2) * Math.max(0.15, 1 - p.age * 0.015), 0) * (1 + c.hype) * c.rep * (1 + power(c, 'mkt') * 0.03);
 const roomOf = c => c.servers * 1.2;
-const incomeOf = c => C[c.id].price * 0.05 * Math.min(demandOf(c), roomOf(c)) * c.share;
+const incomeOf = c => C[c.id].price * 0.007 * Math.min(demandOf(c), roomOf(c)) * c.share;
 const costOf = c => c.staff.reduce((a, s) => a + s.pay, 0) + C[c.id].price * 0.0004 * (c.servers - 1);
 
 function release(c) {
@@ -6599,7 +6607,7 @@ function views(c) {
     }
     return card(`<b>🏦 Касса компании</b>${sub('Всё платится отсюда: зарплаты, разработка, реклама.')}
         <input type="number" id="co-sum" class="input-field" placeholder="Сумма, ₽" min="1">
-        <div class="co-chips">${btn('put', 'Вложить свои', 'btn-glass')}${btn('take', '💵 Вывести всю кассу себе (налог 13%)', 'btn-green')}</div>
+        <div class="co-chips">${btn('put', 'Вложить свои', 'btn-glass')}${btn('take', 'Вывести себе (налог 13%)', 'btn-green')}</div>
         ${sub('Пустое поле у «Вывести» заберёт всю кассу.')}${btn('sell', `Продать компанию за ${money(P * 0.5)}`, 'btn-danger')}`) +
         card('<b>📋 Журнал</b>' + c.log.map(sub).join(''));
 }
@@ -6609,7 +6617,7 @@ function render() {
     const D = C[cur];
     const ev = c.event === null ? '' : card(`<b>${EVENTS[c.event].t}</b><div class="co-chips">${btn('ev:a', EVENTS[c.event].a[0])}${btn('ev:b', EVENTS[c.event].b[0], 'btn-glass')}</div>`);
     const h = `<div class="screen-header"><button class="back-btn" data-act="close">‹</button><div class="screen-title">${D.name}</div></div><div class="pad co-pad">
-        <div class="co-stats"><div><small>Касса</small><b>${money(c.cash)}</b></div><div><small>Прибыль в месяц (1 мин)</small><b style="color:var(${incomeOf(c) - costOf(c) < 0 ? '--red' : '--green'})">${money(incomeOf(c) - costOf(c))}</b></div><div><small>Зарплаты и расходы</small><b>${money(costOf(c))}</b></div><div><small>Репутация</small><b>${'⭐'.repeat(Math.max(1, Math.round(c.rep * 2.5)))}</b></div></div>
+        <div class="co-stats"><div><small>Касса</small><b>${money(c.cash)}</b></div><div><small>Прибыль в месяц</small><b style="color:var(${incomeOf(c) - costOf(c) < 0 ? '--red' : '--green'})">${money(incomeOf(c) - costOf(c))}</b></div><div><small>Зарплаты и расходы</small><b>${money(costOf(c))}</b></div><div><small>Репутация</small><b>${'⭐'.repeat(Math.max(1, Math.round(c.rep * 2.5)))}</b></div></div>
         ${ev}${c.log[0] ? card(sub(c.log[0])) : ''}
         <div class="co-chips">${[['prod', 'Продукты'], ['team', 'Команда'], ['grow', 'Развитие'], ['money', 'Финансы']].map(t => `<button class="chip ${tab === t[0] ? 'active' : ''}" data-act="tab:${t[0]}">${t[1]}</button>`).join('')}</div>
         ${views(c)}</div>`;
@@ -6658,13 +6666,11 @@ function list() {
     if (!box) { box = document.createElement('div'); box.id = 'companies'; box.className = 'co-list'; (screen.querySelector('.pad') || screen).appendChild(box); listHtml = ''; }
     // возврат денег за компании из прошлой версии
     if (state.companies) { const old = { msg: 2e9, auto: 8e9, shop: 25e9, space: 100e9 }; Object.keys(state.companies).forEach(k => { state.money += old[k] || 0; }); delete state.companies; saveGame(); updateUI(); }
-    const howto = state.rebirths < NEED ? '' : card('<b>Как это работает</b>' + sub('1️⃣ Нажми «Купить» у компании.<br>2️⃣ Затем «Управлять»: найми сотрудников, расширь офис, запусти рекламу.<br>3️⃣ Прибыль копится в кассе компании — каждую минуту = 1 месяц.<br>4️⃣ Кнопка «Вывести всю кассу» переводит деньги тебе (налог 13%).') + '<button class="btn btn-green" style="margin-top:8px;width:100%" onclick="firmTakeAll()">💵 Забрать деньги из всех компаний</button>');
-    const h = '<div class="sec-title">Компании: управляй сам</div>' + howto + (state.rebirths < NEED ? card(sub(`🔒 Откроются после ${NEED} перерождений. Сейчас: ${state.rebirths}`)) :
+    const h = '<div class="sec-title">Компании: управляй сам</div>' + (state.rebirths < NEED ? card(sub(`🔒 Откроются после ${NEED} перерождений. Сейчас: ${state.rebirths}`)) :
         Object.entries(C).map(([id, d]) => { const c = all()[id];
             return card(`<div class="co-head">${d.svg}<div><div class="co-name">${d.name}</div>${sub(c ? `касса ${money(c.cash)}${c.event !== null ? ' • ❗ нужно решение' : ''}` : d.about)}</div></div><button class="btn ${c ? 'btn-green' : 'btn-gold'}" onclick="${c ? 'firmOpen' : 'firmBuy'}('${id}')">${c ? 'Управлять' : 'Купить за ' + money(d.price)}</button>`); }).join(''));
     if (h !== listHtml || !box.innerHTML) { box.innerHTML = h; listHtml = h; }
 }
-window.firmTakeAll = () => { let t = 0; Object.values(all()).forEach(c => { t += Math.floor(c.cash); c.cash -= Math.floor(c.cash); }); if (t < 1) return toast('Касса пустая'); earnMoney(Math.floor(t * (1 - TAX))); toast('💵 +' + money(t * (1 - TAX))); saveGame(); updateUI(); listHtml = ''; list(); };
 window.firmOpen = open;
 window.firmBuy = id => { if (state.rebirths < NEED || all()[id]) return; if (state.money < C[id].price) return toast('Не хватает денег');
     confirmBox(`Купить «${C[id].name}» за <b>${money(C[id].price)}</b>?<br>В кассе сразу будет ${money(C[id].price * 0.2)}.`, () => { if (state.money < C[id].price || all()[id]) return; state.money -= C[id].price; all()[id] = newFirm(id); saveGame(); updateUI(); open(id); }, 'Купить'); };
@@ -7302,26 +7308,75 @@ const ICON = {
   casino: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v3.5M12 16.5V20M4 12h3.5M16.5 12H20"/>',
   more: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
 };
-dock.querySelectorAll('.nav-btn').forEach(b => {
-  const oc = b.getAttribute('onclick') || '', key = Object.keys(ICON).find(k => oc.indexOf(k) > -1 || (k === 'more' && oc.indexOf('screen-more') > -1));
-  if (b.classList.contains('nav-central')) { b.innerHTML = ''; b.style.pointerEvents = 'none'; return; }
-  const img = b.querySelector('.nav-img'); if (img && key) { const s = document.createElement('span'); s.className = 'sr-ic'; s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICON[key] + '</svg>'; img.replaceWith(s); }
-});
+const NAVC = { gosznaki: '#8fb0ff', garage: '#ffa94d', casino: '#ff7a93', more: '#9fe0c8' };
+const NAVK = { gosznaki: 'plate', garage: 'garage', casino: 'roulette', more: 'grid' };
+function fixNav() {
+  dock.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.classList.contains('nav-central')) { b.style.pointerEvents = 'none'; const w = b.querySelector('.nav-center-wrap'); if (w) w.remove(); return; }
+    const oc = b.getAttribute('onclick') || '', key = Object.keys(NAVK).find(k => oc.indexOf(k) > -1 || (k === 'more' && (oc.indexOf('screen-more') > -1 || oc.indexOf('srToggle') > -1)));
+    return; /* иконки панели — прежние */
+    [...b.children].forEach(ch => { if (ch.tagName !== 'SMALL' && !ch.classList.contains('sr-ic')) ch.remove(); });
+    [...b.childNodes].forEach(nd => { if (nd.nodeType === 3 && nd.textContent.trim()) nd.remove(); });
+    if (!b.querySelector('.sr-ic')) { const s = document.createElement('span'); s.className = 'sr-ic'; s.innerHTML = svg(NAVK[key], NAVC[key]); b.prepend(s); }
+  });
+}
 const grip = document.createElement('div'); grip.className = 'sr-grip'; dock.prepend(grip);
 
 const tray = document.createElement('div'); tray.className = 'sr-tray';
 const scrim = document.createElement('div'); scrim.className = 'sr-scrim';
 main.append(scrim, tray);
+{ const wrap = document.createElement('div'); wrap.className = 'sr-scroll'; [...main.children].forEach(ch => { if (ch !== dock && ch !== tray && ch !== scrim && ch !== play) wrap.appendChild(ch); }); main.insertBefore(wrap, dock); const nc = dock.querySelector('.nav-central'); (nc || main).appendChild(play); }
+const IC = {
+  gift:['<rect x="3.5" y="9" width="17" height="11" rx="2"/>','<rect x="3.5" y="9" width="17" height="11" rx="2"/><path d="M3.5 13h17M12 9v11"/><path d="M12 9C9 8.8 7.4 7.8 7.4 6.3S8.7 4 10 5c1 .8 2 4 2 4zm0 0c3-.2 4.6-1.2 4.6-2.7S15.3 4 14 5c-1 .8-2 4-2 4z"/>'],
+  chest:['<path d="M4 11a8 6 0 0 1 16 0v8H4z"/>','<path d="M4 11a8 6 0 0 1 16 0v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 13h16"/><rect x="10.2" y="11.5" width="3.6" height="4.6" rx="1"/>'],
+  cards:['<rect x="8" y="5" width="11" height="15" rx="2" transform="rotate(10 13.5 12.5)"/>','<rect x="3.5" y="5.5" width="11" height="15" rx="2" transform="rotate(-9 9 13)"/><rect x="8" y="5" width="11" height="15" rx="2" transform="rotate(10 13.5 12.5)"/><circle cx="14" cy="12.5" r="1.6"/>'],
+  up:['<path d="M12 3l8 9h-5v9H9v-9H4z"/>','<path d="M12 3l8 9h-5v9H9v-9H4z"/>'],
+  biz:['<path d="M11 21V4l9 4v13z"/>','<path d="M4 21V10l7-3M11 21V4l9 4v13M3 21h18"/><path d="M14 10h2M14 13h2M14 16h2M7 14h1M7 17h1"/>'],
+  swords:['<circle cx="12" cy="12" r="8.5"/>','<path d="M5 5l11 11M19 5L8 16"/><path d="M14 18l3-3M7 15l3 3M3.5 20.5L6 18M20.5 20.5L18 18"/>'],
+  bank:['<path d="M3 9l9-5 9 5z"/>','<path d="M3 9l9-5 9 5zM5.5 11.5v6.5M10 11.5v6.5M14 11.5v6.5M18.5 11.5v6.5M3.5 20.5h17"/>'],
+  bag:['<path d="M5 8h14l-1 12H6z"/>','<path d="M5 8h14l-1 12H6z"/><path d="M9 11V7a3 3 0 0 1 6 0v4"/>'],
+  cup:['<path d="M7 4h10v5a5 5 0 0 1-10 0z"/>','<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v3M9 20h6M10 17h4v3h-4z"/>'],
+  task:['<rect x="5" y="4.5" width="14" height="16.5" rx="2"/>','<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 12.5l2 2 3.5-4M8.5 18h7"/>'],
+  doc:['<path d="M6 3h8l4 4v14H6z"/>','<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15h6M9 18h3"/>'],
+  gavel:['<rect x="9" y="3.5" width="9" height="5.5" rx="1" transform="rotate(45 13.5 6.2)"/>','<rect x="9" y="3.5" width="9" height="5.5" rx="1" transform="rotate(45 13.5 6.2)"/><path d="M11 10l-7 7 3 3 7-7M3 21.5h11"/>'],
+  wrench:['<path d="M14.5 4.5a4.5 4.5 0 0 0-4 6L4 17l3 3 6.5-6.5a4.5 4.5 0 0 0 6-4l-3 2.5-2.5-.5-.5-2.5z"/>','<path d="M14.5 4.5a4.5 4.5 0 0 0-4 6L4 17l3 3 6.5-6.5a4.5 4.5 0 0 0 6-4l-3 2.5-2.5-.5-.5-2.5z"/>'],
+  podium:['<rect x="9" y="8" width="6" height="12"/>','<path d="M3 20.5h18M3.5 20.5v-6h5.5v6M9 20.5V8h6v12.5M15 20.5v-8.5h5.5v8.5"/><path d="M12 3l.9 1.8 2 .3-1.4 1.4.3 2L12 7.5 10.2 8.5l.3-2L9.1 5.1l2-.3z"/>'],
+  book:['<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/>','<path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>'],
+  user:['<circle cx="12" cy="8.5" r="4"/>','<circle cx="12" cy="8.5" r="4"/><path d="M4.5 21a7.5 6 0 0 1 15 0z"/>'],
+  sliders:['<circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/>','<path d="M4 7h9.5M18.5 7H20M4 17h1.5M10.5 17H20"/><circle cx="16" cy="7" r="2.4"/><circle cx="8" cy="17" r="2.4"/>'],
+  shield:['<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/>','<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
+  star:['<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.7 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>','<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.7 6.6 19.7l1.1-6.1L3.2 9.4l6.1-.8z"/>'],
+  plate:['<rect x="2.5" y="7" width="19" height="10" rx="2"/>','<rect x="2.5" y="7" width="19" height="10" rx="2"/><path d="M6.5 11h4M13.5 11h4M6.5 14h2"/>'],
+  garage:['<path d="M3 11l9-6.5 9 6.5v9H3z"/>','<path d="M3 11l9-6.5 9 6.5v9H3z"/><path d="M7.5 20v-5.5h9V20M7.5 17h9"/>'],
+  roulette:['<circle cx="12" cy="12" r="8.5"/>','<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.5v6M12 14.5v6M3.5 12h6M14.5 12h6"/>'],
+  grid:['<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>','<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>']
+};
+const svg = (k, c) => { const d = IC[k] || IC.star; return '<svg viewBox="0 0 24 24"><g fill="' + c + '" fill-opacity=".3" stroke="none" transform="translate(1 1)">' + d[0] + '</g><g fill="none" stroke="' + c + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + d[1] + '</g></svg>'; };
+window.srSvg = svg;
+const META = {
+  'Награды': ['gift', '#ff7a93', 2], 'Сундук': ['chest', '#ffb454', 2], 'Банк': ['bank', '#6fb7ff', 2], 'Бизнесы': ['biz', '#ff9d5c', 2],
+  'Коллекция': ['cards', '#b99cff'], 'Апгрейды': ['up', '#5fe0a8'], 'Батл 1x1': ['swords', '#ff6b78'], 'Магазин дня': ['bag', '#ffd166'],
+  'Достижения': ['cup', '#ffc94a'], 'Задания': ['task', '#7ddc8a'], 'Контракты': ['doc', '#8fb0ff'], 'Аукцион': ['gavel', '#ff93d2'],
+  'Тюнинг': ['wrench', '#66d9e8'], 'Топ игроков': ['podium', '#ffa94d'], 'Каталог': ['book', '#a5a8ff'], 'Профиль': ['user', '#c3cbdc'],
+  'Настройки': ['sliders', '#9fabc2'], 'Правила': ['shield', '#8fd6a2']
+};
+const SUB = { 'Банк': 'Курс, крипта, кредит', 'Бизнесы': 'Компании и доход' };
+const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
 function buildTray() {
-  const items = document.querySelectorAll('#screen-more .pad > .list-item');
-  tray.innerHTML = '<div class="sr-th"><i></i></div><div class="sr-tt">Все разделы</div><div class="sr-tg"></div>';
+  const list = [];
+  (window.srExtra || []).forEach(x => list.push({ t: x.t, f: x.f, b: x.b, s: x.s }));
+  document.querySelectorAll('#screen-more .pad > .list-item').forEach(li => { const t = li.querySelector('.li-title'); if (!t) return; list.push({ t: t.textContent.trim(), f: li.getAttribute('onclick') || '', i: (li.querySelector('.list-icon') || {}).innerHTML || '' }); });
+  const big = list.filter(x => (META[x.t] || [])[2] === 2).sort((a, b) => ['Награды', 'Сундук', 'Банк', 'Бизнесы'].indexOf(a.t) - ['Награды', 'Сундук', 'Банк', 'Бизнесы'].indexOf(b.t));
+  const rest = list.filter(x => (META[x.t] || [])[2] !== 2);
+  tray.innerHTML = '<div class="sr-th"><i></i></div><button class="sr-x" onclick="srClose()" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="sr-tt"><b>Все разделы</b><span>потяни ручку вниз, чтобы закрыть</span></div><div class="sr-tg"></div>';
   const g = tray.querySelector('.sr-tg');
-  (window.srExtra || []).forEach(x => { const d = document.createElement('div'); d.className = 'sr-tile' + (x.b && x.b() ? ' rt-badge' : ''); d.setAttribute('onclick', 'srClose();' + x.f); d.innerHTML = '<div class="ti">' + x.i + '</div><span>' + x.t + '</span>'; g.appendChild(d); });
-  items.forEach(li => {
-    const t = li.querySelector('.li-title'); if (!t) return;
-    const ic = li.querySelector('.list-icon'), d = document.createElement('div'); d.className = 'sr-tile';
-    d.setAttribute('onclick', 'srClose();' + (li.getAttribute('onclick') || ''));
-    d.innerHTML = '<div class="ti">' + (ic ? ic.innerHTML : '') + '</div><span>' + t.textContent.trim() + '</span>';
+  list.forEach((x, n) => {
+    const m = META[x.t] || ['star', '#aeb8d0'], w = false, d = document.createElement('div'); const EM = { 'Награды': '🎁', 'Сундук': '🧰', 'Коллекция': '🗂️' };
+    d.className = 'sr-tile' + (w ? ' w2' : '') + (x.b && x.b() ? ' rt-badge' : '');
+    d.style.cssText = '--c:' + m[1] + ';--c2:' + rgba(m[1], .2) + ';--c3:' + rgba(m[1], .5) + ';--r:' + (n % 2 ? 3 : -4) + 'deg';
+    d.setAttribute('onclick', 'srClose();' + x.f);
+    const sub = x.s ? x.s() : SUB[x.t] || '';
+    d.innerHTML = '<div class="ti">' + (x.i || EM[x.t] || '⭐') + '</div><span>' + x.t + '</span>';
     g.appendChild(d);
   });
 }
@@ -7346,6 +7401,7 @@ tray.addEventListener('mousedown', e => { if (e.target.closest('.sr-th')) down(e
 tray.addEventListener('mouseup', e => { if (e.target.closest('.sr-th')) up(e, 9999, 70); });
 tray.addEventListener('click', e => { if (e.target.closest('.sr-th')) window.srClose(); });
 
+fixNav(); setTimeout(fixNav, 300); setTimeout(fixNav, 1500); setTimeout(fixNav, 4000);
 /* --- тема только для стандартного фона --- */
 const uu = updateUI;
 updateUI = function () { uu.apply(this, arguments); try { app.classList.toggle('sr-theme', state.currentBg === BACKGROUNDS[0].id || !state.currentBg); } catch (e) {} };
@@ -7372,7 +7428,8 @@ css.textContent = `
 #screen-bank .btn-green,#screen-business .btn-green{border-color:rgba(159,192,255,.6)!important;color:#bcd2ff!important}
 
 /* главный экран */
-#main-view.sr{padding:0 0 150px;background:transparent;overflow:hidden auto}
+#main-view.sr{display:flex;flex-direction:column;position:relative;height:100%;min-height:0;padding:0;background:transparent;overflow:hidden}
+.sr-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;padding-bottom:30px;-webkit-overflow-scrolling:touch}
 #main-view.sr .game-top{margin:0;padding:6px 20px 0;position:relative;z-index:2}
 #main-view.sr .my-plate-wrap{display:flex;flex-direction:column;align-items:center}
 #main-view.sr .mp-info{order:-2;width:100%;display:flex;justify-content:space-between;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:#9aa8cc;margin:0 0 7px}
@@ -7380,7 +7437,7 @@ css.textContent = `
 #main-view.sr .mp-road{order:-1;width:100%;height:2px;background:rgba(255,255,255,.12);border-radius:2px;margin:0 0 16px}
 #main-view.sr .mp-road #ui-progress{height:100%;background:linear-gradient(90deg,#7fa2ff,#dfe8ff)!important;box-shadow:0 0 8px #8fb0ff;border-radius:2px}
 #main-view.sr .game-name{font-size:21px!important;letter-spacing:0!important}#main-view.sr .my-plate{width:250px;height:54px;border-radius:9px;background:linear-gradient(#fbfbf8,#d9dbd6);border:3px solid #15171c;box-shadow:0 0 0 2px #aab3c8,0 0 0 3px #3a4156,0 16px 34px rgba(0,0,0,.7),0 0 40px rgba(140,165,255,.35),inset 0 2px 0 #fff}
-#main-view.sr .game-scene{position:relative;flex:1;min-height:250px;margin:0;justify-content:flex-end;padding-bottom:34px}
+#main-view.sr .game-scene{position:relative;flex:1;min-height:230px;flex:1 0 auto;margin:0;justify-content:flex-end;padding-bottom:34px}
 #main-view.sr .sr-cone{position:absolute;top:-70px;left:50%;width:400px;height:112%;transform:translateX(-50%);background:linear-gradient(rgba(190,205,255,.28),rgba(190,205,255,0) 88%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);filter:blur(14px);pointer-events:none}
 #main-view.sr .sr-floor{position:absolute;left:0;right:0;top:56%;bottom:-120px;background:linear-gradient(rgba(130,150,210,.2),rgba(8,10,18,0) 90%),repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 40px);transform-origin:top;transform:perspective(300px) rotateX(58deg);-webkit-mask:linear-gradient(transparent,#000 14%,#000 60%,transparent);pointer-events:none}
 #main-view.sr .sr-hz{position:absolute;left:0;right:0;top:56%;height:1px;background:linear-gradient(90deg,transparent,rgba(180,200,255,.5),transparent);pointer-events:none}
@@ -7401,40 +7458,42 @@ css.textContent = `
 .sr-sheet .st div{flex:1;text-align:center}.sr-sheet .st small{display:block;font-size:8.5px;letter-spacing:1.6px;color:#8b99bd}.sr-sheet .st b{font-size:15px;font-weight:600;color:#fff}
 .sr-sheet .pk{text-align:center;margin-top:8px}
 .sr-pick{background:none!important;border:0!important;box-shadow:none!important;color:#9fc0ff!important;font-size:12.5px;font-weight:600;padding:4px 10px!important;width:auto!important}
-#main-view.sr .game-play-btn{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);width:84px;height:84px;max-width:none;margin:0;border-radius:50%;z-index:30;overflow:visible;background:radial-gradient(circle at 35% 25%,#fff,#cfdcff 55%,#8fa8ee);color:#0b1020;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 6px rgba(150,175,255,.18),0 0 50px rgba(140,170,255,.8),0 12px 24px rgba(0,0,0,.6)}
-#main-view.sr .game-play-btn:active{transform:translateX(-50%) scale(.95)}
+#main-view.sr .game-play-btn{position:absolute;left:50%;top:-26px;margin:0!important;transform:translateX(-50%)!important;pointer-events:auto;width:84px;height:84px;max-width:none;margin:0;border-radius:50%;z-index:30;overflow:visible;background:radial-gradient(circle at 35% 25%,#fff,#cfdcff 55%,#8fa8ee);color:#0b1020;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 0 0 6px rgba(150,175,255,.18),0 0 50px rgba(140,170,255,.8),0 12px 24px rgba(0,0,0,.6)}
+#main-view.sr .game-play-btn:active{transform:translateX(-50%) scale(.95)!important}
 #main-view.sr .game-play-btn svg{width:22px;height:22px;fill:#0b1020}
 #main-view.sr .game-play-btn span{font-size:10px;font-weight:800;letter-spacing:2px}
-#main-view.sr .bottom-nav{left:14px;right:14px;bottom:16px;height:64px;padding:0;border-radius:24px;background:rgba(14,17,28,.78);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(0,0,0,.6);align-items:center;z-index:25;touch-action:none;transition:transform .3s}
-#main-view.sr .nav-btn{padding:0;gap:3px;color:#6a779a;font-size:9.5px;font-weight:600;letter-spacing:.3px;background:none!important}
-#main-view.sr .nav-btn .sr-ic svg{width:22px;height:22px;display:block;margin:0 auto}
-#main-view.sr .nav-btn:active{color:#fff}
-#main-view.sr .nav-central{flex:0 0 96px}
-.sr-grip{position:absolute;top:5px;left:50%;width:34px;height:4px;margin-left:-17px;border-radius:3px;background:rgba(255,255,255,.28);cursor:pointer}
+#main-view.sr .bottom-nav{position:relative;left:auto;right:auto;bottom:auto;flex:none;margin:0;padding:12px 12px 14px;height:auto;gap:8px;background:linear-gradient(transparent,#05060a 30%);border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;align-items:stretch;z-index:25;touch-action:none}
+#main-view.sr .nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:62px;padding:9px 2px 7px;border-radius:16px;background:#191c2b!important;border:1px solid #2a2f45;border-bottom:3px solid #0b0c14;font-size:10px;font-weight:700;color:#e9ecf6;transition:transform .08s}
+#main-view.sr .nav-btn .sr-ic{display:block;width:30px;height:30px;transform:rotate(-4deg)}#main-view.sr .nav-btn:nth-child(2) .sr-ic{transform:rotate(3deg)}#main-view.sr .nav-btn .sr-ic svg{width:100%;height:100%;display:block;overflow:visible}#main-view.sr .nav-btn small{font-size:10.5px;font-weight:700;color:#e9ecf6}
+#main-view.sr .nav-btn:active{transform:translateY(2px);border-bottom-width:1px}
+#main-view.sr .nav-central{position:relative;flex:0 0 92px;background:none!important;border:0!important;min-height:0}#main-view.sr .nav-central small{display:none}
+.sr-grip{position:absolute;top:2px;left:50%;width:34px;height:4px;margin-left:-17px;border-radius:3px;background:rgba(255,255,255,.28);cursor:pointer}
 .sr-scrim{position:absolute;inset:0;z-index:40;background:rgba(2,3,8,.55);opacity:0;pointer-events:none;transition:.25s}.sr-scrim.on{opacity:1;pointer-events:auto}
-.sr-tray{position:absolute;left:14px;right:14px;bottom:92px;z-index:50;max-height:62%;overflow:auto;padding:10px 16px 18px;border-radius:26px;background:rgba(16,19,32,.94);border:1px solid rgba(255,255,255,.16);box-shadow:0 -10px 50px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.2);transform:translateY(40px);opacity:0;pointer-events:none;transition:.28s}
+.sr-tray{position:absolute;left:12px;right:12px;bottom:92px;z-index:50;max-height:64%;overflow:auto;padding:8px 12px 16px;border-radius:26px;background:#10121c;border:1px solid #2a2f45;box-shadow:0 -14px 50px rgba(0,0,0,.75);transform:translateY(40px);opacity:0;pointer-events:none;transition:.28s}
 .sr-tray.on{transform:none;opacity:1;pointer-events:auto}
-.sr-th{display:flex;justify-content:center;padding:6px 0 14px;cursor:pointer;touch-action:none}.sr-th i{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
-.sr-tt{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#8b99bd;text-align:center;margin-bottom:12px}
-.sr-tg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 8px}
-.sr-tile{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:10.5px;font-weight:600;color:#dfe6f7;cursor:pointer}
-.sr-tile:active{transform:scale(.93)}
-.sr-tile .ti{width:54px;height:54px;border-radius:18px;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden}
-.sr-tile .ti img{width:100%;height:100%;object-fit:cover}
-
-:is(#app,body) .btn,:is(#app,body) .spin-btn,:is(#app,body) .btn-join,:is(#app,body) .crypto-btn,:is(#app,body) .rv-btn{border-radius:16px;font-weight:700;letter-spacing:.3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-:is(#app,body) .btn-gold,:is(#app,body) .spin-boost,:is(#app,body) .btn-join,:is(#app,body) .rv-btn,:is(#app,body) .btn-pick{background:radial-gradient(circle at 35% 20%,#fff,#d4e0ff 55%,#98b0f0)!important;color:#0b1020!important;border:0!important;box-shadow:0 0 22px rgba(140,170,255,.32),0 6px 14px rgba(0,0,0,.4)!important}
-:is(#app,body) .btn-glass,:is(#app,body) .spin-std{background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.2)!important;color:#f2f4fa!important}
-:is(#app,body) .btn-green,:is(#app,body) .crypto-buy{background:linear-gradient(rgba(110,230,180,.2),rgba(110,230,180,.07))!important;border:1px solid rgba(130,235,190,.5)!important;color:#b6f5da!important}
-:is(#app,body) .btn-danger,:is(#app,body) .crypto-sell{background:linear-gradient(rgba(255,100,125,.2),rgba(255,100,125,.07))!important;border:1px solid rgba(255,125,145,.5)!important;color:#ffc0cb!important}
-:is(#app,body) .btn-purple,:is(#app,body) .spin-x10{background:linear-gradient(rgba(150,160,255,.24),rgba(150,160,255,.08))!important;border:1px solid rgba(165,175,255,.55)!important;color:#d6dcff!important}
-:is(#app,body) .spin-x100{background:linear-gradient(rgba(255,100,125,.3),rgba(255,100,125,.1))!important;border:1px solid rgba(255,130,150,.6)!important;color:#ffd0d8!important}
-:is(#app,body) .btn-sm{border-radius:13px}
-:is(#app,body) .chip,:is(#app,body) .inner-tab{background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.16)!important;color:#aab6d6!important;box-shadow:none!important}
-:is(#app,body) .chip.active,:is(#app,body) .inner-tab.active{background:radial-gradient(circle at 35% 20%,#fff,#d4e0ff 60%,#98b0f0)!important;color:#0b1020!important;border-color:transparent!important;box-shadow:0 0 16px rgba(140,170,255,.3)!important}
-:is(#app,body) .input-field,:is(#app,body) select.input-field,:is(#app,body) textarea{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:14px!important;color:#f2f4fa!important}
-:is(#app,body) .input-field:focus{border-color:#9fc0ff!important;outline:none;box-shadow:0 0 0 3px rgba(159,192,255,.18)}
-.sr-close{display:none}
+.sr-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid #333a55;background:linear-gradient(#262a3c,#171a28);display:flex;align-items:center;justify-content:center;padding:0;z-index:3}.sr-x svg{width:16px;height:16px;fill:none;stroke:#cfd6ee;stroke-width:2.4;stroke-linecap:round}.sr-x:active{transform:scale(.92)}
+.sr-th{display:flex;justify-content:center;padding:6px 0 10px;cursor:pointer;touch-action:none}.sr-th i{width:44px;height:5px;border-radius:3px;background:#3a4060}
+.sr-tt{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px 12px}.sr-tt b{font-size:15px;font-weight:700;color:#f1f3fa}.sr-tt span{font-size:10.5px;color:#6f7897}
+.sr-tg{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.sr-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:86px;padding:11px 3px 9px;border-radius:17px;background:#191c2b;border:1px solid #2a2f45;border-bottom:3px solid #0b0c14;color:#e9ecf6;font-size:10.5px;font-weight:700;text-align:center;cursor:pointer;transition:transform .08s}
+.sr-tile:active{transform:translateY(2px);border-bottom-width:1px;margin-bottom:2px}
+.sr-tile .ti{width:34px;height:34px;transform:rotate(var(--r));display:block}.sr-tile .ti svg{width:100%;height:100%;display:block;overflow:visible}
+.sr-tile.w2{grid-column:span 2;flex-direction:row;justify-content:flex-start;gap:12px;min-height:70px;padding:11px 12px;text-align:left;background:linear-gradient(135deg,var(--c2),#191c2b 75%);border-color:var(--c3)}
+.sr-tile.w2 .ti{width:40px;height:40px;flex:none}
+.sr-tile .tx b{display:block;font-size:14px;font-weight:800;color:#fff}.sr-tile .tx small{display:block;margin-top:3px;font-size:10.5px;font-weight:500;color:#8c95b4;line-height:1.25}
+.sr-tray{background:linear-gradient(#171a28,#0d0f18)!important;border-radius:34px!important;padding:10px 14px 18px!important}
+.sr-tt{flex-direction:column!important;align-items:center!important;padding:0 0 14px!important}.sr-tt b{font-size:13px!important;letter-spacing:5px;text-transform:uppercase;color:#aab4d6!important;font-weight:600!important}.sr-tt span{display:none}
+.sr-tg{gap:14px 6px!important}
+.sr-tile,.sr-tile.w2{background:none!important;border:0!important;box-shadow:none!important;min-height:0!important;padding:0!important;gap:7px!important;flex-direction:column!important;justify-content:flex-start!important;grid-column:auto!important;font-size:12px!important;color:#fff!important;font-weight:700!important}
+.sr-tile:active{transform:scale(.95)!important;margin:0!important}
+.sr-tile .ti,.sr-tile.w2 .ti{width:56px!important;height:56px!important;transform:none!important;border-radius:19px;background:linear-gradient(#262a3c,#171a28);border:1px solid #333a55;display:flex!important;align-items:center;justify-content:center;font-size:30px;overflow:hidden;line-height:1}
+.sr-tile .ti img{width:38px;height:38px;object-fit:contain;display:block}
+.sr-tile.rt-badge::after{top:-3px!important;right:calc(50% - 31px)!important;box-shadow:0 0 0 2px #10121c!important;z-index:2}
+#main-view.sr .bottom-nav{margin:0 12px 12px!important;padding:10px 6px 8px!important;border-radius:30px;background:rgba(14,16,26,.95)!important;border:1px solid #2a2f45!important;gap:0!important}
+#main-view.sr .nav-btn{background:none!important;border:0!important;min-height:56px;padding:4px 2px!important}
+#main-view.sr .nav-btn small{color:#8c95b4!important;font-weight:600!important;font-size:11px!important}
+#main-view.sr .nav-btn img.nav-img{width:42px;height:42px;object-fit:contain}
+@media (max-height:760px){#main-view.sr .game-scene{min-height:150px;padding-bottom:26px}#main-view.sr .scene-car{max-width:290px}#main-view.sr .sr-pf{height:60px}.sr-sheet{padding:12px 16px 8px!important}.sr-sheet .st{margin-top:8px!important;padding-top:7px!important}.sr-sheet .pk{margin-top:2px!important}#main-view.sr .my-plate{height:46px}#main-view.sr .mp-road{margin-bottom:10px!important}}
 `;
 document.head.appendChild(css);
 })();
@@ -7523,9 +7582,9 @@ window.rtColClaim = function (k) { const r = RAR.find(x => x[0] === k); if (!r |
 const colReady = () => { const o = owned(); return RAR.some(r => o[r[0]] && !state.colClaimed[r[0]]); };
 const flags = () => ({ cal: calState().can, chest: state.chestAt <= Date.now(), col: colReady() });
 window.srExtra = [
-  { i: '🎁', t: 'Награды', f: 'rtCal()', b: () => flags().cal },
-  { i: '🧰', t: 'Сундук', f: 'rtChest()', b: () => flags().chest },
-  { i: '🗂️', t: 'Коллекция', f: 'rtCol()', b: () => flags().col }
+  { t: 'Награды', f: 'rtCal()', b: () => flags().cal, s: () => flags().cal ? 'Забери награду за вход' : 'Серия: ' + (state.cal.day + 1) + ' дн.' },
+  { t: 'Сундук', f: 'rtChest()', b: () => flags().chest, s: () => flags().chest ? 'Готов! Открывай' : 'Откроется через ' + tl(state.chestAt - Date.now()) },
+  { t: 'Коллекция', f: 'rtCol()', b: () => flags().col }
 ];
 function dot() {
   const f = flags(), any = f.cal || f.chest || f.col;
@@ -7538,8 +7597,8 @@ const css = document.createElement('style');
 css.textContent = `
 #modal-box{border:1px solid rgba(255,255,255,.18)!important;background:linear-gradient(#171a2b,#0d0f1a)!important;box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.15)!important}
 #main-view .nav-btn{position:relative}
-#main-view .nav-btn.rt-badge::after,.sr-tile.rt-badge .ti::after{content:'';position:absolute;top:8px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#ff4d6a;box-shadow:0 0 0 2px #0e111c,0 0 10px #ff4d6a}
-.sr-tile .ti{position:relative;overflow:visible}.sr-tile.rt-badge .ti::after{top:-3px;right:-3px}
+#main-view .nav-btn.rt-badge::after{content:'';position:absolute;top:8px;right:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#ff4d6a;box-shadow:0 0 0 2px #0e111c,0 0 10px #ff4d6a}
+.sr-tile.rt-badge::after{content:'';position:absolute;top:7px;right:8px;width:10px;height:10px;border-radius:50%;background:#ff4d6a;box-shadow:0 0 0 2px #191c2b}
 .rt-box{display:flex;flex-direction:column;gap:12px;color:#f2f4fa}
 .rt-h{font-size:19px;font-weight:700;text-align:center}.rt-s{font-size:12.5px;color:#9aa8cc;text-align:center;line-height:1.45}
 .rt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -7596,46 +7655,54 @@ paint('upg-wheel-bg', 'upg-wheel-text'); paint('upgn-wheel-bg', 'upgn-wheel-text
 })();
 </scr~ipt>
 <script>
+/* ===== ОПТИМИЗАЦИЯ + СЛИТЬ ВСЁ ===== */
 (function(){
-  /* слияние */
-  window.mergeAll = function(type){
-    var items = state.garage.filter(function(i){ return i.type===type && i.uid!==state.loanCollateralUid; });
-    if (items.length < 2) return toast('Нужно хотя бы 2 штуки');
-    var db = type==='car' ? CARS_DB : NUMBERS_DB, u = type==='car' ? '₽' : '💎';
-    var sum = items.reduce(function(a,i){ return a+i.price; },0);
-    var base = db.reduce(function(a,b){ return Math.abs(b.price-sum)<Math.abs(a.price-sum)?b:a; });
-    confirmBox('Слить все (<b>'+items.length+'</b> шт.) в одну? Цена итога: <b>'+fmt(sum)+' '+u+'</b>', function(){
-      var ids = {}; items.forEach(function(i){ ids[i.uid]=1; });
-      var keep = state.garage.filter(function(i){ return !ids[i.uid]; });
-      var nu = Object.assign({}, base, {price:sum, type:type, uid:newUid()});
-      keep.push(nu); state.garage = keep;
-      if (state.battleCar && ids[state.battleCar.uid||state.battleCar]) state.battleCar = null;
-      if (state.homeCarUid && ids[state.homeCarUid]) state.homeCarUid = nu.uid;
-      try { if (typeof garageSel!=='undefined') garageSel.clear(); } catch(e){}
-      saveGame(); updateUI(); renderGarage(); toast('✅ Слито в одну: '+nu.name);
-    }, 'Слить всё');
-  };
-  function bar(){
-    var g = document.getElementById('garage-grid'); if (!g) return;
-    var b = document.getElementById('merge-bar');
-    if (!b){ b = document.createElement('div'); b.id='merge-bar'; b.style.cssText='display:flex;gap:8px;margin:8px 0';
-      b.innerHTML='<button class="btn btn-gold btn-sm" style="flex:1" onclick="mergeAll(\'car\')">🔗 Слить все машины в одну</button><button class="btn btn-glass btn-sm" style="flex:1" onclick="mergeAll(\'number\')">🔗 Слить все номера</button>';
-      g.parentNode.insertBefore(b,g); }
-  }
-  var rg = renderGarage; renderGarage = function(){ rg.apply(this,arguments); bar(); };
-  /* оптимизация: отложенное сохранение */
-  var orig = saveGame, t = null;
-  function wrapped(){ if (t) return; t = setTimeout(function(){ t=null; if (window.saveGame===wrapped) orig(); }, 1500); }
-  saveGame = wrapped;
-  function flush(){ if (t){ clearTimeout(t); t=null; } if (window.saveGame===wrapped) orig(); }
-  addEventListener('beforeunload', flush); document.addEventListener('visibilitychange', function(){ if (document.hidden) flush(); });
-  /* updateUI не чаще кадра */
-  var uu = updateUI, q = false;
-  updateUI = function(){ if (q) return; q = true; requestAnimationFrame(function(){ q=false; uu(); }); };
-  var st = document.createElement('style');
-  st.textContent = '*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.g-card,.list-item{content-visibility:auto;contain-intrinsic-size:auto 180px}.sr-cone{filter:none!important}';
-  document.head.appendChild(st);
+/* 1. отложенное сохранение */
+try{
+  const real = saveGame; let t=null, dirty=false;
+  const wrap = function(){ dirty=true; if(t) return; t=setTimeout(flush,700); };
+  function flush(){ clearTimeout(t); t=null; if(!dirty) return; if(saveGame!==wrap) return; dirty=false; try{ real(); }catch(e){} }
+  saveGame = wrap;
+  addEventListener('pagehide',flush); addEventListener('beforeunload',flush);
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) flush(); });
+}catch(e){}
+/* 2. лёгкий CSS: без размытия фона и тяжёлых фильтров */
+const st=document.createElement('style');
+st.textContent=`*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#ad-main{display:none!important}
+.scene-glow,.sr-cone{filter:none!important}
+.g-card,.pick-card{contain:layout paint}
+#garage-grid{content-visibility:auto}
+.g-more{grid-column:1/-1;margin:6px 0}
+`;
+document.head.appendChild(st);
+/* 3. гараж частями */
+if(typeof garageLimit==='undefined'){ window.garageLimit=40; }
+const os=window.openScreen;
+if(typeof os==='function'){ window.openScreen=function(id){ if(id==='screen-garage') window.garageLimit=40; return os.apply(this,arguments); }; try{openScreen=window.openScreen;}catch(e){} }
+/* 4. слить ВСЁ в одну */
+window.mergeAll=function(type){
+  const items=state.garage.filter(i=>i.type===type&&i.uid!==state.loanCollateralUid);
+  if(items.length<2) return toast('Нужно хотя бы 2 штуки');
+  const db=type==='car'?CARS_DB:NUMBERS_DB, u=type==='car'?'₽':'💎';
+  const sum=items.reduce((a,i)=>a+i.price,0);
+  confirmBox(`Слить <b>все ${items.length}</b> ${type==='car'?'машин':'номеров'} в одну${type==='car'&&state.loanCollateralUid?' (кроме залога)':''}?<br>Цена новой: <b>${fmt(sum)} ${u}</b>`,()=>{
+    const ids=new Set(items.map(i=>i.uid));
+    const cur=items.slice().sort((a,b)=>b.price-a.price)[0];
+    const base=db.reduce((a,b)=>Math.abs(b.price-sum)<Math.abs(a.price-sum)?b:a);
+    const got={...base,price:sum,type,uid:newUid()}, n=items.length;
+    state.garage=state.garage.filter(i=>!ids.has(i.uid)); state.garage.push(got);
+    if(ids.has(state.battleCar)) state.battleCar=null;
+    saveGame(); updateUI();
+    try{updateUpgradeUI();updateUpgradeNumUI();}catch(e){}
+    const g=document.getElementById('screen-garage'); if(g&&g.classList.contains('active')) renderGarage();
+    playReveal(got,type,1,()=>{},{always:true,title:'⚡ ВСЁ В ОДНОМ',sub:`${n} шт ➜ 1<br><span style="color:var(--green);font-weight:800;">${fmt(got.price)} ${u}</span>`,btn:'Отлично'});
+  },'Слить всё');
+};
+const grid=document.getElementById('garage-grid');
+if(grid&&!document.getElementById('mall-row')) grid.insertAdjacentHTML('beforebegin','<div id="mall-row" class="bulk"><button class="btn btn-glass" onclick="mergeAll(\'car\')">🔄 Все машины → 1</button><button class="btn btn-glass" onclick="mergeAll(\'number\')">🔄 Все номера → 1</button></div>');
 })();
+
 </scr~ipt>
 </body>
   </html></script>
