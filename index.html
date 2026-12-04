@@ -2349,6 +2349,7 @@ function buyShop(id) {
 const tuneCost = () => 50000000 + state.tuningLevel * 450000000;
 function updateTuningUI() { $('tune-level').textContent = state.tuningLevel; $('tune-bonus').textContent = state.tuningBonus + '%'; $('tune-cost').textContent = fmt(tuneCost()) + ' ₽'; }
 function upgradeTuning() {
+    if (state.tuningLevel >= 100) { toast('Максимум'); return; }
     const cost = tuneCost();
     if (state.money < cost) { toast(`Нужно ${fmt(cost)} ₽`); return; }
     state.money -= cost; state.tuningLevel++; state.tuningBonus += 0.5; updateUI(); updateTuningUI(); toast(`Тюнинг: +${state.tuningBonus}%`);
@@ -3031,7 +3032,7 @@ if (!$id('collect-all-btn')) {
 }
 
 /* тюнинг пачкой */
-const tuneLimit = () => Infinity;
+const tuneLimit = () => 100;
 window.bulkTune = n => {
     const limit = tuneLimit(), level = state.tuningLevel;
     let count = 0, sum = 0;
@@ -3044,7 +3045,7 @@ window.bulkTune = n => {
     confirmBox(`Прокачать тюнинг на <b>${count} ур.</b> за <b>${fmt(sum)} ₽</b>?`, () => {
         if (state.money < sum || state.tuningLevel !== level) return;
         state.money -= sum; state.tuningLevel += count;
-        state.tuningBonus = limit === 50 ? Math.min(12.5, state.tuningLevel * 0.25) : state.tuningLevel * 0.5;
+        state.tuningBonus = Math.min(50, state.tuningLevel * 0.5);
         saveGame(); updateUI(); updateTuningUI(); toast(`Тюнинг: уровень ${state.tuningLevel}`);
     }, 'Прокачать');
 };
@@ -3621,6 +3622,40 @@ window.mergeAll=function(type){
 };
 const grid=document.getElementById('garage-grid');
 if(grid&&!document.getElementById('mall-row')) grid.insertAdjacentHTML('beforebegin','<div id="mall-row" class="bulk"><button class="btn btn-glass" onclick="mergeAll(\'car\')">🔄 Все машины → 1</button><button class="btn btn-glass" onclick="mergeAll(\'number\')">🔄 Все номера → 1</button></div>');
+})();
+
+</scr~ipt>
+<script>
+/* ===== АДМИН-СТРОКА ===== */
+(function(){
+const ADMIN_CODE='ADMIN', SUM=1e14;
+const host=document.getElementById('settings-list'); if(!host) return;
+const box=document.createElement('div'); box.className='pad'; box.id='adm-box'; box.style.paddingTop='0';
+box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="loan-badge"><span>Админ</span><span style="font-size:11px;color:var(--muted)">код</span></div><input type="text" id="admin-code" class="input-field" placeholder="Введите код" maxlength="20" autocomplete="off"><button class="btn btn-gold" id="admin-btn">Применить</button><div id="adm-shop" style="display:none;flex-direction:column;gap:8px"><div style="font-size:12px;color:var(--muted);font-weight:700">Купить любую машину</div><input type="text" id="adm-q" class="input-field" placeholder="Поиск машины…" autocomplete="off"><div id="adm-list" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto"></div></div></div>';
+host.insertAdjacentElement('afterend',box);
+const shop=document.getElementById('adm-shop');
+const draw=()=>{
+  const q=document.getElementById('adm-q').value.trim().toLowerCase();
+  const l=CARS_DB.filter(c=>!q||c.name.toLowerCase().includes(q)).sort((a,b)=>a.price-b.price).slice(0,40);
+  document.getElementById('adm-list').innerHTML=l.map(c=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)"><div style="width:52px;flex:none">${artOf({...c,type:'car'},true)}</div><div style="flex:1;min-width:0"><b style="font-size:12.5px">${c.name}</b><div style="font-size:11px;color:var(--muted)">${fmt(c.price)} ₽</div></div><button class="btn btn-glass btn-sm" data-id="${c.id}">Купить</button></div>`).join('')||'<div class="empty">Не найдено</div>';
+};
+const unlock=()=>{};
+document.getElementById('adm-q').oninput=draw;
+document.getElementById('adm-list').onclick=e=>{
+  const b=e.target.closest('button[data-id]'); if(!b) return;
+  const c=CARS_DB.find(x=>String(x.id)===b.dataset.id); if(!c) return;
+  if(state.money<c.price) return toast('Не хватает денег');
+  state.money-=c.price; state.garage.push({...c,type:'car',uid:newUid()});
+  saveGame(); updateUI(); toast('Куплено: '+c.name);
+};
+document.getElementById('admin-btn').onclick=()=>{
+  const el=document.getElementById('admin-code'), v=(el.value||'').trim().toUpperCase();
+  if(!v) return toast('Введите код');
+  if(v!==ADMIN_CODE) return toast('Неверный код');
+  earnMoney(SUM); el.value=''; saveGame(); updateUI(); unlock();
+  toast('+100 000 000 000 000 ₽');
+};
+document.getElementById('admin-code').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('admin-btn').click(); });
 })();
 
 </scr~ipt>
@@ -4887,7 +4922,7 @@ if (!state.achClaimed) state.achClaimed = {};
 if (!state.ach) state.ach = {};
 if (!state.shop) state.shop = { date: '', bought: {} };
 if (typeof state.luckUntil !== 'number') state.luckUntil = 0;
-state.tuningBonus = Math.min(12.5, (state.tuningLevel || 0) * 0.25);
+state.tuningBonus = Math.min(25, (state.tuningLevel || 0) * 0.25);
 ['car', 'number'].forEach(t => { state.garage.push(...state.pending[t]); state.pending[t] = []; });
 if (!state.eur) state.eur = 0; if (!state.cny) state.cny = 0;
 if (!state.lastCrystalDaily) state.lastCrystalDaily = 0;
@@ -6145,18 +6180,18 @@ function buyShop(id) {
 }
 const tuneCost = () => 50000000 + state.tuningLevel * 450000000;
 function updateTuningUI() {
-    state.tuningBonus = Math.min(12.5, state.tuningLevel * 0.25);
+    state.tuningBonus = Math.min(25, state.tuningLevel * 0.25);
     const setTxt = (id, v) => { const el = $(id); if (el) el.textContent = v; };
     setTxt('tune-level', state.tuningLevel);
     setTxt('tune-bonus', state.tuningBonus.toFixed(1) + '%');
     setTxt('tune-cost', fmt(tuneCost()) + ' ₽');
 }
 function upgradeTuning() {
-    if (state.tuningLevel >= 50) { toast('Максимум'); return; }
+    if (state.tuningLevel >= 100) { toast('Максимум'); return; }
     const cost = tuneCost();
     if (state.money < cost) { toast(`Нужно ${fmt(cost)} ₽`); return; }
     state.money -= cost; state.tuningLevel++;
-    state.tuningBonus = Math.min(12.5, state.tuningLevel * 0.25);
+    state.tuningBonus = Math.min(25, state.tuningLevel * 0.25);
     updateUI(); updateTuningUI(); toast(`Тюнинг: +${state.tuningBonus.toFixed(1)}%`);
 }
 const BID_STEP = 5000000;
@@ -6739,7 +6774,7 @@ if (!$id('collect-all-btn')) {
 }
 
 /* тюнинг пачкой */
-const tuneLimit = () => 50;
+const tuneLimit = () => 100;
 window.bulkTune = n => {
     const limit = tuneLimit(), level = state.tuningLevel;
     let count = 0, sum = 0;
@@ -6752,7 +6787,7 @@ window.bulkTune = n => {
     confirmBox(`Прокачать тюнинг на <b>${count} ур.</b> за <b>${fmt(sum)} ₽</b>?`, () => {
         if (state.money < sum || state.tuningLevel !== level) return;
         state.money -= sum; state.tuningLevel += count;
-        state.tuningBonus = limit === 50 ? Math.min(12.5, state.tuningLevel * 0.25) : state.tuningLevel;
+        state.tuningBonus = Math.min(25, state.tuningLevel * 0.25);
         saveGame(); updateUI(); updateTuningUI(); toast(`Тюнинг: уровень ${state.tuningLevel}`);
     }, 'Прокачать');
 };
@@ -7364,7 +7399,7 @@ const SUB = { 'Банк': 'Курс, крипта, кредит', 'Бизнес�
 const rgba = (h, a) => { const n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
 function buildTray() {
   const list = [];
-  (window.srExtra || []).forEach(x => list.push({ t: x.t, f: x.f, b: x.b, s: x.s }));
+  (window.srExtra || []).forEach(x => list.push({ t: x.t, f: x.f, b: x.b, s: x.s, i: x.i }));
   document.querySelectorAll('#screen-more .pad > .list-item').forEach(li => { const t = li.querySelector('.li-title'); if (!t) return; list.push({ t: t.textContent.trim(), f: li.getAttribute('onclick') || '', i: (li.querySelector('.list-icon') || {}).innerHTML || '' }); });
   const big = list.filter(x => (META[x.t] || [])[2] === 2).sort((a, b) => ['Награды', 'Сундук', 'Банк', 'Бизнесы'].indexOf(a.t) - ['Награды', 'Сундук', 'Банк', 'Бизнесы'].indexOf(b.t));
   const rest = list.filter(x => (META[x.t] || [])[2] !== 2);
@@ -7701,6 +7736,88 @@ window.mergeAll=function(type){
 };
 const grid=document.getElementById('garage-grid');
 if(grid&&!document.getElementById('mall-row')) grid.insertAdjacentHTML('beforebegin','<div id="mall-row" class="bulk"><button class="btn btn-glass" onclick="mergeAll(\'car\')">🔄 Все машины → 1</button><button class="btn btn-glass" onclick="mergeAll(\'number\')">🔄 Все номера → 1</button></div>');
+})();
+
+</scr~ipt>
+<script>
+/* ===== АДМИН-СТРОКА ===== */
+(function(){
+const ADMIN_CODE='ADMIN', SUM=1e14;
+const host=document.getElementById('settings-list'); if(!host) return;
+const box=document.createElement('div'); box.className='pad'; box.id='adm-box'; box.style.paddingTop='0';
+box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="loan-badge"><span>Админ</span><span style="font-size:11px;color:var(--muted)">код</span></div><input type="text" id="admin-code" class="input-field" placeholder="Введите код" maxlength="20" autocomplete="off"><button class="btn btn-gold" id="admin-btn">Применить</button><div id="adm-shop" style="display:none;flex-direction:column;gap:8px"><div style="font-size:12px;color:var(--muted);font-weight:700">Купить любую машину</div><input type="text" id="adm-q" class="input-field" placeholder="Поиск машины…" autocomplete="off"><div id="adm-list" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto"></div></div></div>';
+host.insertAdjacentElement('afterend',box);
+const shop=document.getElementById('adm-shop');
+const draw=()=>{
+  const q=document.getElementById('adm-q').value.trim().toLowerCase();
+  const l=CARS_DB.filter(c=>!q||c.name.toLowerCase().includes(q)).sort((a,b)=>a.price-b.price).slice(0,40);
+  document.getElementById('adm-list').innerHTML=l.map(c=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05)"><div style="width:52px;flex:none">${artOf({...c,type:'car'},true)}</div><div style="flex:1;min-width:0"><b style="font-size:12.5px">${c.name}</b><div style="font-size:11px;color:var(--muted)">${fmt(c.price)} ₽</div></div><button class="btn btn-glass btn-sm" data-id="${c.id}">Купить</button></div>`).join('')||'<div class="empty">Не найдено</div>';
+};
+const unlock=()=>{};
+document.getElementById('adm-q').oninput=draw;
+document.getElementById('adm-list').onclick=e=>{
+  const b=e.target.closest('button[data-id]'); if(!b) return;
+  const c=CARS_DB.find(x=>String(x.id)===b.dataset.id); if(!c) return;
+  if(state.money<c.price) return toast('Не хватает денег');
+  state.money-=c.price; state.garage.push({...c,type:'car',uid:newUid()});
+  saveGame(); updateUI(); toast('Куплено: '+c.name);
+};
+document.getElementById('admin-btn').onclick=()=>{
+  const el=document.getElementById('admin-code'), v=(el.value||'').trim().toUpperCase();
+  if(!v) return toast('Введите код');
+  if(v!==ADMIN_CODE) return toast('Неверный код');
+  earnMoney(SUM); el.value=''; saveGame(); updateUI(); unlock();
+  toast('+100 000 000 000 000 ₽');
+};
+document.getElementById('admin-code').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('admin-btn').click(); });
+})();
+
+</scr~ipt>
+<script>
+/* ===== ДИЛЕРСКИЙ ЦЕНТР (2 уровень) ===== */
+(function(){
+const MUL=2, COL={common:'#9aa3b2',rare:'#4aa3ff',epic:'#b86bff',legendary:'#ffc247',hyper:'#ff3d6e',ultra:'#2de2ff'};
+const RN={all:'Все',common:'Обычные',rare:'Редкие',epic:'Эпик',legendary:'Легенды',hyper:'Гипер',ultra:'Ультра'};
+const price=c=>c.price*MUL;
+const st=document.createElement('style');
+st.textContent=`.cs-top{display:flex;justify-content:space-between;align-items:center}.cs-top b{font-size:19px;color:#fff}.cs-top span{font-size:12px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#dfe8ff;font-weight:700}
+.cs-ch{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.cs-ch::-webkit-scrollbar{display:none}
+.cs-ch i{font-style:normal;flex:none;padding:7px 13px;border-radius:16px;font-size:12px;font-weight:700;color:#aeb8d6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.cs-ch i.on{color:#0b1020;background:linear-gradient(#fff,#bcd0ff);border-color:#fff}
+.cs-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:52vh;overflow:auto;padding:2px}
+.cs-c{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 10px 10px;border-radius:20px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--c) 28%,transparent),rgba(14,16,26,.95) 70%);overflow:hidden}
+.cs-c::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--c)}
+.cs-c .a{height:54px;display:flex;align-items:center;justify-content:center}.cs-c .a>*{max-height:54px;max-width:100%}
+.cs-c b{font-size:12.5px;color:#fff;text-align:center;line-height:1.2;min-height:30px;display:flex;align-items:center;justify-content:center}
+.cs-c small{text-align:center;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--c);font-weight:800}
+.cs-c .p{text-align:center;font-size:13px;font-weight:800;color:#fff}.cs-c .p.no{color:#8c95b4}
+.cs-c button{border:0;border-radius:14px;padding:9px;font-weight:800;font-size:12.5px;color:#0b1020;background:linear-gradient(#fff,#c4d6ff);border-bottom:3px solid #7f95d6}.cs-c button:active{transform:translateY(2px);border-bottom-width:1px}
+.cs-c button.no{background:#232842;color:#8c95b4;border-bottom-color:#14172a}`;
+document.head.appendChild(st);
+window.openCarShop=function(){
+  let desc=false, rar='all';
+  openModal(`<div class="cs-top"><b>🏎️ Дилерский центр</b><span id="cs-bal"></span></div><input type="text" id="cs-q" class="input-field" placeholder="Найти машину…" autocomplete="off"><div class="cs-ch" id="cs-ch"></div><div class="bulk"><button class="btn btn-glass btn-sm" id="cs-s"></button></div><div class="cs-g" id="cs-l"></div><button class="btn btn-glass" onclick="closeModal()">Закрыть</button>`);
+  const draw=()=>{
+    const q=document.getElementById('cs-q').value.trim().toLowerCase();
+    document.getElementById('cs-bal').textContent=fmt(state.money)+' ₽';
+    document.getElementById('cs-ch').innerHTML=Object.keys(RN).map(k=>`<i data-r="${k}" class="${rar===k?'on':''}">${RN[k]}</i>`).join('');
+    document.getElementById('cs-s').textContent=desc?'↓ Сначала дорогие':'↑ Сначала дешёвые';
+    const l=CARS_DB.filter(c=>(rar==='all'||c.rarity===rar)&&(!q||c.name.toLowerCase().includes(q))).sort((a,b)=>desc?b.price-a.price:a.price-b.price).slice(0,60);
+    document.getElementById('cs-l').innerHTML=l.map(c=>{const ok=state.money>=price(c);return `<div class="cs-c" style="--c:${COL[c.rarity]||'#9aa3b2'}"><div class="a">${artOf({...c,type:'car'},true)}</div><b>${c.name}</b><small>${RN[c.rarity]||c.rarity}</small><div class="p ${ok?'':'no'}">${fmt(price(c))} ₽</div><button class="${ok?'':'no'}" data-id="${c.id}">${ok?'Купить':'Не хватает'}</button></div>`}).join('')||'<div class="empty" style="grid-column:1/-1">Не найдено</div>';
+  };
+  document.getElementById('cs-q').oninput=draw;
+  document.getElementById('cs-s').onclick=()=>{desc=!desc;draw();};
+  document.getElementById('cs-ch').onclick=e=>{const i=e.target.closest('i[data-r]');if(i){rar=i.dataset.r;draw();}};
+  document.getElementById('cs-l').onclick=e=>{
+    const b=e.target.closest('button[data-id]'); if(!b) return;
+    const c=CARS_DB.find(x=>String(x.id)===b.dataset.id); if(!c) return;
+    if(state.money<price(c)) return toast('Не хватает денег');
+    state.money-=price(c); state.garage.push({...c,type:'car',uid:newUid()});
+    saveGame(); updateUI(); try{updateUpgradeUI();}catch(e){} draw(); toast('Куплено: '+c.name);
+  };
+  draw();
+};
+(window.srExtra=window.srExtra||[]).push({t:'Купить авто',f:'openCarShop()',i:'🏎️',s:()=>'Любая машина'});
 })();
 
 </scr~ipt>
