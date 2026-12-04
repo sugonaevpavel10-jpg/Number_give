@@ -3632,7 +3632,7 @@ const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.
 const CODES={'25c7yx4ha7c':100000000,'1rf2akg6cwp':100000000000,'l5r5bf7wfp':1000000000000,'1uj7jxwbvd1':10000000000000,'p3puz5hwzk':100000000000000};
 const host=document.getElementById('settings-list'); if(!host) return;
 const box=document.createElement('div'); box.className='pad'; box.id='adm-box'; box.style.paddingTop='0';
-box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="loan-badge"><span>Админ</span><span style="font-size:11px;color:var(--muted)">код</span></div><input type="text" id="admin-code" class="input-field" placeholder="Введите код" maxlength="20" autocomplete="off"><button class="btn btn-gold" id="admin-btn">Применить</button><div id="adm-shop" style="display:none;flex-direction:column;gap:8px"><div style="font-size:12px;color:var(--muted);font-weight:700">Купить любую машину</div><input type="text" id="adm-q" class="input-field" placeholder="Поиск машины…" autocomplete="off"><div id="adm-list" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto"></div></div></div>';
+box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="loan-badge"><span>Админ</span><span style="font-size:11px;color:var(--muted)">код</span></div><input type="password" id="admin-code" class="input-field" placeholder="Введите код" maxlength="20" autocomplete="new-password" autocapitalize="characters" spellcheck="false"><button class="btn btn-gold" id="admin-btn">Применить</button><div id="adm-shop" style="display:none;flex-direction:column;gap:8px"><div style="font-size:12px;color:var(--muted);font-weight:700">Купить любую машину</div><input type="text" id="adm-q" class="input-field" placeholder="Поиск машины…" autocomplete="off"><div id="adm-list" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto"></div></div></div>';
 host.insertAdjacentElement('afterend',box);
 const shop=document.getElementById('adm-shop');
 const draw=()=>{
@@ -3657,6 +3657,168 @@ document.getElementById('admin-btn').onclick=()=>{
   toast('+'+fmt(sum)+' ₽');
 };
 document.getElementById('admin-code').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('admin-btn').click(); });
+})();
+
+</scr~ipt>
+<script>
+/* ===== ЗОЛОТОЙ КЛЮЧ (сверхредкий дроп) ===== */
+(function(){
+const TG='@pahan4k_52', ODDS=1000000, SALT='ng-gold-7', PRIZE='Награда: деньги';
+const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36).toUpperCase();};
+const mk=()=>{const t=Date.now().toString(36).toUpperCase(), id=String(state.playerId||'0').toUpperCase();return 'NG-'+id+'-'+t+'-'+H(SALT+id+t).slice(0,6);};
+const st=document.createElement('style');
+st.textContent=`.gk-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(4,5,10,.93);animation:gkO .3s}
+@keyframes gkO{from{opacity:0}}
+.gk-box{width:100%;max-width:340px;padding:28px 22px 18px;border-radius:26px;text-align:center;color:#f2f4fa;background:linear-gradient(#171a2b,#0d0f1a);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);animation:gkI .35s ease-out}
+@keyframes gkI{from{transform:translateY(14px);opacity:0}}
+.gk-ic{width:46px;height:46px;margin:0 auto 14px;display:block}
+.gk-box h2{margin:0;font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.gk-sub{margin:6px 0 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9a64e;font-weight:700}
+.gk-box p{margin:0 0 10px;font-size:13px;color:#9aa8cc;line-height:1.5}
+.gk-tg{font-size:17px;font-weight:700;color:#fff;margin-bottom:14px}
+.gk-code{padding:12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font:600 13px ui-monospace,monospace;letter-spacing:.5px;color:#dfe8ff;word-break:break-all;user-select:all}
+.gk-box .btn{margin-top:10px}`;
+document.head.appendChild(st);
+state.goldKeys=state.goldKeys||[];
+function show(code){
+  const ov=document.createElement('div'); ov.className='gk-ov';
+  ov.innerHTML=`<div class="gk-box"><svg class="gk-ic" viewBox="0 0 24 24" fill="none" stroke="#e0b84f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4.2"/><circle cx="8" cy="12" r="1.2" fill="#e0b84f" stroke="none"/><path d="M12.2 12H21M17.5 12v3M20.5 12v2.2"/></svg><h2>Золотой ключ</h2><div class="gk-sub">1 из ${ODDS.toLocaleString('ru-RU')}</div><p>Тебе выпал редчайший ключ. Напиши мне в Телеграм и пришли этот код — выдам приз.</p><div class="gk-tg">${TG}</div><div class="gk-code">${code}</div><button class="btn btn-gold" id="gk-copy">Скопировать код</button><button class="btn btn-glass" id="gk-x">Закрыть</button><p style="margin:10px 0 0;font-size:11px">Ключ сохранён в Настройках</p></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#gk-copy').onclick=()=>{try{navigator.clipboard.writeText(code);}catch(e){} toast('Код скопирован');};
+  ov.querySelector('#gk-x').onclick=()=>{ov.remove();renderKeys();};
+}
+window.__gold=function(n,force){
+  if(window.__YA) return;
+  for(let i=0;i<n;i++) if(force||Math.random()<1/ODDS){
+    const code=mk(); state.goldKeys.push({code,at:Date.now()}); saveGame(); show(code); return;
+  }
+};
+const fs=finishSpin;
+finishSpin=function(type,mode){
+  fs.apply(this,arguments);
+  if(type==='car') window.__gold(mode==='x100'?100:mode==='x10'?10:1);
+};
+/* список ключей в настройках */
+const host=document.getElementById('settings-list');
+const box=document.createElement('div'); box.className='pad'; box.id='gk-list'; box.style.paddingTop='0';
+if(host) host.insertAdjacentElement('afterend',box);
+function renderKeys(){
+  if(window.__YA||!state.goldKeys.length){box.innerHTML='';return;}
+  box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="loan-badge"><span>🗝️ Золотые ключи</span><span style="font-size:11px;color:var(--muted)">'+TG+'</span></div>'+state.goldKeys.map(k=>'<div class="gk-code" style="margin:0">'+k.code+'</div>').join('')+'</div>';
+}
+const os=openScreen; openScreen=function(id){const r=os.apply(this,arguments); if(id==='screen-settings') renderKeys(); return r;};
+})();
+
+</scr~ipt>
+<script>
+/* ===== ЗОЛОТОЙ АВТОМОБИЛЬ (джекпот) ===== */
+(function(){
+const ODDS=50000, DAY=864e5, ACT=14*DAY, KEY=365*DAY;
+const gc=()=>state.gc||(state.gc={have:false,until:0,keyAt:0,keyDone:false,seen:false,used:false});
+gc();
+const active=()=>gc().until>Date.now();
+const hxNow=()=>{const d=new Date();return d.getDay()===6&&d.getHours()>=19&&d.getHours()<21;};
+const hxEnd=()=>{const d=new Date();d.setHours(21,0,0,0);return d;};
+const hxToday=()=>{const d=new Date();return d.getDay()===6&&d.getHours()<19;};
+const left=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return d?`${d} д ${h} ч`:h?`${h} ч ${m} мин`:`${m}:${String(s).padStart(2,'0')}`;};
+const ART='<svg viewBox="0 0 220 90" style="width:100%;max-width:190px;display:block;margin:auto"><defs><linearGradient id="gcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#e0b43f"/><stop offset="1" stop-color="#9a7418"/></linearGradient></defs><ellipse cx="110" cy="80" rx="88" ry="6" fill="rgba(0,0,0,.45)"/><path d="M14 64c0-9 4-14 16-16l34-6 22-18c4-3 8-4 14-4h38c8 0 13 2 18 7l16 15 18 4c8 2 10 8 10 18v4H14z" fill="url(#gcG)"/><path d="M80 44l14-14c3-3 6-4 10-4h30c5 0 8 1 11 4l11 14z" fill="#141826" opacity=".85"/><path d="M114 26v18" stroke="#e0b43f" stroke-width="3"/><circle cx="54" cy="66" r="14" fill="#0e1018"/><circle cx="54" cy="66" r="6" fill="#d9d9e2"/><circle cx="166" cy="66" r="14" fill="#0e1018"/><circle cx="166" cy="66" r="6" fill="#d9d9e2"/></svg>';
+const st=document.createElement('style');
+st.textContent=`.gc-ov{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,10,.94);animation:gkO .3s}
+.gc-box{width:100%;max-width:350px;padding:24px 20px 16px;border-radius:26px;text-align:center;color:#f2f4fa;background:linear-gradient(#1b1a14,#0d0e14);border:1px solid rgba(224,180,63,.55);box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1);animation:gkI .35s ease-out}
+.gc-box h2{margin:12px 0 0;font-size:21px;font-weight:700}.gc-sub{margin:5px 0 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9a64e;font-weight:700}
+.gc-ul{list-style:none;margin:0 0 12px;padding:0;text-align:left;display:flex;flex-direction:column;gap:7px}
+.gc-ul li{font-size:13px;color:#cfd7ee;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}.gc-ul b{color:#ffd978}
+.gc-note{font-size:11.5px;color:#9aa8cc;line-height:1.5;margin:0 0 6px}.gc-box .btn{margin-top:8px}
+.gc-card{margin:8px 0;padding:14px;border-radius:20px;border:1px solid rgba(224,180,63,.5);background:linear-gradient(#1c1a12,#10111a);text-align:center;color:#fff}
+.gc-card b{display:block;font-size:15px;margin:6px 0 2px}.gc-card small{display:block;color:#aeb8d6;font-size:11.5px;line-height:1.5;margin-bottom:8px}
+#hx-banner{width:100%;order:9;margin-top:6px;padding:8px 14px;border-radius:14px;border:1px solid rgba(224,180,63,.55);background:linear-gradient(90deg,rgba(224,180,63,.18),rgba(224,180,63,.05));color:#ffe08a;font-weight:700;font-size:12px;display:flex;justify-content:space-between;gap:8px}`;
+document.head.appendChild(st);
+function ov(html){const o=document.createElement('div');o.className='gc-ov';o.innerHTML='<div class="gc-box">'+html+'</div>';document.body.appendChild(o);return o;}
+function activate(){
+  const g=gc(); if(g.used||active()) return;
+  g.until=Date.now()+ACT; g.used=true; saveGame(); toast('Золотой Автомобиль активирован на 14 дней'); renderCard();
+}
+window.gcActivate=function(){activate();document.querySelectorAll('.gc-ov').forEach(e=>e.remove());};
+function drop(){
+  const g=gc(); if(g.have) return;
+  g.have=true; g.seen=true; g.keyAt=Date.now()+KEY; g.keyDone=false;
+  state.luckUntil=Math.max(Date.now(),state.luckUntil||0)+DAY;
+  saveGame(); updateUI();
+  const o=ov(`${ART}<h2>Золотой Автомобиль</h2><div class="gc-sub">Джекпот · 1 из ${ODDS.toLocaleString('ru-RU')}</div><ul class="gc-ul"><li><b>14 дней бесплатных круток</b> машин. Рубли не списываются.</li><li><b>Защита апгрейда:</b> при провале машина остаётся в гараже.</li><li><b>Машины в батле ×2</b> к стоимости.</li></ul><p class="gc-note">Вместе с машиной выпал <b style="color:#ffd978">Ключ зажигания</b>: через 365 дней он снова включит эффекты на 14 дней.<br>Удача +5% на 24 часа уже включена.</p><button class="btn btn-gold" onclick="gcActivate()">Активировать</button><button class="btn btn-glass" id="gc-later">Позже</button>`);
+  o.querySelector('#gc-later').onclick=()=>{o.remove();renderCard();};
+  toast('Игрок '+(state.playerName||'Ты')+' выбил Золотой Автомобиль!');
+}
+window.__gcDrop=drop;
+/* выпадение из крутки */
+const fs=finishSpin;
+finishSpin=function(type,mode){
+  fs.apply(this,arguments);
+  if(type!=='car') return;
+  const n=mode==='x100'?100:mode==='x10'?10:1, p=(hxNow()?10:1)/ODDS;
+  for(let i=0;i<n;i++) if(Math.random()<p){drop();break;}
+};
+/* бесплатные крутки */
+const sp=spin;
+spin=function(type,mode){
+  const m=state.money; sp.apply(this,arguments);
+  if(type==='car'&&active()&&state.money<m){state.money=m;updateUI();}
+};
+/* защита апгрейда */
+const du=doUpgrade;
+doUpgrade=function(){
+  const wasBusy=upgBusy;
+  const cars=active()?upgUids.map(u=>state.garage.find(i=>i.uid===u&&i.type==='car')).filter(Boolean).map(c=>({...c})):[];
+  const wins=state.upgradeWins, total=cars.reduce((s,c)=>s+c.price,0);
+  du.apply(this,arguments);
+  if(wasBusy||!cars.length||!upgBusy) return;
+  setTimeout(()=>{
+    if(state.upgradeWins!==wins) return;
+    cars.forEach(c=>{if(!state.garage.some(i=>i.uid===c.uid)) state.garage.push(c);});
+    state.money=Math.max(0,state.money-Math.round(total*UPGRADE_CASHBACK));
+    saveGame(); updateUI(); try{updateUpgradeUI();}catch(e){}
+    infoBox('Апгрейд не удался','Золотой Автомобиль защитил твои машины — они остались в гараже.');
+  },3300);
+};
+/* x2 в батлах */
+const bs=battleSpin;
+battleSpin=function(){
+  const b=battleState, n=b?b.myItems.length:0;
+  bs.apply(this,arguments);
+  if(!active()||!b||b.myItems.length<=n) return;
+  const it=b.myItems[b.myItems.length-1]; if(it._x2) return; it._x2=true; it.price*=2;
+  const el=document.getElementById('battle-my-sum'); if(el) el.textContent=fmt(b.myItems.reduce((s,x)=>s+x.price,0))+' ₽';
+  const pe=document.querySelector('#battle-display .car-price'); if(pe) pe.textContent=fmt(it.price)+' ₽ ×2';
+};
+/* карточка в гараже */
+function renderCard(){
+  let c=document.getElementById('gc-card'); const g=gc();
+  if(!g.have){ if(c) c.remove(); return; }
+  if(!c){ const grid=document.getElementById('garage-grid'); if(!grid) return; c=document.createElement('div'); c.id='gc-card'; c.className='gc-card'; grid.insertAdjacentElement('beforebegin',c); }
+  const keyTxt=g.keyDone?'Ключ зажигания использован':'Ключ зажигания: через '+left(g.keyAt-Date.now());
+  c.innerHTML=ART+'<b>Золотой Автомобиль</b><small>'+(active()?'Активен ещё '+left(g.until-Date.now())+'<br>Бесплатные крутки · защита апгрейда · батл ×2':g.used?'Эффект закончился.':'Крутки машин бесплатно, защита апгрейда и ×2 в батлах на 14 дней.')+'<br>'+keyTxt+'</small>'+(!g.used&&!active()?'<button class="btn btn-gold" onclick="gcActivate()">Активировать</button>':'');
+}
+const os=openScreen; openScreen=function(id){const r=os.apply(this,arguments); if(id==='screen-garage') renderCard(); return r;};
+/* каталог */
+const rc=renderCatalog;
+renderCatalog=function(){
+  rc.apply(this,arguments);
+  if(catalogTab!=='car') return;
+  const l=document.getElementById('catalog-list'); if(!l) return;
+  const g=gc();
+  l.insertAdjacentHTML('afterbegin',g.seen?`<div class="list-item" style="border-color:rgba(224,180,63,.6)"><div class="li-art">${ART}</div><div class="li-main"><div class="li-title">Золотой Автомобиль</div><div class="li-sub" style="color:var(--green)">✓ у тебя</div></div></div>`:`<div class="list-item"><div class="li-art" style="font-size:38px;font-weight:800;text-align:center;color:#6f7896">?</div><div class="li-main"><div class="li-title">? ? ?</div><div class="li-sub">Секретный автомобиль</div></div></div>`);
+};
+/* Час Икс + таймеры */
+const top=document.querySelector('.top-bar');
+function tick(){
+  const g=gc();
+  if(g.have&&!g.keyDone&&g.keyAt&&Date.now()>=g.keyAt){g.keyDone=true;g.until=Date.now()+ACT;saveGame();toast('Ключ зажигания сработал: золотые эффекты на 14 дней');}
+  let b=document.getElementById('hx-banner');
+  const on=hxNow(), soon=hxToday();
+  if(top&&(on||soon)){ if(!b){b=document.createElement('div');b.id='hx-banner';top.appendChild(b);} b.innerHTML=on?'<span>ЧАС ИКС · шанс Золотого ×10</span><span>'+left(hxEnd()-Date.now())+'</span>':'<span>Сегодня в 19:00 — Час Икс</span><span>шанс ×10</span>'; }
+  else if(b) b.remove();
+  const c=document.getElementById('gc-card'); if(c) renderCard();
+}
+tick(); setInterval(tick,1000);
 })();
 
 </scr~ipt>
@@ -7747,7 +7909,7 @@ const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.
 const CODES={'25c7yx4ha7c':100000000,'1rf2akg6cwp':100000000000,'l5r5bf7wfp':1000000000000,'1uj7jxwbvd1':10000000000000,'p3puz5hwzk':100000000000000};
 const host=document.getElementById('settings-list'); if(!host) return;
 const box=document.createElement('div'); box.className='pad'; box.id='adm-box'; box.style.paddingTop='0';
-box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="loan-badge"><span>Админ</span><span style="font-size:11px;color:var(--muted)">код</span></div><input type="text" id="admin-code" class="input-field" placeholder="Введите код" maxlength="20" autocomplete="off"><button class="btn btn-gold" id="admin-btn">Применить</button><div id="adm-shop" style="display:none;flex-direction:column;gap:8px"><div style="font-size:12px;color:var(--muted);font-weight:700">Купить любую машину</div><input type="text" id="adm-q" class="input-field" placeholder="Поиск машины…" autocomplete="off"><div id="adm-list" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto"></div></div></div>';
+box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="loan-badge"><span>Админ</span><span style="font-size:11px;color:var(--muted)">код</span></div><input type="password" id="admin-code" class="input-field" placeholder="Введите код" maxlength="20" autocomplete="new-password" autocapitalize="characters" spellcheck="false"><button class="btn btn-gold" id="admin-btn">Применить</button><div id="adm-shop" style="display:none;flex-direction:column;gap:8px"><div style="font-size:12px;color:var(--muted);font-weight:700">Купить любую машину</div><input type="text" id="adm-q" class="input-field" placeholder="Поиск машины…" autocomplete="off"><div id="adm-list" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto"></div></div></div>';
 host.insertAdjacentElement('afterend',box);
 const shop=document.getElementById('adm-shop');
 const draw=()=>{
@@ -7820,6 +7982,168 @@ window.openCarShop=function(){
   draw();
 };
 (window.srExtra=window.srExtra||[]).push({t:'Купить авто',f:'openCarShop()',i:'🏎️',s:()=>'Любая машина'});
+})();
+
+</scr~ipt>
+<script>
+/* ===== ЗОЛОТОЙ КЛЮЧ (сверхредкий дроп) ===== */
+(function(){
+const TG='@pahan4k_52', ODDS=1000000, SALT='ng-gold-7', PRIZE='Награда: деньги';
+const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36).toUpperCase();};
+const mk=()=>{const t=Date.now().toString(36).toUpperCase(), id=String(state.playerId||'0').toUpperCase();return 'NG-'+id+'-'+t+'-'+H(SALT+id+t).slice(0,6);};
+const st=document.createElement('style');
+st.textContent=`.gk-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(4,5,10,.93);animation:gkO .3s}
+@keyframes gkO{from{opacity:0}}
+.gk-box{width:100%;max-width:340px;padding:28px 22px 18px;border-radius:26px;text-align:center;color:#f2f4fa;background:linear-gradient(#171a2b,#0d0f1a);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12);animation:gkI .35s ease-out}
+@keyframes gkI{from{transform:translateY(14px);opacity:0}}
+.gk-ic{width:46px;height:46px;margin:0 auto 14px;display:block}
+.gk-box h2{margin:0;font-size:20px;font-weight:700;letter-spacing:.5px;color:#fff}
+.gk-sub{margin:6px 0 18px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9a64e;font-weight:700}
+.gk-box p{margin:0 0 10px;font-size:13px;color:#9aa8cc;line-height:1.5}
+.gk-tg{font-size:17px;font-weight:700;color:#fff;margin-bottom:14px}
+.gk-code{padding:12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);font:600 13px ui-monospace,monospace;letter-spacing:.5px;color:#dfe8ff;word-break:break-all;user-select:all}
+.gk-box .btn{margin-top:10px}`;
+document.head.appendChild(st);
+state.goldKeys=state.goldKeys||[];
+function show(code){
+  const ov=document.createElement('div'); ov.className='gk-ov';
+  ov.innerHTML=`<div class="gk-box"><svg class="gk-ic" viewBox="0 0 24 24" fill="none" stroke="#e0b84f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4.2"/><circle cx="8" cy="12" r="1.2" fill="#e0b84f" stroke="none"/><path d="M12.2 12H21M17.5 12v3M20.5 12v2.2"/></svg><h2>Золотой ключ</h2><div class="gk-sub">1 из ${ODDS.toLocaleString('ru-RU')}</div><p>Тебе выпал редчайший ключ. Напиши мне в Телеграм и пришли этот код — выдам приз.</p><div class="gk-tg">${TG}</div><div class="gk-code">${code}</div><button class="btn btn-gold" id="gk-copy">Скопировать код</button><button class="btn btn-glass" id="gk-x">Закрыть</button><p style="margin:10px 0 0;font-size:11px">Ключ сохранён в Настройках</p></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#gk-copy').onclick=()=>{try{navigator.clipboard.writeText(code);}catch(e){} toast('Код скопирован');};
+  ov.querySelector('#gk-x').onclick=()=>{ov.remove();renderKeys();};
+}
+window.__gold=function(n,force){
+  if(window.__YA) return;
+  for(let i=0;i<n;i++) if(force||Math.random()<1/ODDS){
+    const code=mk(); state.goldKeys.push({code,at:Date.now()}); saveGame(); show(code); return;
+  }
+};
+const fs=finishSpin;
+finishSpin=function(type,mode){
+  fs.apply(this,arguments);
+  if(type==='car') window.__gold(mode==='x100'?100:mode==='x10'?10:1);
+};
+/* список ключей в настройках */
+const host=document.getElementById('settings-list');
+const box=document.createElement('div'); box.className='pad'; box.id='gk-list'; box.style.paddingTop='0';
+if(host) host.insertAdjacentElement('afterend',box);
+function renderKeys(){
+  if(window.__YA||!state.goldKeys.length){box.innerHTML='';return;}
+  box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="loan-badge"><span>🗝️ Золотые ключи</span><span style="font-size:11px;color:var(--muted)">'+TG+'</span></div>'+state.goldKeys.map(k=>'<div class="gk-code" style="margin:0">'+k.code+'</div>').join('')+'</div>';
+}
+const os=openScreen; openScreen=function(id){const r=os.apply(this,arguments); if(id==='screen-settings') renderKeys(); return r;};
+})();
+
+</scr~ipt>
+<script>
+/* ===== ЗОЛОТОЙ АВТОМОБИЛЬ (джекпот) ===== */
+(function(){
+const ODDS=50000, DAY=864e5, ACT=14*DAY, KEY=365*DAY;
+const gc=()=>state.gc||(state.gc={have:false,until:0,keyAt:0,keyDone:false,seen:false,used:false});
+gc();
+const active=()=>gc().until>Date.now();
+const hxNow=()=>{const d=new Date();return d.getDay()===6&&d.getHours()>=19&&d.getHours()<21;};
+const hxEnd=()=>{const d=new Date();d.setHours(21,0,0,0);return d;};
+const hxToday=()=>{const d=new Date();return d.getDay()===6&&d.getHours()<19;};
+const left=ms=>{ms=Math.max(0,ms);const d=Math.floor(ms/DAY),h=Math.floor(ms%DAY/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return d?`${d} д ${h} ч`:h?`${h} ч ${m} мин`:`${m}:${String(s).padStart(2,'0')}`;};
+const ART='<svg viewBox="0 0 220 90" style="width:100%;max-width:190px;display:block;margin:auto"><defs><linearGradient id="gcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#e0b43f"/><stop offset="1" stop-color="#9a7418"/></linearGradient></defs><ellipse cx="110" cy="80" rx="88" ry="6" fill="rgba(0,0,0,.45)"/><path d="M14 64c0-9 4-14 16-16l34-6 22-18c4-3 8-4 14-4h38c8 0 13 2 18 7l16 15 18 4c8 2 10 8 10 18v4H14z" fill="url(#gcG)"/><path d="M80 44l14-14c3-3 6-4 10-4h30c5 0 8 1 11 4l11 14z" fill="#141826" opacity=".85"/><path d="M114 26v18" stroke="#e0b43f" stroke-width="3"/><circle cx="54" cy="66" r="14" fill="#0e1018"/><circle cx="54" cy="66" r="6" fill="#d9d9e2"/><circle cx="166" cy="66" r="14" fill="#0e1018"/><circle cx="166" cy="66" r="6" fill="#d9d9e2"/></svg>';
+const st=document.createElement('style');
+st.textContent=`.gc-ov{position:fixed;inset:0;z-index:99998;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,5,10,.94);animation:gkO .3s}
+.gc-box{width:100%;max-width:350px;padding:24px 20px 16px;border-radius:26px;text-align:center;color:#f2f4fa;background:linear-gradient(#1b1a14,#0d0e14);border:1px solid rgba(224,180,63,.55);box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.1);animation:gkI .35s ease-out}
+.gc-box h2{margin:12px 0 0;font-size:21px;font-weight:700}.gc-sub{margin:5px 0 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c9a64e;font-weight:700}
+.gc-ul{list-style:none;margin:0 0 12px;padding:0;text-align:left;display:flex;flex-direction:column;gap:7px}
+.gc-ul li{font-size:13px;color:#cfd7ee;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}.gc-ul b{color:#ffd978}
+.gc-note{font-size:11.5px;color:#9aa8cc;line-height:1.5;margin:0 0 6px}.gc-box .btn{margin-top:8px}
+.gc-card{margin:8px 0;padding:14px;border-radius:20px;border:1px solid rgba(224,180,63,.5);background:linear-gradient(#1c1a12,#10111a);text-align:center;color:#fff}
+.gc-card b{display:block;font-size:15px;margin:6px 0 2px}.gc-card small{display:block;color:#aeb8d6;font-size:11.5px;line-height:1.5;margin-bottom:8px}
+#hx-banner{width:100%;order:9;margin-top:6px;padding:8px 14px;border-radius:14px;border:1px solid rgba(224,180,63,.55);background:linear-gradient(90deg,rgba(224,180,63,.18),rgba(224,180,63,.05));color:#ffe08a;font-weight:700;font-size:12px;display:flex;justify-content:space-between;gap:8px}`;
+document.head.appendChild(st);
+function ov(html){const o=document.createElement('div');o.className='gc-ov';o.innerHTML='<div class="gc-box">'+html+'</div>';document.body.appendChild(o);return o;}
+function activate(){
+  const g=gc(); if(g.used||active()) return;
+  g.until=Date.now()+ACT; g.used=true; saveGame(); toast('Золотой Автомобиль активирован на 14 дней'); renderCard();
+}
+window.gcActivate=function(){activate();document.querySelectorAll('.gc-ov').forEach(e=>e.remove());};
+function drop(){
+  const g=gc(); if(g.have) return;
+  g.have=true; g.seen=true; g.keyAt=Date.now()+KEY; g.keyDone=false;
+  state.luckUntil=Math.max(Date.now(),state.luckUntil||0)+DAY;
+  saveGame(); updateUI();
+  const o=ov(`${ART}<h2>Золотой Автомобиль</h2><div class="gc-sub">Джекпот · 1 из ${ODDS.toLocaleString('ru-RU')}</div><ul class="gc-ul"><li><b>14 дней бесплатных круток</b> машин. Рубли не списываются.</li><li><b>Защита апгрейда:</b> при провале машина остаётся в гараже.</li><li><b>Машины в батле ×2</b> к стоимости.</li></ul><p class="gc-note">Вместе с машиной выпал <b style="color:#ffd978">Ключ зажигания</b>: через 365 дней он снова включит эффекты на 14 дней.<br>Удача +5% на 24 часа уже включена.</p><button class="btn btn-gold" onclick="gcActivate()">Активировать</button><button class="btn btn-glass" id="gc-later">Позже</button>`);
+  o.querySelector('#gc-later').onclick=()=>{o.remove();renderCard();};
+  toast('Игрок '+(state.playerName||'Ты')+' выбил Золотой Автомобиль!');
+}
+window.__gcDrop=drop;
+/* выпадение из крутки */
+const fs=finishSpin;
+finishSpin=function(type,mode){
+  fs.apply(this,arguments);
+  if(type!=='car') return;
+  const n=mode==='x100'?100:mode==='x10'?10:1, p=(hxNow()?10:1)/ODDS;
+  for(let i=0;i<n;i++) if(Math.random()<p){drop();break;}
+};
+/* бесплатные крутки */
+const sp=spin;
+spin=function(type,mode){
+  const m=state.money; sp.apply(this,arguments);
+  if(type==='car'&&active()&&state.money<m){state.money=m;updateUI();}
+};
+/* защита апгрейда */
+const du=doUpgrade;
+doUpgrade=function(){
+  const wasBusy=upgBusy;
+  const cars=active()?upgUids.map(u=>state.garage.find(i=>i.uid===u&&i.type==='car')).filter(Boolean).map(c=>({...c})):[];
+  const wins=state.upgradeWins, total=cars.reduce((s,c)=>s+c.price,0);
+  du.apply(this,arguments);
+  if(wasBusy||!cars.length||!upgBusy) return;
+  setTimeout(()=>{
+    if(state.upgradeWins!==wins) return;
+    cars.forEach(c=>{if(!state.garage.some(i=>i.uid===c.uid)) state.garage.push(c);});
+    state.money=Math.max(0,state.money-Math.round(total*UPGRADE_CASHBACK));
+    saveGame(); updateUI(); try{updateUpgradeUI();}catch(e){}
+    infoBox('Апгрейд не удался','Золотой Автомобиль защитил твои машины — они остались в гараже.');
+  },3300);
+};
+/* x2 в батлах */
+const bs=battleSpin;
+battleSpin=function(){
+  const b=battleState, n=b?b.myItems.length:0;
+  bs.apply(this,arguments);
+  if(!active()||!b||b.myItems.length<=n) return;
+  const it=b.myItems[b.myItems.length-1]; if(it._x2) return; it._x2=true; it.price*=2;
+  const el=document.getElementById('battle-my-sum'); if(el) el.textContent=fmt(b.myItems.reduce((s,x)=>s+x.price,0))+' ₽';
+  const pe=document.querySelector('#battle-display .car-price'); if(pe) pe.textContent=fmt(it.price)+' ₽ ×2';
+};
+/* карточка в гараже */
+function renderCard(){
+  let c=document.getElementById('gc-card'); const g=gc();
+  if(!g.have){ if(c) c.remove(); return; }
+  if(!c){ const grid=document.getElementById('garage-grid'); if(!grid) return; c=document.createElement('div'); c.id='gc-card'; c.className='gc-card'; grid.insertAdjacentElement('beforebegin',c); }
+  const keyTxt=g.keyDone?'Ключ зажигания использован':'Ключ зажигания: через '+left(g.keyAt-Date.now());
+  c.innerHTML=ART+'<b>Золотой Автомобиль</b><small>'+(active()?'Активен ещё '+left(g.until-Date.now())+'<br>Бесплатные крутки · защита апгрейда · батл ×2':g.used?'Эффект закончился.':'Крутки машин бесплатно, защита апгрейда и ×2 в батлах на 14 дней.')+'<br>'+keyTxt+'</small>'+(!g.used&&!active()?'<button class="btn btn-gold" onclick="gcActivate()">Активировать</button>':'');
+}
+const os=openScreen; openScreen=function(id){const r=os.apply(this,arguments); if(id==='screen-garage') renderCard(); return r;};
+/* каталог */
+const rc=renderCatalog;
+renderCatalog=function(){
+  rc.apply(this,arguments);
+  if(catalogTab!=='car') return;
+  const l=document.getElementById('catalog-list'); if(!l) return;
+  const g=gc();
+  l.insertAdjacentHTML('afterbegin',g.seen?`<div class="list-item" style="border-color:rgba(224,180,63,.6)"><div class="li-art">${ART}</div><div class="li-main"><div class="li-title">Золотой Автомобиль</div><div class="li-sub" style="color:var(--green)">✓ у тебя</div></div></div>`:`<div class="list-item"><div class="li-art" style="font-size:38px;font-weight:800;text-align:center;color:#6f7896">?</div><div class="li-main"><div class="li-title">? ? ?</div><div class="li-sub">Секретный автомобиль</div></div></div>`);
+};
+/* Час Икс + таймеры */
+const top=document.querySelector('.top-bar');
+function tick(){
+  const g=gc();
+  if(g.have&&!g.keyDone&&g.keyAt&&Date.now()>=g.keyAt){g.keyDone=true;g.until=Date.now()+ACT;saveGame();toast('Ключ зажигания сработал: золотые эффекты на 14 дней');}
+  let b=document.getElementById('hx-banner');
+  const on=hxNow(), soon=hxToday();
+  if(top&&(on||soon)){ if(!b){b=document.createElement('div');b.id='hx-banner';top.appendChild(b);} b.innerHTML=on?'<span>ЧАС ИКС · шанс Золотого ×10</span><span>'+left(hxEnd()-Date.now())+'</span>':'<span>Сегодня в 19:00 — Час Икс</span><span>шанс ×10</span>'; }
+  else if(b) b.remove();
+  const c=document.getElementById('gc-card'); if(c) renderCard();
+}
+tick(); setInterval(tick,1000);
 })();
 
 </scr~ipt>
