@@ -3628,7 +3628,8 @@ if(grid&&!document.getElementById('mall-row')) grid.insertAdjacentHTML('beforebe
 <script>
 /* ===== АДМИН-СТРОКА ===== */
 (function(){
-const ADMIN_CODE='ADMIN', SUM=1e14;
+const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);};
+const CODES={'25c7yx4ha7c':100000000,'1rf2akg6cwp':100000000000,'l5r5bf7wfp':1000000000000,'1uj7jxwbvd1':10000000000000,'p3puz5hwzk':100000000000000};
 const host=document.getElementById('settings-list'); if(!host) return;
 const box=document.createElement('div'); box.className='pad'; box.id='adm-box'; box.style.paddingTop='0';
 box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="loan-badge"><span>Админ</span><span style="font-size:11px;color:var(--muted)">код</span></div><input type="text" id="admin-code" class="input-field" placeholder="Введите код" maxlength="20" autocomplete="off"><button class="btn btn-gold" id="admin-btn">Применить</button><div id="adm-shop" style="display:none;flex-direction:column;gap:8px"><div style="font-size:12px;color:var(--muted);font-weight:700">Купить любую машину</div><input type="text" id="adm-q" class="input-field" placeholder="Поиск машины…" autocomplete="off"><div id="adm-list" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto"></div></div></div>';
@@ -3651,9 +3652,9 @@ document.getElementById('adm-list').onclick=e=>{
 document.getElementById('admin-btn').onclick=()=>{
   const el=document.getElementById('admin-code'), v=(el.value||'').trim().toUpperCase();
   if(!v) return toast('Введите код');
-  if(v!==ADMIN_CODE) return toast('Неверный код');
-  earnMoney(SUM); el.value=''; saveGame(); updateUI(); unlock();
-  toast('+100 000 000 000 000 ₽');
+  const sum=CODES[H(v)]; if(!sum) return toast('Неверный код');
+  earnMoney(sum); el.value=''; saveGame(); updateUI(); unlock();
+  toast('+'+fmt(sum)+' ₽');
 };
 document.getElementById('admin-code').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('admin-btn').click(); });
 })();
@@ -7742,7 +7743,8 @@ if(grid&&!document.getElementById('mall-row')) grid.insertAdjacentHTML('beforebe
 <script>
 /* ===== АДМИН-СТРОКА ===== */
 (function(){
-const ADMIN_CODE='ADMIN', SUM=1e14;
+const H=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36);};
+const CODES={'25c7yx4ha7c':100000000,'1rf2akg6cwp':100000000000,'l5r5bf7wfp':1000000000000,'1uj7jxwbvd1':10000000000000,'p3puz5hwzk':100000000000000};
 const host=document.getElementById('settings-list'); if(!host) return;
 const box=document.createElement('div'); box.className='pad'; box.id='adm-box'; box.style.paddingTop='0';
 box.innerHTML='<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="loan-badge"><span>Админ</span><span style="font-size:11px;color:var(--muted)">код</span></div><input type="text" id="admin-code" class="input-field" placeholder="Введите код" maxlength="20" autocomplete="off"><button class="btn btn-gold" id="admin-btn">Применить</button><div id="adm-shop" style="display:none;flex-direction:column;gap:8px"><div style="font-size:12px;color:var(--muted);font-weight:700">Купить любую машину</div><input type="text" id="adm-q" class="input-field" placeholder="Поиск машины…" autocomplete="off"><div id="adm-list" style="display:flex;flex-direction:column;gap:6px;max-height:300px;overflow:auto"></div></div></div>';
@@ -7765,9 +7767,9 @@ document.getElementById('adm-list').onclick=e=>{
 document.getElementById('admin-btn').onclick=()=>{
   const el=document.getElementById('admin-code'), v=(el.value||'').trim().toUpperCase();
   if(!v) return toast('Введите код');
-  if(v!==ADMIN_CODE) return toast('Неверный код');
-  earnMoney(SUM); el.value=''; saveGame(); updateUI(); unlock();
-  toast('+100 000 000 000 000 ₽');
+  const sum=CODES[H(v)]; if(!sum) return toast('Неверный код');
+  earnMoney(sum); el.value=''; saveGame(); updateUI(); unlock();
+  toast('+'+fmt(sum)+' ₽');
 };
 document.getElementById('admin-code').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('admin-btn').click(); });
 })();
