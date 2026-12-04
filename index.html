@@ -7691,6 +7691,10 @@ css.textContent = `
 #main-view.sr .nav-btn{background:none!important;border:0!important;min-height:56px;padding:4px 2px!important}
 #main-view.sr .nav-btn small{color:#8c95b4!important;font-weight:600!important;font-size:11px!important}
 #main-view.sr .nav-btn img.nav-img{width:42px;height:42px;object-fit:contain}
+#main-view.sr .sr-scroll{overflow:hidden!important;overscroll-behavior:none;display:flex;flex-direction:column}
+#main-view.sr .game-scene{flex:1 1 0!important;height:auto!important;min-height:170px}
+#main-view.sr .game-top,#main-view.sr .sr-sheet{flex:none}
+html,body{overscroll-behavior:none}
 @media (max-height:760px){#main-view.sr .game-scene{min-height:150px;padding-bottom:26px}#main-view.sr .scene-car{max-width:290px}#main-view.sr .sr-pf{height:60px}.sr-sheet{padding:12px 16px 8px!important}.sr-sheet .st{margin-top:8px!important;padding-top:7px!important}.sr-sheet .pk{margin-top:2px!important}#main-view.sr .my-plate{height:46px}#main-view.sr .mp-road{margin-bottom:10px!important}}
 `;
 document.head.appendChild(css);
